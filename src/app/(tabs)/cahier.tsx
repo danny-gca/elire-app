@@ -17,17 +17,22 @@ import { ReliabilityMark } from '@/components/reliability-mark';
 import { VoteTag } from '@/components/vote-tag';
 import { Colors, MaxContentWidth, MinTarget, Numeric, Radius, Spacing, Type, VoteColors } from '@/constants/theme';
 import { VOTE_CHOICES } from '@/constants/votes';
-import { plural } from '@/lib/format';
+import { formatDate, plural } from '@/lib/format';
 import { allVoted, CLASSEMENT_THRESHOLD, opinionCount } from '@/lib/progress';
 import { denseRanks, computeScores, GROUP_VOTE_WEIGHT, MIN_VOTES_PER_CANDIDAT, RELIABILITY_FROM, type CandidateScore, type Reliability } from '@/lib/scoring';
+import { SANS_PROPOSITION } from '@/lib/propositions-count';
 import { fisherYates } from '@/lib/shuffle';
-import { candidats, lois, propositions, questions } from '@/services/dataset';
+import { candidats, candidatsRetires, lois, propositions, questions } from '@/services/dataset';
 import { useTuto, useTutoTarget } from '@/store/tuto-store';
 import { usePropositionVotes, useVotesStore } from '@/store/votes-store';
 
 const MIN_VOTES_REQUIRED = CLASSEMENT_THRESHOLD;
 // Départage des égalités tiré au hasard à chaque visite du Cahier : aucun candidat n'est favorisé par son nom.
 const shuffleTies = () => new Map(fisherYates(candidats).map((c, i) => [c.id, i]));
+// À zéro proposition, le candidat ne peut pas être classé : il est marqué et passe en fin de liste, au même titre que les autres.
+const sansProposition = new Set(candidats.filter((c) => !propositions.some((p) => p.candidatId === c.id)).map((c) => c.id));
+// Les retraits, du plus récent au plus ancien.
+const retires = [...candidatsRetires].sort((a, b) => b.retrait!.date.localeCompare(a.retrait!.date));
 const GAP = 8;
 // Seyès : un trait fin tous les 8, un trait plus marqué tous les 32, en lignes et en colonnes.
 const SEYES_MINOR = 8;
@@ -58,7 +63,13 @@ export default function CahierScreen() {
   );
   const ranked = scores.filter((s) => s.ranked);
   // Non classés dans l'ordre tiré au hasard seul : un score partiel ne doit pas les départager.
-  const others = scores.filter((s) => !s.ranked).sort((a, b) => tieOrder.get(a.candidat.id)! - tieOrder.get(b.candidat.id)!);
+  const others = scores
+    .filter((s) => !s.ranked)
+    .sort(
+      (a, b) =>
+        Number(sansProposition.has(a.candidat.id)) - Number(sansProposition.has(b.candidat.id)) ||
+        tieOrder.get(a.candidat.id)! - tieOrder.get(b.candidat.id)!
+    );
   const columns = Math.min(width, MaxContentWidth) < 560 ? 3 : 4;
   const complete = allVoted(votes, loiVotes, questions, lois);
   const shareOpen = sharing || (partager === '1' && ranked.length > 0);
@@ -139,6 +150,16 @@ export default function CahierScreen() {
               <OthersList entries={others} />
             </>
           )}
+        </>
+      )}
+
+      {retires.length > 0 && (
+        <>
+          <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
+            Candidatures retirées
+          </Text>
+          <Text style={[Type.label, styles.muted]}>Leur fiche reste en archive : leurs propositions ne sont plus posées ni comptées.</Text>
+          <RetiresList />
         </>
       )}
 
@@ -264,8 +285,9 @@ function OthersList({ entries }: { entries: CandidateScore[] }) {
     <View style={styles.others}>
       {entries.map(({ candidat, programme }, i) => {
         // Il est classé à partir de MIN_VOTES_PER_CANDIDAT propositions notées : on montre où il en est.
-        const noted = `${programme.count} / ${MIN_VOTES_PER_CANDIDAT} notées`;
-        const label = `${programme.count} proposition${programme.count > 1 ? 's' : ''} notée${programme.count > 1 ? 's' : ''} sur ${MIN_VOTES_PER_CANDIDAT} nécessaires`;
+        const vide = sansProposition.has(candidat.id);
+        const noted = vide ? SANS_PROPOSITION : `${programme.count} / ${MIN_VOTES_PER_CANDIDAT} notées`;
+        const label = vide ? SANS_PROPOSITION.toLowerCase() : `${programme.count} proposition${programme.count > 1 ? 's' : ''} notée${programme.count > 1 ? 's' : ''} sur ${MIN_VOTES_PER_CANDIDAT} nécessaires`;
         return (
           <Pressable
             key={candidat.id}
@@ -273,9 +295,9 @@ function OthersList({ entries }: { entries: CandidateScore[] }) {
             accessibilityRole="link"
             accessibilityLabel={`${candidat.nom}, ${candidat.parti}, pas encore classé, ${label}`}
             style={({ pressed }) => [styles.otherRow, i > 0 && styles.otherSeparator, pressed && { backgroundColor: Colors.pressed }]}>
-            <CandidateAvatar candidat={candidat} size={36} ring={candidat.couleurParti} />
+            <CandidateAvatar candidat={candidat} size={36} ring={vide ? Colors.rule : candidat.couleurParti} />
             <View style={styles.grow}>
-              <Text style={[Type.bodyStrong, styles.ink]} numberOfLines={1}>
+              <Text style={[Type.bodyStrong, vide ? styles.muted : styles.ink]} numberOfLines={1}>
                 {candidat.nom}
               </Text>
               <Text style={[Type.label, styles.muted]} numberOfLines={1}>
@@ -283,6 +305,38 @@ function OthersList({ entries }: { entries: CandidateScore[] }) {
               </Text>
             </View>
             <Text style={[Type.label, Numeric, styles.muted]}>{noted}</Text>
+            <Ionicons name="chevron-forward" size={16} color={Colors.graphite} />
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+// Les candidatures retirées, grisées : la fiche reste consultable en archive.
+function RetiresList() {
+  const router = useRouter();
+  return (
+    <View style={styles.others}>
+      {retires.map((candidat, i) => {
+        const date = formatDate(candidat.retrait!.date);
+        return (
+          <Pressable
+            key={candidat.id}
+            onPress={() => router.push(`/candidate/${candidat.id}`)}
+            accessibilityRole="link"
+            accessibilityLabel={`${candidat.nom}, ${candidat.parti}, candidature retirée le ${date}`}
+            style={({ pressed }) => [styles.otherRow, i > 0 && styles.otherSeparator, pressed && { backgroundColor: Colors.pressed }]}>
+            <CandidateAvatar candidat={candidat} size={36} ring={Colors.rule} />
+            <View style={styles.grow}>
+              <Text style={[Type.bodyStrong, styles.muted]} numberOfLines={1}>
+                {candidat.nom}
+              </Text>
+              <Text style={[Type.label, styles.muted]} numberOfLines={1}>
+                {candidat.parti}
+              </Text>
+            </View>
+            <Text style={[Type.label, styles.muted]}>Retirée le {date}</Text>
             <Ionicons name="chevron-forward" size={16} color={Colors.graphite} />
           </Pressable>
         );

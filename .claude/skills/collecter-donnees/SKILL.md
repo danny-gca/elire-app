@@ -75,4 +75,4 @@ Toute question posée porte l'id de son sujet (`data/sujets.json`, onglet « Con
 
 1. `npm run build:data:strict`, puis `npm run check`.
 2. Lancer `verifier-donnees` sur ce qui a été ajouté, qui se termine par `npm run valider -- <id>... --par claude --note "confirmée : source, page, ce qui a été vérifié"` (la note datée rejoint l'historique de l'élément).
-3. Mettre à jour les chiffres de `PRODUCT.md` (propositions, candidats, scrutins) si besoin.
+3. `node .claude/skills/verifier-donnees/scripts/sync-docs.mjs --fix` : remet d'aplomb, depuis `data/`, le tableau des candidats du README et les chiffres du README et de `PRODUCT.md`. Un « motif introuvable » : la phrase a été reformulée, corriger à la main et adapter le motif du script.

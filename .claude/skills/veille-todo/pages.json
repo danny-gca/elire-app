@@ -1,0 +1,14 @@
+{
+  "_lisezmoi": "Pages suivies par veille-pages.mjs en plus de celles tirées de data/ (programme.url de chaque candidat, siteWeb de son parti). « extraire » : expression régulière dont la première correspondance est montrée dans l'issue (compteur de candidats, date).",
+  "pages": [
+    { "nom": "Liste des candidats déclarés (franceinfo)", "url": "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html", "extraire": "\\d+ candidats au \\d{2}/\\d{2}/\\d{4}" },
+    { "nom": "Liste des candidats déclarés et potentiels (LCP)", "url": "https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932", "extraire": "\\d+ prétendants" },
+    { "nom": "Candidats déjà déclarés (Toute l'Europe)", "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/" },
+    { "nom": "Calendrier de la présidentielle (Toute l'Europe)", "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/" },
+    { "nom": "Candidatures à la présidentielle 2027 (Wikipédia)", "url": "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" },
+    { "nom": "Raphaël Glucksmann, site de campagne", "url": "https://glucks2027.fr/" },
+    { "nom": "François Asselineau, programme de l'UPR", "url": "https://upr.fr/notre-programme" },
+    { "nom": "Francis Lalanne, programme", "url": "https://dieudolalanne2027.com/programme" },
+    { "nom": "Fabien Roussel, site de campagne", "url": "https://www.fabienroussel2027.fr" }
+  ]
+}

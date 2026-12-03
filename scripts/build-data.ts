@@ -216,6 +216,14 @@ function main() {
   const partisById = new Map(partis.map((p) => [p.id, p]));
   const thematiqueIds = new Set(thematiques.map((t) => t.id));
   const candidatIds = new Set(rawCandidats.map((c) => c.id));
+  // Candidatures retirées : fiche et propositions gardées en archive, ni posées ni comptées (CONTRIBUTING, Entrée d'un candidat).
+  const retires = new Set(rawCandidats.filter((c) => c.retrait).map((c) => c.id));
+  for (const c of rawCandidats) {
+    const soutien = c.retrait?.soutienId;
+    if (soutien && (!candidatIds.has(soutien) || retires.has(soutien))) {
+      errors.push(`candidats.json ${c.id} : soutien inconnu ou retiré "${soutien}"`);
+    }
+  }
 
   thematiques.forEach((t) => checkText(t.titre + ' ' + t.description, `thematiques.json ${t.id}`));
 
@@ -299,6 +307,13 @@ function main() {
   }
 
   errors.push(...checkEnjeux(sourceEnjeux, propositions, thematiqueIds));
+  const candidatOf = new Map(propositions.map((p) => [p.id, p.candidatId]));
+  for (const e of sourceEnjeux) {
+    for (const { propositionId } of e.positions.filter((x) => retires.has(candidatOf.get(x.propositionId) ?? ''))) {
+      errors.push(`enjeux.json ${e.id} : ${propositionId} appartient à un candidat retiré`);
+    }
+  }
+  const enLice = (p: Proposition) => !retires.has(p.candidatId);
   const enjeux: Enjeu[] = sourceEnjeux.map((e) => ({ ...e, ref: `E-${String(sequentialNumber(refs.enjeux, e.id)).padStart(2, '0')}` }));
   const linked = new Map(enjeux.flatMap((e) => e.positions.map((p) => [p.propositionId, { enjeuId: e.id, sens: p.sens }] as const)));
   for (const p of propositions) {
@@ -346,7 +361,7 @@ function main() {
 
   // Une question posée deux fois sous deux formes (CONTRIBUTING, règle 14) : à fusionner, réécrire ou déclarer distincte.
   const asked = [
-    ...propositions.filter((p) => !p.enjeuId).map((p) => ({ ref: p.ref, id: p.id, text: p.titre })),
+    ...propositions.filter((p) => !p.enjeuId && enLice(p)).map((p) => ({ ref: p.ref, id: p.id, text: p.titre })),
     ...enjeux.map((e) => ({ ref: e.ref, id: e.id, text: e.question })),
     ...lois.map((l) => ({ ref: l.ref, id: l.id, text: l.question })),
   ];
@@ -372,7 +387,7 @@ function main() {
   const sujetsById = new Map(sujets.map((s) => [s.id, s]));
   const contexteOf = (sujetId?: string) => (sujetId && sujetsById.has(sujetId) ? `${sujetsById.get(sujetId)!.aujourdhui} ${sujetsById.get(sujetId)!.enDebat}` : undefined);
   const contexte = contexteStats([
-    ...propositions.filter((p) => !p.enjeuId).map((p) => ({ ref: p.id, kind: 'P' as const, precisions: p.contexte, sujet: contexteOf(p.sujetId) })),
+    ...propositions.filter((p) => !p.enjeuId && enLice(p)).map((p) => ({ ref: p.id, kind: 'P' as const, precisions: p.contexte, sujet: contexteOf(p.sujetId) })),
     ...enjeux.map((e) => ({ ref: e.id, kind: 'E' as const, precisions: e.enjeu, sujet: contexteOf(e.sujetId) })),
     ...lois.map((l) => ({ ref: l.id, kind: 'L' as const, precisions: l.enjeu, sujet: contexteOf(l.sujetId) })),
   ]);
@@ -413,10 +428,10 @@ function main() {
       warnings.push(`glossaire.json ${g.sigle} : sigle employé nulle part`);
     }
   });
-  warnings.push(...programmeReminders(rawCandidats, today));
+  warnings.push(...programmeReminders(rawCandidats.filter((c) => !c.retrait), today));
 
   // Sous le nombre visé : signalé sans bloquer, le candidat reste avec ce qui est publié.
-  for (const c of rawCandidats) {
+  for (const c of rawCandidats.filter((x) => !x.retrait)) {
     const count = propositions.filter((p) => p.candidatId === c.id).length;
     if (count < NB_PROPOSITIONS_PAR_CANDIDAT) {
       console.log(`ℹ️  ${c.id} : ${count} proposition(s) sur ${NB_PROPOSITIONS_PAR_CANDIDAT}`);
@@ -438,7 +453,7 @@ function main() {
     metadata: {
       generatedAt: previousGeneratedAt(content) ?? new Date().toISOString(),
       partisCount: partis.length,
-      candidatsCount: candidats.length,
+      candidatsCount: candidats.length - retires.size,
       thematiquesCount: thematiques.length,
       propositionsCount: propositions.length,
       loisCount: lois.length,
@@ -460,7 +475,7 @@ function main() {
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(dataset, null, 2) + '\n', 'utf-8');
 
   console.log(
-    `✅ ${partis.length} partis, ${candidats.length} candidats, ${thematiques.length} thématiques, ` +
+    `✅ ${partis.length} partis, ${candidats.length - retires.size} candidats (+ ${retires.size} retirés), ${thematiques.length} thématiques, ` +
       `${propositions.length} propositions, ${lois.length} lois, ${enjeux.length} enjeux, ${glossaire.length} sigles, ${mots.length} mots, ${sujets.length} sujets -> ${path.relative(ROOT_DIR, OUTPUT_FILE)}`
   );
   // Validation interne (data/, jamais dans le dataset) : un décompte, sans bloquer.

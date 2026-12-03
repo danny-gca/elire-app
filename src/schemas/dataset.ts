@@ -63,6 +63,8 @@ export const CandidatSourceSchema = z.object({
   biographie: z.string().min(1),
   candidature: CandidatureSchema,
   programme: ProgrammeSchema,
+  /** Candidature retirée : fiche gardée en archive, hors Voter et Classement ; soutienId si la source dit qui il rejoint. */
+  retrait: z.object({ date: isoDate, sourceUrl: url, soutienId: id.optional() }).optional(),
 });
 
 export const CandidatSchema = CandidatSourceSchema.extend({

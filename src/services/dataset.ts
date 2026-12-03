@@ -4,7 +4,14 @@ import type { Dataset, Enjeu, Loi, Sujet, VoteCandidatLoi } from '@/schemas/data
 // Données publiques embarquées dans le bundle : accès synchrone, déjà validées par build:data.
 const dataset = raw as unknown as Dataset;
 
-export const { metadata, partis, thematiques, candidats, propositions, lois, enjeux, glossaire, mots, sujets } = dataset;
+export const { metadata, partis, thematiques, enjeux, glossaire, mots, sujets } = dataset;
+
+// Candidature retirée : fiche et propositions gardées en archive, hors Voter, Classement et scrutins (CONTRIBUTING, Entrée d'un candidat).
+export const candidats = dataset.candidats.filter((c) => !c.retrait);
+export const candidatsRetires = dataset.candidats.filter((c) => c.retrait);
+const enLice = new Set(candidats.map((c) => c.id));
+export const propositions = dataset.propositions.filter((p) => enLice.has(p.candidatId));
+export const lois: Loi[] = dataset.lois.map((l) => ({ ...l, votes: Object.fromEntries(Object.entries(l.votes).filter(([id]) => enLice.has(id))) }));
 /** Propositions posées seules dans Voter ; les autres passent par leur enjeu. */
 export const soloPropositions = propositions.filter((p) => !p.enjeuId);
 /** Ce qu'on vote dans Voter, hors scrutins : une proposition seule ou un enjeu. */
@@ -21,7 +28,7 @@ const sujetsById = new Map(sujets.map((s) => [s.id, s]));
 const sujetIdByItem = new Map<string, string | undefined>([
   ...lois.map((l) => [l.id, l.sujetId] as const),
   ...enjeux.map((e) => [e.id, e.sujetId] as const),
-  ...propositions.map((p) => [p.id, p.sujetId ?? (p.enjeuId ? enjeuxById.get(p.enjeuId)?.sujetId : undefined)] as const),
+  ...dataset.propositions.map((p) => [p.id, p.sujetId ?? (p.enjeuId ? enjeuxById.get(p.enjeuId)?.sujetId : undefined)] as const),
 ]);
 
 /** Sujet de l'onglet « Contexte » d'une proposition, d'un scrutin ou d'une question commune. */
@@ -30,7 +37,8 @@ export function getSujet(itemId: string): Sujet | undefined {
   return sujetId ? sujetsById.get(sujetId) : undefined;
 }
 
-const candidatsById = new Map(candidats.map((c) => [c.id, c]));
+// Les fiches, retirés compris.
+const candidatsById = new Map(dataset.candidats.map((c) => [c.id, c]));
 const thematiquesById = new Map(thematiques.map((t) => [t.id, t]));
 
 export function getCandidat(id: string) {
@@ -41,10 +49,12 @@ export function getThematique(id: string) {
   return thematiquesById.get(id);
 }
 
+/** Propositions de la fiche, archive d'un candidat retiré comprise. */
 export function getPropositionsByCandidat(candidatId: string) {
-  return propositions.filter((p) => p.candidatId === candidatId);
+  return dataset.propositions.filter((p) => p.candidatId === candidatId);
 }
 
+/** Votes de la fiche, archive d'un candidat retiré comprise. */
 export function getLoisByCandidat(candidatId: string): { loi: Loi; vote: VoteCandidatLoi }[] {
-  return lois.filter((l) => l.votes[candidatId]).map((l) => ({ loi: l, vote: l.votes[candidatId] }));
+  return dataset.lois.filter((l) => l.votes[candidatId]).map((l) => ({ loi: l, vote: l.votes[candidatId] }));
 }

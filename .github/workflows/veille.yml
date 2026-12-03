@@ -1,0 +1,41 @@
+# Veille de la semaine : ouvre une issue « Veille du <date> » avec les pages des candidats modifiées, les pages à vérifier à la main et les contrôles des données.
+# Ne modifie rien dans le dépôt : l'état de la veille est rangé dans l'issue elle-même et relu la semaine suivante.
+name: Veille
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # chaque lundi, 6 h ou 7 h à Paris
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lire l'état de la veille précédente
+        run: gh issue list --label veille --state all --search "sort:created-desc" --limit 1 --json body --jq '.[0].body // ""' > precedente.md
+      - name: Faire la veille
+        run: node .claude/skills/veille-todo/scripts/veille-pages.mjs --precedente precedente.md --sortie veille.md
+      - name: Ouvrir l'issue
+        run: |
+          gh label create veille --color 1D76DB --description "Veille hebdomadaire des données" --force
+          gh issue create --title "Veille du $(date -u +%F)" --label veille --body-file veille.md

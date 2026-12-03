@@ -60,13 +60,14 @@
     },
     "programme": {
       "statut": "partiel",
-      "url": "https://www.edouardphilippe.fr/#priorites"
+      "url": "https://www.edouardphilippe.fr/programme",
+      "date": "2026-11-18"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-03",
       "par": "claude",
-      "empreinte": "7660f283",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "1dfd36ba",
+      "note": "2026-12-03 corrigée : programme (volume 1) présenté le 18/11/2026, url /programme, statut partiel (le programme s'écrit tout au long de la campagne). // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -202,11 +203,15 @@
       "statut": "partiel",
       "url": "https://nouspresident.fr/notre-programme/"
     },
+    "retrait": {
+      "date": "2026-11-21",
+      "sourceUrl": "https://fr.news.yahoo.com/sport/francois-ruffin-retire-candidature-a-181352223.html"
+    },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-03",
       "par": "claude",
-      "empreinte": "dfe5f631",
-      "note": "2026-11-11 corrigée : Candidature : officialisée le 25/04/2026 à Lyon (Lyon Capitale), non le 18/09/2026 (article récapitulatif)."
+      "empreinte": "d43bbb4e",
+      "note": "2026-12-03 corrigée : retrait du 21/11/2026 (Yahoo/HuffPost : « les autres candidatures, dont la mienne, sont cantonnées à un rôle de témoignage ») ; fiche gardée en archive, choix de Danny du 03/12. // 2026-11-11 corrigée : Candidature : officialisée le 25/04/2026 à Lyon (Lyon Capitale), non le 18/09/2026 (article récapitulatif)."
     }
   },
   {
@@ -449,11 +454,16 @@
       "statut": "partiel",
       "url": "https://www.karimbouamrane2027.org/output/pdf/manifeste-karim-bouamrane-2027-v2.pdf"
     },
+    "retrait": {
+      "date": "2026-12-03",
+      "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
+      "soutienId": "raphael-glucksmann"
+    },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-03",
       "par": "claude",
-      "empreinte": "07994ab0",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "97f4bfdb",
+      "note": "2026-12-03 corrigée : retrait du 03/12/2026 au profit de Raphaël Glucksmann (Public Sénat, BFMTV-RMC) ; fiche gardée en archive, choix de Danny du 03/12. // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -553,13 +563,14 @@
       "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/la-resignation-n-est-pas-une-option-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-2027_8274359.html"
     },
     "programme": {
-      "statut": "aucun"
+      "statut": "partiel",
+      "url": "https://www.riner2027.fr/"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-03",
       "par": "claude",
-      "empreinte": "282ed682",
-      "note": "2026-11-10 confirmée : franceinfo, 09/11/2026 : date et biographie exactes."
+      "empreinte": "2b0c11e0",
+      "note": "2026-12-03 corrigée : site de campagne riner2027.fr en ligne le 30/11/2026, dix engagements : programme partiel. Pas de renoncement sourcé : « Je n'ai jamais commencé un combat pour ne pas le finir » (France 2, 29/11, rapporté par France 24 le 02/12). // 2026-11-10 confirmée : franceinfo, 09/11/2026 : date et biographie exactes."
     }
   },
   {
@@ -601,6 +612,260 @@
       "par": "claude",
       "empreinte": "2eb24740",
       "note": "2026-11-11 corrigée : Source RTL du 25/08/2026 (annonce du 23/08) au lieu de Wikipédia ; « chef d'entreprise » absent des sources, retiré. // 2026-11-10 corrigée : Source de candidature : Sud Radio ne donne que « fin août » ; Wikipédia donne le 23/08/2026 et la biographie (vidéaste web, dirige la société Elvita). Site durif2027.com cité par Sud Radio : redirige vers un site parodique, inutilisable."
+    }
+  },
+  {
+    "id": "dominique-de-villepin",
+    "nom": "Dominique de Villepin",
+    "partiId": "la-france-humaniste",
+    "avatar": "DDV",
+    "biographie": "Ancien Premier ministre (2005-2007) et ancien ministre des Affaires étrangères (2002-2004), fondateur du mouvement La France Humaniste en 2025.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-11-20",
+      "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "a6d1d87a",
+      "note": "2026-12-03 confirmée : « Je suis candidat à l'élection présidentielle de 2027 », conférence de presse du 20/11/2026 (LCP) ; programme complet en ligne (258 propositions, 25 chapitres) ; portrait Commons CC BY-SA 3.0 (Georges Seguin), 2010, aucun plus récent sous licence libre."
+    }
+  },
+  {
+    "id": "gilles-platret",
+    "nom": "Gilles Platret",
+    "avatar": "GP",
+    "biographie": "Historien, maire de Chalon-sur-Saône depuis 2014 et conseiller régional de Bourgogne-Franche-Comté depuis 2015, ancien porte-parole des Républicains.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-10-09",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "0c6d900a",
+      "note": "2026-12-03 confirmée : communiqué du 09/10/2026 sur son compte X (« a décidé de se lancer dans la course à l'élection présidentielle »), 8 mesures citées mot pour mot dans sa liste de « chevaux de bataille » ; sans étiquette (ancien porte-parole des Républicains) ; portrait Commons CC0 (Jérémy Viger, 2017)."
+    }
+  },
+  {
+    "id": "clara-egger",
+    "nom": "Clara Egger",
+    "partiId": "solution-democratique",
+    "avatar": "CE",
+    "biographie": "Professeure de sciences politiques, déjà candidate en 2022, où elle a recueilli 36 parrainages d'élus.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-04-20",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/04/CP-presidentielle2027-clara-egger-candidate.pdf"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "4d22aa79",
+      "note": "2026-12-03 confirmée : communiqué du 20/04/2026 (« C'est là le sens de ma candidature ») ; programme 2027 en PDF (28 p., non daté), 8 citations relues à la main colonne par colonne ; portrait Commons écarté (capture marquée « Copyright PDATV », licence douteuse)."
+    }
+  },
+  {
+    "id": "benoit-mathieu",
+    "nom": "Benoit Mathieu",
+    "avatar": "BM",
+    "biographie": "Ingénieur de formation et ancien professeur, il parcourt la France à vélo depuis mars 2026 pour réunir les 500 parrainages d'élus.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-03-30",
+      "sourceUrl": "https://www.thevox.fr/actualite/societe/a-velo-vers-l-elysee-le-pari-de-benoit-mathieu-112795/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://benoitmathieu2027.fr/programme"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "fa5e2739",
+      "note": "2026-12-03 confirmée : The Vox du 30/03/2026 (« candidat sans étiquette », départ à vélo) et Lettre aux Français (« J'ai décidé de me présenter ») ; 3 mesures, toutes institutionnelles (il a renoncé à un programme socio-économique) ; aucun portrait libre."
+    }
+  },
+  {
+    "id": "juan-branco",
+    "nom": "Juan Branco",
+    "partiId": "les-ruches",
+    "avatar": "JB",
+    "biographie": "Avocat et docteur en droit, ancien conseiller de WikiLeaks et de Julian Assange, auteur de l'essai Crépuscule (2019).",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2025-12-19",
+      "sourceUrl": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://ruches.org/le-projet"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "588d65e0",
+      "note": "2026-12-03 confirmée : Sud Radio du 19/12/2025, confirmé par juan-branco.fr ; programme intégral ruches.org/le-projet, 8 citations exactes par section ; biographie sans les procédures en cours, comme les autres fiches ; portrait Commons CC BY 2.0 (Web Summit 2019)."
+    }
+  },
+  {
+    "id": "augustin-billetdoux",
+    "nom": "Augustin Billetdoux",
+    "avatar": "AB",
+    "biographie": "Auteur de romans et de pièces de théâtre, ancien conseiller d'un député écologiste et cadre dans une ONG.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2025-09-25",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "6e826485",
+      "note": "2026-12-03 confirmée : publication LinkedIn du 25/09/2025 (« Voici donc ma candidature ») ; 5 citations relues dans les sous-titres WebVTT publiés avec la vidéo (9 min 42), que check-sources ne lit pas ; site édité à titre personnel : sans parti."
+    }
+  },
+  {
+    "id": "joel-cheve",
+    "nom": "Joël Chevé",
+    "avatar": "JC",
+    "biographie": "Masseur-kinésithérapeute dans la Manche, fondateur et président de La France Adulte, association politique déclarée en 2023.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-03-27",
+      "sourceUrl": "https://joelcheve.fr/assets/docs/lettre-LaFA.pdf"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://joelcheve.fr/programme/"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "add17480",
+      "note": "2026-12-03 confirmée : lettre aux élus du 27/03/2026 (« je vous propose ma candidature ») ; programme 2027-2032 joelcheve.fr/programme, 7 citations exactes, nom de son mécanisme coupé (anonymat) ; La France Adulte absente des listes CNCCFP 2023 et 2024 : pas de parti."
+    }
+  },
+  {
+    "id": "christian-collovati",
+    "nom": "Christian Collovati",
+    "avatar": "CC",
+    "biographie": "Ancien officier marinier et sous-marinier, 25 ans dans la Marine nationale, aujourd'hui salarié d'une entreprise privée à Brest.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-05-23",
+      "sourceUrl": "https://fr.linkedin.com/posts/christian-collovati-a3128a105_ma-candidature-%C3%A0-la-pr%C3%A9sidence-de-la-r%C3%A9publique-activity-7464039310984634368-2cCf"
+    },
+    "programme": {
+      "statut": "partiel",
+      "url": "https://www.xn--lepeuplefranais2027-hyb.fr/"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "428a1e6f",
+      "note": "2026-12-03 confirmée : publication LinkedIn du 23/05/2026 (« Ma candidature à la Présidence de la République Française en 2027. ») ; son programme n'est que sur la page d'accueil de son site, refusée comme source : « Aucune proposition sourcée »."
+    }
+  },
+  {
+    "id": "jean-francois-legendre",
+    "nom": "Jean-François Legendre",
+    "avatar": "JFL",
+    "biographie": "Ancien chef d'entreprise installé à Riez (Alpes-de-Haute-Provence), il porte le mouvement citoyen À nous maintenant, fondé en 2026.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-05-23",
+      "sourceUrl": "https://www.tv83.info/le-mouvement-citoyen-a-nous-maintenant-emerge/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "c37d13a2",
+      "note": "2026-12-03 confirmée : TV83 du 23/05/2026 (« je propose ma candidature pour représenter le mouvement ») ; livre-programme en ligne (Google Docs lié depuis anousmaintenant.fr), 7 citations relues dans son export texte ; site édité à titre personnel : sans parti."
+    }
+  },
+  {
+    "id": "manolo-mlekuz",
+    "nom": "Manolo Mlekuz",
+    "avatar": "ML",
+    "biographie": "Étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-01-25",
+      "sourceUrl": "https://www.sudouest.fr/votre-region/presidentielle-2027-je-me-suis-dit-qu-il-fallait-reinventer-les-regles-a-19-ans-il-part-a-la-conquete-de-l-elysee-27495541.php"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://trajectoire2027.fr/programme"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "3bc233fe",
+      "note": "2026-12-03 confirmée : Sud Ouest du 25/01/2026, chapeau lu dans Chrome (tour de France « afin de convaincre 500 maires de parrainer sa candidature ») ; 3 mesures (programme détaillé en PDF, page programme) ; « collectif citoyen non déclaré » : sans parti."
+    }
+  },
+  {
+    "id": "erwan-rohou",
+    "nom": "Erwan Rohou",
+    "partiId": "mouvement-ecologiste-independant",
+    "avatar": "ER",
+    "biographie": "Ingénieur, 25 ans à la SNCF puis directeur de la maintenance du tramway de Luxembourg depuis 2019, trésorier du Mouvement écologiste indépendant.",
+    "candidature": {
+      "statut": "investie",
+      "date": "2026-09-02",
+      "sourceUrl": "https://infodujour.fr/politique/elections/presidentielles/86679-le-mouvement-ecologiste-independant-a-designe-son-candidat-a-la-presidentielle"
+    },
+    "programme": {
+      "statut": "partiel",
+      "url": "https://les-ecologistes-mei.org/programme-du-mei/"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "7bb29c7e",
+      "note": "2026-12-03 confirmée : désigné par le conseil national du mouvement fin août à Rodez, annonce Infodujour du 02/09/2026 ; 6 citations exactes (Livre blanc du 02/11/2026, programme du mouvement) ; portrait Commons en attente de permission (« Do not reuse (yet)! ») : initiales."
+    }
+  },
+  {
+    "id": "serge-tinland",
+    "nom": "Serge Tinland",
+    "avatar": "ST",
+    "biographie": "Ancien plongeur professionnel puis responsable des formations d'un institut aéronautique de Nice (2002-2020), déjà candidat sans étiquette en 2017 et 2022.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-09-25",
+      "sourceUrl": "https://fr.linkedin.com/posts/serge-tinland-a9379a89_serge-tinland-pr%C3%A9sidentielle-2027-activity-7509013564091723776-Lvjm"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://www.sergetinland2027.fr/"
+    },
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "4bf1cdce",
+      "note": "2026-12-03 confirmée : communiqué LinkedIn du 25/09/2026 (« j'officialise aujourd'hui ma troisième candidature ») ; 7 citations exactes, une page par thème de sergetinland2027.fr ; sans étiquette."
     }
   }
 ]

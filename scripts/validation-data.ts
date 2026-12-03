@@ -57,6 +57,9 @@ function csvValidation(row: Record<string, string>): Validation | undefined {
 export function elements(today: string): Element[] {
   const candidats = readJson('candidats.json');
   const programmeDate = new Map(candidats.map((c) => [c.id, (c.programme as { date?: string } | undefined)?.date]));
+  // Candidature retirée : son archive ne se périme plus, elle n'est relue que si on la modifie.
+  const retires = new Set(candidats.filter((c) => c.retrait).map((c) => c.id));
+  const partisEnLice = new Set(candidats.filter((c) => !c.retrait).map((c) => c.partiId));
   const out: Element[] = [];
 
   for (const file of fs.readdirSync(CSV_DIR).filter((f) => f.endsWith('.csv')).sort()) {
@@ -64,12 +67,12 @@ export function elements(today: string): Element[] {
     for (const row of csvRows(file)) {
       const emp = empreinte(csvContenu(row));
       const validation = csvValidation(row);
-      const date = programmeDate.get(candidatId);
+      const date = retires.has(candidatId) ? undefined : programmeDate.get(candidatId);
       const s = statutValidation({
         validation,
         empreinte: emp,
         today,
-        delaiJours: row.type_source === 'programme_2027' ? null : DELAIS.proposition,
+        delaiJours: row.type_source === 'programme_2027' || retires.has(candidatId) ? null : DELAIS.proposition,
         faitNouveau: date ? { date, motif: 'programme publié' } : undefined,
       });
       out.push({ genre: 'proposition', id: row.id, candidatId, empreinte: emp, validation, ...s });
@@ -79,8 +82,9 @@ export function elements(today: string): Element[] {
   for (const [genre, file] of Object.entries(JSON_FILES) as [Exclude<Genre, 'proposition'>, string][]) {
     for (const item of readJson(file)) {
       const emp = empreinte(contenu(item));
+      const archive = (genre === 'candidat' && retires.has(item.id)) || (genre === 'parti' && !partisEnLice.has(item.id));
       const delaiJours =
-        genre === 'loi' ? (item.statut === 'en_cours' ? DELAIS.loiEnCours : null) : genre === 'enjeu' ? null : DELAIS[genre];
+        genre === 'loi' ? (item.statut === 'en_cours' ? DELAIS.loiEnCours : null) : genre === 'enjeu' || archive ? null : DELAIS[genre];
       const s = statutValidation({ validation: item.validation, empreinte: emp, today, delaiJours });
       out.push({ genre, id: item.id, candidatId: genre === 'candidat' ? item.id : undefined, empreinte: emp, validation: item.validation, ...s });
     }

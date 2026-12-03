@@ -32,7 +32,10 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   { candidatId: 'natacha-polony', auteur: 'Georges Biard', licence: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg' },
   { candidatId: 'xavier-bertrand', auteur: 'Claudio Centonze / European Union, 2025 / EC - Audiovisual Service', licence: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_(2025)_(cropped).jpg' },
   { candidatId: 'teddy-riner', auteur: 'Georges Biard', licence: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg' },
+  { candidatId: 'dominique-de-villepin', auteur: 'Georges Seguin (Okki)', licence: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg' },
   { candidatId: 'francis-lalanne', auteur: 'Nicolas Richoffer', licence: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Francis_Lalanne_2017.jpg' },
+  { candidatId: 'gilles-platret', auteur: 'Jérémy Viger', licence: 'CC0 1.0', url: 'https://commons.wikimedia.org/wiki/File:GPlatret.jpg' },
+  { candidatId: 'juan-branco', auteur: 'Vaughn Ridley / Web Summit via Sportsfile', licence: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg' },
 ];
 
 export interface FontCredit {

@@ -1,12 +1,12 @@
 {
   "metadata": {
-    "generatedAt": "2026-11-13T23:31:35.437Z",
-    "partisCount": 24,
-    "candidatsCount": 27,
+    "generatedAt": "2026-12-03T21:20:32.586Z",
+    "partisCount": 28,
+    "candidatsCount": 37,
     "thematiquesCount": 12,
-    "propositionsCount": 195,
+    "propositionsCount": 269,
     "loisCount": 53,
-    "enjeuxCount": 16
+    "enjeuxCount": 17
   },
   "partis": [
     {
@@ -276,6 +276,37 @@
         "election": "européennes 2024",
         "sourceUrl": "https://www.val-de-marne.gouv.fr/contenu/telechargement/24497/189390/file/Europ%C3%A9ennes%202024%20-%20R%C3%A9sultats%20-%20Communes_2024-06-11_11h32.pdf"
       }
+    },
+    {
+      "id": "la-france-humaniste",
+      "nom": "La France Humaniste",
+      "couleur": "#0F1822",
+      "siteWeb": "https://lafrancehumaniste.fr"
+    },
+    {
+      "id": "solution-democratique",
+      "nom": "Solution Démocratique",
+      "couleur": "#00E0E9",
+      "nuanceOfficielle": {
+        "code": "DIV",
+        "libelle": "Divers",
+        "election": "législative partielle 2026 (Haute-Savoie, 3e circonscription)",
+        "sourceUrl": "https://www.haute-savoie.gouv.fr/contenu/telechargement/50362/318806/file/20260126+%C3%A9lections+l%C3%A9gislatives+tour+1+d%C3%A9finitifs.pdf"
+      },
+      "siteWeb": "https://solutiondemocratique.fr"
+    },
+    {
+      "id": "les-ruches",
+      "nom": "Les Ruches",
+      "couleur": "#EDB910",
+      "siteWeb": "https://ruches.org"
+    },
+    {
+      "id": "mouvement-ecologiste-independant",
+      "nom": "Mouvement Ecologiste Indépendant",
+      "sigle": "MEI",
+      "couleur": "#002882",
+      "siteWeb": "https://les-ecologistes-mei.org"
     }
   ],
   "thematiques": [
@@ -418,7 +449,8 @@
       },
       "programme": {
         "statut": "partiel",
-        "url": "https://www.edouardphilippe.fr/#priorites"
+        "url": "https://www.edouardphilippe.fr/programme",
+        "date": "2026-11-18"
       },
       "parti": "Horizons",
       "couleurParti": "#002B7F"
@@ -540,6 +572,10 @@
       "programme": {
         "statut": "partiel",
         "url": "https://nouspresident.fr/notre-programme/"
+      },
+      "retrait": {
+        "date": "2026-11-21",
+        "sourceUrl": "https://fr.news.yahoo.com/sport/francois-ruffin-retire-candidature-a-181352223.html"
       },
       "parti": "Debout !",
       "couleurParti": "#EF4444"
@@ -750,6 +786,11 @@
         "statut": "partiel",
         "url": "https://www.karimbouamrane2027.org/output/pdf/manifeste-karim-bouamrane-2027-v2.pdf"
       },
+      "retrait": {
+        "date": "2026-12-03",
+        "sourceUrl": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
+        "soutienId": "raphael-glucksmann"
+      },
       "parti": "La France Humaine et Forte",
       "couleurParti": "#1B4F72"
     },
@@ -834,7 +875,8 @@
         "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/la-resignation-n-est-pas-une-option-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-2027_8274359.html"
       },
       "programme": {
-        "statut": "aucun"
+        "statut": "partiel",
+        "url": "https://www.riner2027.fr/"
       },
       "parti": "Indépendant",
       "couleurParti": "#6B7280"
@@ -868,6 +910,213 @@
       },
       "programme": {
         "statut": "aucun"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "dominique-de-villepin",
+      "nom": "Dominique de Villepin",
+      "partiId": "la-france-humaniste",
+      "avatar": "DDV",
+      "biographie": "Ancien Premier ministre (2005-2007) et ancien ministre des Affaires étrangères (2002-2004), fondateur du mouvement La France Humaniste en 2025.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-11-20",
+        "sourceUrl": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/"
+      },
+      "parti": "La France Humaniste",
+      "couleurParti": "#0F1822"
+    },
+    {
+      "id": "gilles-platret",
+      "nom": "Gilles Platret",
+      "avatar": "GP",
+      "biographie": "Historien, maire de Chalon-sur-Saône depuis 2014 et conseiller régional de Bourgogne-Franche-Comté depuis 2015, ancien porte-parole des Républicains.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-10-09",
+        "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063"
+      },
+      "programme": {
+        "statut": "aucun"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "clara-egger",
+      "nom": "Clara Egger",
+      "partiId": "solution-democratique",
+      "avatar": "CE",
+      "biographie": "Professeure de sciences politiques, déjà candidate en 2022, où elle a recueilli 36 parrainages d'élus.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-04-20",
+        "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/04/CP-presidentielle2027-clara-egger-candidate.pdf"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+      },
+      "parti": "Solution Démocratique",
+      "couleurParti": "#00E0E9"
+    },
+    {
+      "id": "benoit-mathieu",
+      "nom": "Benoit Mathieu",
+      "avatar": "BM",
+      "biographie": "Ingénieur de formation et ancien professeur, il parcourt la France à vélo depuis mars 2026 pour réunir les 500 parrainages d'élus.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-03-30",
+        "sourceUrl": "https://www.thevox.fr/actualite/societe/a-velo-vers-l-elysee-le-pari-de-benoit-mathieu-112795/"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://benoitmathieu2027.fr/programme"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "juan-branco",
+      "nom": "Juan Branco",
+      "partiId": "les-ruches",
+      "avatar": "JB",
+      "biographie": "Avocat et docteur en droit, ancien conseiller de WikiLeaks et de Julian Assange, auteur de l'essai Crépuscule (2019).",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2025-12-19",
+        "sourceUrl": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://ruches.org/le-projet"
+      },
+      "parti": "Les Ruches",
+      "couleurParti": "#EDB910"
+    },
+    {
+      "id": "augustin-billetdoux",
+      "nom": "Augustin Billetdoux",
+      "avatar": "AB",
+      "biographie": "Auteur de romans et de pièces de théâtre, ancien conseiller d'un député écologiste et cadre dans une ONG.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2025-09-25",
+        "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU"
+      },
+      "programme": {
+        "statut": "aucun"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "joel-cheve",
+      "nom": "Joël Chevé",
+      "avatar": "JC",
+      "biographie": "Masseur-kinésithérapeute dans la Manche, fondateur et président de La France Adulte, association politique déclarée en 2023.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-03-27",
+        "sourceUrl": "https://joelcheve.fr/assets/docs/lettre-LaFA.pdf"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://joelcheve.fr/programme/"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "christian-collovati",
+      "nom": "Christian Collovati",
+      "avatar": "CC",
+      "biographie": "Ancien officier marinier et sous-marinier, 25 ans dans la Marine nationale, aujourd'hui salarié d'une entreprise privée à Brest.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-05-23",
+        "sourceUrl": "https://fr.linkedin.com/posts/christian-collovati-a3128a105_ma-candidature-%C3%A0-la-pr%C3%A9sidence-de-la-r%C3%A9publique-activity-7464039310984634368-2cCf"
+      },
+      "programme": {
+        "statut": "partiel",
+        "url": "https://www.xn--lepeuplefranais2027-hyb.fr/"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "jean-francois-legendre",
+      "nom": "Jean-François Legendre",
+      "avatar": "JFL",
+      "biographie": "Ancien chef d'entreprise installé à Riez (Alpes-de-Haute-Provence), il porte le mouvement citoyen À nous maintenant, fondé en 2026.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-05-23",
+        "sourceUrl": "https://www.tv83.info/le-mouvement-citoyen-a-nous-maintenant-emerge/"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "manolo-mlekuz",
+      "nom": "Manolo Mlekuz",
+      "avatar": "ML",
+      "biographie": "Étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-01-25",
+        "sourceUrl": "https://www.sudouest.fr/votre-region/presidentielle-2027-je-me-suis-dit-qu-il-fallait-reinventer-les-regles-a-19-ans-il-part-a-la-conquete-de-l-elysee-27495541.php"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://trajectoire2027.fr/programme"
+      },
+      "parti": "Indépendant",
+      "couleurParti": "#6B7280"
+    },
+    {
+      "id": "erwan-rohou",
+      "nom": "Erwan Rohou",
+      "partiId": "mouvement-ecologiste-independant",
+      "avatar": "ER",
+      "biographie": "Ingénieur, 25 ans à la SNCF puis directeur de la maintenance du tramway de Luxembourg depuis 2019, trésorier du Mouvement écologiste indépendant.",
+      "candidature": {
+        "statut": "investie",
+        "date": "2026-09-02",
+        "sourceUrl": "https://infodujour.fr/politique/elections/presidentielles/86679-le-mouvement-ecologiste-independant-a-designe-son-candidat-a-la-presidentielle"
+      },
+      "programme": {
+        "statut": "partiel",
+        "url": "https://les-ecologistes-mei.org/programme-du-mei/"
+      },
+      "parti": "Mouvement Ecologiste Indépendant",
+      "couleurParti": "#002882",
+      "sigleParti": "MEI"
+    },
+    {
+      "id": "serge-tinland",
+      "nom": "Serge Tinland",
+      "avatar": "ST",
+      "biographie": "Ancien plongeur professionnel puis responsable des formations d'un institut aéronautique de Nice (2002-2020), déjà candidat sans étiquette en 2017 et 2022.",
+      "candidature": {
+        "statut": "annoncee",
+        "date": "2026-09-25",
+        "sourceUrl": "https://fr.linkedin.com/posts/serge-tinland-a9379a89_serge-tinland-pr%C3%A9sidentielle-2027-activity-7509013564091723776-Lvjm"
+      },
+      "programme": {
+        "statut": "complet",
+        "url": "https://www.sergetinland2027.fr/"
       },
       "parti": "Indépendant",
       "couleurParti": "#6B7280"
@@ -1078,6 +1327,108 @@
       "contexte": "Programme synthétique 2027 (novembre 2026), p. 44. Le NutriScore deviendrait obligatoire. Prévoit aussi au moins deux repas végétariens par semaine en restauration collective et la transparence sur les marges de la grande distribution."
     },
     {
+      "id": "prop-ab-1",
+      "ref": "P-571",
+      "candidatId": "augustin-billetdoux",
+      "thematiqueId": "economie",
+      "sujetId": "aides-publiques-entreprises",
+      "titre": "Remettre à plat les aides publiques aux entreprises et les réserver à celles qui servent le bien commun",
+      "description": "« En début de mandat on remet tout à plat [...] les entreprises, les investisseurs, et les épargnants, qui font le pari de servir le bien commun, doivent être aidés massivement. Et certaines entreprises ne doivent plus être aidées. »",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU",
+      "dateDeclaration": "2025-09-25",
+      "typeSource": "prise_de_position",
+      "contexte": "Vidéo de déclaration de candidature, d'après ses sous-titres. Sont visés 200 milliards d'euros par an d'aides (exonérations de cotisations, niches fiscales, subventions), que l'État conditionnerait ; critères cités : emploi, écarts de salaires, pénibilité, insertion, empreinte écologique."
+    },
+    {
+      "id": "prop-ab-2",
+      "ref": "P-751",
+      "candidatId": "augustin-billetdoux",
+      "thematiqueId": "societe",
+      "sujetId": "enfance-famille",
+      "titre": "Instaurer pour les pères un congé paternité égal au congé maternité",
+      "description": "« Bien sûr, un congé paternité égal au congé maternité, [...] alors qu'en découlent beaucoup d'autres inégalités. »",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU",
+      "dateDeclaration": "2025-09-25",
+      "typeSource": "prise_de_position",
+      "contexte": "Vidéo de déclaration de candidature (9 min 42), d'après les sous-titres publiés avec la vidéo. Mesure citée dans une liste de réponses de l'État présentées comme évidentes (« Bien sûr »), sans durée ni modalités."
+    },
+    {
+      "id": "prop-ab-3",
+      "ref": "P-934",
+      "candidatId": "augustin-billetdoux",
+      "thematiqueId": "environnement",
+      "sujetId": "climat-emissions",
+      "titre": "Mettre en place une planification écologique pilotée par l'État",
+      "description": "« Bien sûr une planification écologique où l'Etat impose le menu mais pas les plats. »",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU",
+      "dateDeclaration": "2025-09-25",
+      "typeSource": "prise_de_position",
+      "contexte": "Vidéo de déclaration de candidature (9 min 42), d'après les sous-titres publiés avec la vidéo. Image employée : l'État « impose le menu mais pas les plats » ; citée à côté d'un protectionnisme écologique, sans objectifs chiffrés ni calendrier."
+    },
+    {
+      "id": "prop-ab-4",
+      "ref": "P-214",
+      "candidatId": "augustin-billetdoux",
+      "thematiqueId": "economie",
+      "sujetId": "impots-patrimoine",
+      "titre": "Créer un impôt de solidarité sur la fortune (ISF) dit climatique",
+      "description": "« Bien sûr la réforme de l'héritage et des tranches d'impôt. Bien sûr l'ISF climatique »",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU",
+      "dateDeclaration": "2025-09-25",
+      "typeSource": "prise_de_position",
+      "contexte": "Vidéo de déclaration de candidature (9 min 42), d'après les sous-titres publiés avec la vidéo. Citée dans la même liste, avec la réforme de l'héritage et des tranches d'impôt ; la vidéo ne précise ni l'assiette ni le taux de cet impôt."
+    },
+    {
+      "id": "prop-ab-5",
+      "ref": "P-395",
+      "candidatId": "augustin-billetdoux",
+      "thematiqueId": "international",
+      "sujetId": "normes-europeennes-importations",
+      "titre": "Mettre en place un protectionnisme écologique dans les échanges commerciaux de la France",
+      "description": "« Oui la réponse aux urgences viendra en partie d'une action de l'Etat. Bien sûr un protectionnisme écologique. »",
+      "sourceUrl": "https://fr.linkedin.com/posts/augustin-billetdoux-26a04b152_aucune-pr%C3%A9tendante-%C3%A0-2027-ne-propose-ce-activity-7376900103220928512-0dGU",
+      "dateDeclaration": "2025-09-25",
+      "typeSource": "prise_de_position",
+      "contexte": "Vidéo de déclaration de candidature (9 min 42), d'après les sous-titres publiés avec la vidéo. Mesure citée sans détail (ni produits visés, ni droits de douane) en tête de la liste des réponses de l'État aux urgences sociales et écologiques."
+    },
+    {
+      "id": "prop-bm-1",
+      "ref": "P-592",
+      "candidatId": "benoit-mathieu",
+      "thematiqueId": "institutions",
+      "titre": "Confier à 500 citoyens tirés au sort l'écriture d'une nouvelle Constitution pour la France",
+      "description": "« Confier à 500 citoyens tirés au sort la rédaction de la nouvelle Constitution. »",
+      "sourceUrl": "https://benoitmathieu2027.fr/programme",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du site de campagne. Tirage encadré par le Conseil économique, social et environnemental, groupe varié (âge, genre, diplôme, territoires, outre-mer) ; neuf mois de travaux en douze sessions de trois jours, avec experts.",
+      "enjeuId": "constitution-tirage-au-sort",
+      "sens": "pour"
+    },
+    {
+      "id": "prop-bm-2",
+      "ref": "P-949",
+      "candidatId": "benoit-mathieu",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Organiser deux référendums : l'un pour lancer la nouvelle Constitution, l'autre pour l'adopter",
+      "description": "« Engager la procédure constitutionnelle de référendum prévue par l’article 11 pour que les Français valident le processus dès le début et se prononcent sur le texte issu des travaux à la fin. »",
+      "sourceUrl": "https://benoitmathieu2027.fr/programme",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du site de campagne. Vote accompagné d'une présentation des effets, d'avis contradictoires et des règles de passage. Coût estimé : 17 à 33 millions d'euros pour la convention, 150 à 220 millions pour un référendum."
+    },
+    {
+      "id": "prop-bm-3",
+      "ref": "P-230",
+      "candidatId": "benoit-mathieu",
+      "thematiqueId": "institutions",
+      "sujetId": "pouvoirs-du-president",
+      "titre": "Démissionner de la présidence une fois la nouvelle Constitution adoptée, puis organiser de nouvelles élections",
+      "description": "« Démission du président [...] Sa mission de refonte des institutions est accomplie. [...] Nouvelles élections [...] Organisées selon les nouvelles règles de la nouvelle Constitution. »",
+      "sourceUrl": "https://benoitmathieu2027.fr/le-candidat",
+      "typeSource": "programme_2027",
+      "contexte": "Page de présentation du site de campagne, étapes 4 et 5 sur 5, après le tirage au sort, l'écriture collective et le référendum. Pendant ce temps, le pays reste gouverné par le Premier ministre de la majorité."
+    },
+    {
       "id": "prop-br-1",
       "ref": "P-961",
       "candidatId": "bruno-retailleau",
@@ -1178,6 +1529,110 @@
       "sourceUrl": "https://republicains.fr/wp-content/uploads/2026/05/LR_Logement.pdf",
       "typeSource": "programme_2027",
       "contexte": "Livret thématique sur le logement (mai 2026), p. 36, proposition 9. Procédure lancée dès le constat par les forces de l'ordre ou un commissaire de justice ; le propriétaire pourrait faire couper l'eau et l'électricité. Les décisions d'expulsion seraient exécutées sous 30 jours."
+    },
+    {
+      "id": "prop-ce-1",
+      "ref": "P-533",
+      "candidatId": "clara-egger",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Soumettre à référendum une révision de la Constitution pour que les citoyens exercent directement leur souveraineté",
+      "description": "« Dans la semaine qui suit la nomination du Premier ministre, et sur sa proposition, soumettre à référendum la révision de l’article 89 publiée sur notre site, qui permettra aux citoyens français d’exercer directement leur souveraineté. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 11 : référendum organisé dans la semaine qui suit la nomination du Premier ministre, par l'article 11. Présenté p. 7 comme l'engagement numéro un : 700 000 signatures en 18 mois, référendum obligatoire sur toute révision."
+    },
+    {
+      "id": "prop-ce-2",
+      "ref": "P-176",
+      "candidatId": "clara-egger",
+      "thematiqueId": "economie",
+      "sujetId": "depenses-dette",
+      "titre": "Soumettre chaque année à référendum le budget de l'État voté par le Parlement",
+      "description": "« Aucun déficit ne pourra être inscrit dans la loi de finances sans le consentement explicite des électeurs. Chaque année, la loi de finances adoptée par le Parlement sera soumise à référendum. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 13. Budget déposé début septembre, vote des électeurs mi-décembre. En cas de rejet, loi spéciale reconduisant les dépenses de fonctionnement de l'année précédente jusqu'à un nouveau projet approuvé."
+    },
+    {
+      "id": "prop-ce-3",
+      "ref": "P-895",
+      "candidatId": "clara-egger",
+      "thematiqueId": "travail",
+      "sujetId": "retraites",
+      "titre": "Enquêter sur les régimes spéciaux de retraite, notamment ceux des hauts fonctionnaires et des responsables politiques",
+      "description": "« Le président fera réaliser une enquête sur les catégories qui bénéficient de régimes spéciaux de retraite, en particulier les hauts fonctionnaires et les responsables politiques. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 18. État des lieux rendu public, pour que les citoyens puissent engager eux-mêmes une réforme. Les principales réformes des retraites seraient soumises à référendum."
+    },
+    {
+      "id": "prop-ce-4",
+      "ref": "P-890",
+      "candidatId": "clara-egger",
+      "thematiqueId": "environnement",
+      "sujetId": "nucleaire",
+      "titre": "Soumettre à référendum une loi fixant la place du nucléaire dans l'énergie de la France",
+      "description": "« L’un des enjeux centraux de la politique énergétique française est de clarifier la place du nucléaire [...] En l’absence d’initiative citoyenne, le président soumettra à référendum un projet de loi d’orientation proposé par le gouvernement. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 19-20. Question posée : investir à long terme dans le nucléaire ou s'appuyer sur lui pour une transition. Le président ne prendrait pas position ; des experts étudieraient ensuite l'approvisionnement sur 50 ans."
+    },
+    {
+      "id": "prop-ce-5",
+      "ref": "P-709",
+      "candidatId": "clara-egger",
+      "thematiqueId": "international",
+      "sujetId": "union-europeenne",
+      "titre": "Négocier la sortie de l'Union européenne si les Français votent pour la quitter",
+      "description": "« [...] si les Français décident que la France doit quitter l’Union européenne, ce qui est leur droit, le président respectera leur volonté et négociera la sortie dans leur intérêt. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 24. Le président négocierait aussi des clauses de retrait pour les engagements rejetés par vote direct ; sans vote de sortie, il défendrait une Union où chaque peuple choisit ses coopérations."
+    },
+    {
+      "id": "prop-ce-6",
+      "ref": "P-352",
+      "candidatId": "clara-egger",
+      "thematiqueId": "securite",
+      "sujetId": "police-maintien-ordre",
+      "titre": "Laisser aux citoyens le dernier mot, par initiative citoyenne, sur les missions de la police, de l'armée et des services publics",
+      "description": "« Être garant, c’est pouvoir décider en dernier ressort, par l’initiative citoyenne, des missions, des pratiques et des règles de conduite de la police, de l’armée et des autres services publics [...] »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 16. La sécurité resterait du ressort du gouvernement, responsable devant le Parlement ; le président assurerait la transparence des missions de l'État et justifierait publiquement les nominations civiles et militaires."
+    },
+    {
+      "id": "prop-ce-7",
+      "ref": "P-171",
+      "candidatId": "clara-egger",
+      "thematiqueId": "societe",
+      "sujetId": "immigration-asile",
+      "titre": "Soumettre à référendum les grandes décisions sur l'immigration si assez de Français le demandent",
+      "description": "« Les décisions les plus importantes en matière migratoire seront soumises à référendum si suffisamment de Français le demandent. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 20-21. Dès la première année, bilan public des politiques migratoires des trente dernières années : critères d'installation, qui les fixe, qui en bénéficie. Le seuil de demande n'est pas chiffré."
+    },
+    {
+      "id": "prop-ce-8",
+      "ref": "P-362",
+      "candidatId": "clara-egger",
+      "thematiqueId": "sante",
+      "sujetId": "hopital-public",
+      "titre": "Soumettre à référendum les grandes décisions de santé, notamment l'investissement dans les systèmes de santé",
+      "description": "« Les décisions les plus importantes, notamment l’investissement sur les systèmes de santé, seront soumises à référendum, dans le respect des droits fondamentaux et des engagements de la France. »",
+      "sourceUrl": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "dateDeclaration": "2026-11-05",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027, p. 25-26. Le gouvernement dresserait un bilan public régulier du système de santé : accès aux soins, prévention, délais de prise en charge, répartition des soignants sur le territoire."
     },
     {
       "id": "prop-dl-1",
@@ -1368,13 +1823,108 @@
       "ref": "P-919",
       "candidatId": "delphine-batho",
       "thematiqueId": "environnement",
+      "sujetId": "adaptation-chaleur",
       "titre": "Créer une sécurité sociale climatique face aux dommages des catastrophes",
       "description": "« Face aux inégalités liées aux dommages des catastrophes, j'engagerai la création d'une sécurité sociale climatique. »",
       "sourceUrl": "https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « La sécurité climatique et la paix », point 4 « Organiser une sécurité sociale climatique collective ». Le même point prévoit d'adapter les écoles et les hôpitaux au climat et de développer la géothermie et l'autoconsommation collective.",
-      "enjeuId": "securite-sociale-climatique",
-      "sens": "pour"
+      "contexte": "Site de campagne, priorité « La sécurité climatique et la paix », point 4 « Organiser une sécurité sociale climatique collective ». Le même point prévoit d'adapter les écoles et les hôpitaux au climat et de développer la géothermie et l'autoconsommation collective."
+    },
+    {
+      "id": "prop-dv-1",
+      "ref": "P-513",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "economie",
+      "sujetId": "depenses-dette",
+      "titre": "Fixer par une loi organique une trajectoire des déficits sur cinq ans, contrôlée par le Conseil constitutionnel",
+      "description": "« En fixant par loi organique une règle pluriannuelle pour les déficits définissant une trajectoire de déficits pour les cinq années de la législature, obligeant les lois de finances annuelles à la conformité à la trajectoire et à la sincérité, sous la censure du Conseil Constitutionnel »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 1, proposition 1. Stabilisateurs automatiques en cas de dérapage ; dérogation possible à une majorité des trois cinquièmes. Objectif : passer sous 3 % de déficit en 2031 (2,9 %), proposition 2."
+    },
+    {
+      "id": "prop-dv-2",
+      "ref": "P-332",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "travail",
+      "sujetId": "retraites",
+      "titre": "Passer à une retraite par points où chacun part à l'âge qu'il choisit, avec une part de capitalisation publique",
+      "description": "« une clarification du système de retraite autour d’un système à trois étages obligatoires » ; « Chacun part à l’âge qu’il souhaite en fonction d’une formule de calcul universelle intégrant le nombre de points acquis, la valeur du point au moment du départ et l’espérance de vie » ; « un étage de solidarité nationale sous forme d’une retraite par capitalisation publique à rendement fixe »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 16, proposition 162. Trois étages : retraite minimum garantie par l'État ; régime majoritaire par répartition, à points, géré par les partenaires sociaux ; capitalisation publique à rendement fixe, 15 milliards par an. Pénibilité compensée par des points additionnels."
+    },
+    {
+      "id": "prop-dv-3",
+      "ref": "P-150",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Permettre aux citoyens de provoquer un référendum par pétition, après au moins un an de débat",
+      "description": "« Créer le dispositif du référendum citoyen en permettant sur pétition d’une proportion significative d’électeurs validés par le Conseil Constitutionnel la tenue d’un référendum sur le périmètre de l’article 11 de la Constitution, hors révision de la Constitution. »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 8, proposition 74. Avant le vote, au moins un an de « consentement éclairé » : rapport public d'experts, convention citoyenne, conférence sociale, débat parlementaire. Seuil de signatures non chiffré."
+    },
+    {
+      "id": "prop-dv-4",
+      "ref": "P-871",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "securite",
+      "sujetId": "trafic-de-drogue",
+      "titre": "Créer une agence de renseignement contre le narcotrafic, sur le modèle de l'agence antidrogue américaine",
+      "description": "« Créer une agence de renseignement contre le narcotrafic, sur le modèle de la DEA. » ; « une structure dédiée et étoffée réunira enquête, renseignement financier et coopération internationale pour démanteler les têtes de réseau et saisir les avoirs »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 7, proposition 67. L'agence irait plus loin que l'office antistupéfiants actuel : viser les têtes de réseau et saisir leurs avoirs « plutôt que d’interpeller sans fin les petites mains »."
+    },
+    {
+      "id": "prop-dv-5",
+      "ref": "P-689",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "logement",
+      "sujetId": "logement-social",
+      "titre": "Produire 500 000 logements par an, dont 100 000 logements sociaux, sans toujours construire à neuf",
+      "description": "« Planifier avec les régions et les communes une montée en charge sur le quinquennat pour produire 500 000 logements par an, sans toujours construire à neuf » ; « en lançant des chantiers nationaux de production de 100 000 logements sociaux par an. »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 12, proposition 107. Montée en charge sur le quinquennat ; densification du bâti dans les zones en tension ; aides à la pierre réorientées vers l'adaptation des logements existants."
+    },
+    {
+      "id": "prop-dv-6",
+      "ref": "P-508",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "education",
+      "sujetId": "metier-enseignant",
+      "titre": "Revaloriser d'au moins 10 % les métiers pédagogiques de l'école",
+      "description": "« Revaloriser les métiers pédagogiques d’au moins 10 % et organiser une conférence sociale des métiers pédagogiques pour engager la transformation des cadres du métier »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 20, proposition 189. La conférence sociale porterait sur des permanences éducatives, des tâches diversifiées au fil de l'année et de la carrière, et des équipes pédagogiques multidisciplinaires et autonomes."
+    },
+    {
+      "id": "prop-dv-7",
+      "ref": "P-326",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "environnement",
+      "sujetId": "climat-emissions",
+      "titre": "Fixer un prix du carbone en maintenant le prix du carburant entre 1,75 et 2,50 euros le litre",
+      "description": "« En fixant un prix au carbone en France, et autant que possible, dans le monde. » ; « Le prix du carburant sera plafonné à 2,50 euros par litre, par une réduction des accises en cas de dépassement et maintenu à 1,75 euros par litre par une augmentation respective de l’accise lorsqu’il baissera en dessous. »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 1, proposition 4. Encadrement fiscal du prix des produits fossiles pour un « signal prix durable » ; le prix du gaz serait tenu entre le prix de l'électricité et son double."
+    },
+    {
+      "id": "prop-dv-8",
+      "ref": "P-341",
+      "candidatId": "dominique-de-villepin",
+      "thematiqueId": "societe",
+      "sujetId": "droits-des-etrangers",
+      "titre": "Enregistrer obligatoirement les données biométriques des étrangers présents sans titre de séjour",
+      "description": "« Créer un statut d’enregistrement biométrique obligatoire pour connaître et accompagner les étrangers présents sur le territoire sans titre de séjour. »",
+      "sourceUrl": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+      "typeSource": "programme_2027",
+      "contexte": "Programme présidentiel 2027 en ligne, chapitre 6, proposition 55. Selon le texte, près de la moitié de ces personnes sont déjà connues par l'aide médicale d'État, l'autre moitié « échappe à toute connaissance de l’administration »."
     },
     {
       "id": "prop-ep-1",
@@ -1382,10 +1932,11 @@
       "candidatId": "edouard-philippe",
       "thematiqueId": "economie",
       "titre": "Porter la retraite à 65 ans et 45 années de cotisation en moins de 10 ans",
-      "description": "« porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans, pour ceux qui le peuvent. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere",
+      "description": "« Porter progressivement l’âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/retraites",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus prospère », sans hausse des cotisations ni baisse générale des pensions. Un Français sur trois pourrait partir avant 65 ans ; âges maintenus pour les personnes en mauvaise santé et départs anticipés pour carrières longues ; capitalisation collective pour tous les salariés.",
+      "contexte": "Site de campagne, page « Retraites » du programme (18/11/2026). Sans hausse des cotisations ni baisse des pensions ; un Français sur trois pourrait partir avant 65 ans, l'âge ne bougerait pas pour les personnes en mauvaise santé, départs anticipés maintenus pour les carrières longues ; capitalisation collective pour tous les salariés.",
       "enjeuId": "reculer-retraite",
       "sens": "pour"
     },
@@ -1396,10 +1947,11 @@
       "thematiqueId": "environnement",
       "sujetId": "nucleaire",
       "titre": "Relancer le nucléaire, développer les renouvelables et passer massivement à l'électricité",
-      "description": "« Assurer notre souveraineté énergétique en relançant le nucléaire (lancement de 8 EPR supplémentaires en plus des 6 déjà prévus), en développant les renouvelables et en électrifiant massivement nos usages. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante",
+      "description": "« Relancer le nucléaire et développer les renouvelables là où elles sont efficaces. » ; « Électrifier massivement nos usages pour sortir du pétrole et du gaz. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/energie",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus conquérante ». Objectif affiché : la souveraineté énergétique. L'action climatique viserait d'abord ce qui réduit vraiment les émissions, comme le fret de marchandises."
+      "contexte": "Site de campagne, page « Énergie » du programme (18/11/2026). Huit EPR en plus des six déjà prévus, soit 14 nouveaux réacteurs ; prix du carbone renforcé aux frontières européennes ; part du fret ferroviaire portée à 20 %."
     },
     {
       "id": "prop-ep-3",
@@ -1408,10 +1960,11 @@
       "thematiqueId": "education",
       "sujetId": "uniforme-autorite",
       "titre": "Laisser les chefs d'établissement imposer l'uniforme et participer au recrutement et à l'évaluation de leur équipe",
-      "description": "« Faire des chefs d'établissements les véritables patrons de l'école : liberté [...] d'imposer l'uniforme, de fixer les règles de discipline, de participer au recrutement et à l'évaluation de leur équipe. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants",
+      "description": "« que les chefs d’établissement puissent adapter les méthodes et les horaires, imposer l’uniforme ou organiser des rites républicains, fixer les règles de discipline et participer au recrutement et à l’évaluation de leur équipe. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/ecole",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus attentive à ses enfants ». Les chefs d'établissement fixeraient aussi la discipline ; la rémunération moyenne des enseignants augmenterait de 20 % sur le quinquennat."
+      "contexte": "Site de campagne, page « École » du programme (18/11/2026), réponse sur la liberté des écoles. Nouveau statut d'école publique autonome pour les établissements volontaires ; salaire moyen des enseignants augmenté de 20 % sur le quinquennat."
     },
     {
       "id": "prop-ep-6",
@@ -1419,22 +1972,24 @@
       "candidatId": "edouard-philippe",
       "thematiqueId": "international",
       "sujetId": "service-national",
-      "titre": "Passer à 250 000 réservistes et 50 000 places de service militaire volontaire par an",
-      "description": "« Porter le nombre de réservistes de 45 000 à 250 000 et le service militaire volontaire de 3 000 à 50 000 places par an. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure",
+      "titre": "Rétablir un service national obligatoire, militaire ou civil, et porter les réservistes à 250 000",
+      "description": "« Le rétablissement d’un service national obligatoire et universel, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/defense",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus sûre ». Contre 45 000 réservistes et 3 000 places aujourd'hui. Prévoit aussi plus de drones, un plan munitions, une flotte navale renforcée et une nouvelle loi de programmation militaire, dite « de la massification »."
+      "contexte": "Site de campagne, page « Défense » du programme (18/11/2026). Remplace le service militaire volontaire annoncé avant ; 45 000 réservistes aujourd'hui. Nouvelle loi de programmation militaire « de la massification » : plus de soldats, de drones et de munitions."
     },
     {
       "id": "prop-ep-7",
       "ref": "P-394",
       "candidatId": "edouard-philippe",
       "thematiqueId": "securite",
-      "titre": "Instaurer des peines planchers pour les infractions les plus graves",
-      "description": "« Mettre en place des peines planchers pour les infractions les plus graves, en particulier lorsqu'elles portent atteinte à l'intégrité physique des personnes dépositaires de l'autorité publique et des professeurs. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure",
+      "titre": "Rétablir les peines planchers pour les violences les plus graves",
+      "description": "« Le rétablissement des peines planchers. » ; « des peines planchers pour les violences les plus graves »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/justice",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus sûre », volet justice. Vise surtout les violences contre les représentants de l'autorité publique et les professeurs. Prévoit aussi des peines courtes dès la première infraction, la suppression du juge d'application des peines et un pouvoir de sanction pénale pour les maires.",
+      "contexte": "Site de campagne, page « Justice » du programme (18/11/2026). Prévoit aussi des peines de prison courtes dès la première infraction, la suppression du juge d'application des peines et 30 000 places de prison pour les peines courtes.",
       "enjeuId": "peines-planchers",
       "sens": "pour"
     },
@@ -1444,11 +1999,12 @@
       "candidatId": "edouard-philippe",
       "thematiqueId": "societe",
       "sujetId": "immigration-asile",
-      "titre": "Diviser par deux le nombre d'étrangers qui viennent s'installer en France",
-      "description": "« Un objectif clair : diviser par deux l'immigration dans notre pays. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure",
+      "titre": "Diviser par deux l'immigration légale, pour revenir au niveau d'il y a 15 ans",
+      "description": "« Diviser l’immigration légale par deux, pour la ramener au niveau d’il y a 15 ans. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/immigration",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus sûre », volet frontières. Prévoit aussi de suspendre le regroupement familial pendant le quinquennat, des quotas pour l'immigration économique et de dénoncer l'accord de 1968 avec l'Algérie."
+      "contexte": "Site de campagne, page « Immigration » du programme (18/11/2026). Prévoit aussi des quotas pour l'immigration de travail, un moratoire sur le regroupement familial et la dénonciation de l'accord franco-algérien de 1968."
     },
     {
       "id": "prop-ep-9",
@@ -1457,10 +2013,11 @@
       "thematiqueId": "institutions",
       "sujetId": "depenses-dette",
       "titre": "Inscrire dans la Constitution, par référendum, une règle d'or limitant les déficits",
-      "description": "« Inscrire dans la Constitution une règle d'or de maîtrise des déficits via un référendum »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere",
+      "description": "« Inscrire dans la Constitution une « règle d’or » budgétaire adoptée par référendum dès le début du quinquennat. »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/comptes-publics",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus prospère », volet comptes publics. Le déficit passerait de plus de 5 % à 2 % du produit intérieur brut à la fin du quinquennat ; un tiers des fonctionnaires partant à la retraite ne serait pas remplacé."
+      "contexte": "Site de campagne, page « Finances publiques » du programme (18/11/2026). Déficit ramené sous 2,5 % de la richesse nationale à la fin du quinquennat, soit près de 150 milliards d'économies ; aucun nouvel impôt pendant cinq ans."
     },
     {
       "id": "prop-ep-10",
@@ -1468,11 +2025,12 @@
       "candidatId": "edouard-philippe",
       "thematiqueId": "travail",
       "sujetId": "temps-de-travail",
-      "titre": "Exonérer d'impôt et de cotisations les heures en plus décidées dans l'entreprise",
-      "description": "« lorsqu'une entreprise décide, après discussion interne, de travailler plus longtemps, exonérer ces heures de cotisations sociales et d'impôt sur le revenu, soit environ 1 000 € de plus par an au SMIC pour deux heures de plus par semaine. »",
-      "sourceUrl": "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere",
+      "titre": "Exonérer d'impôt et de cotisations salariales les heures travaillées au-delà de 35 heures",
+      "description": "« Quand une entreprise décide, après discussion interne, d’allonger le temps de travail, les heures au-delà de 35 heures seront exonérées d’impôt et de cotisations salariales »",
+      "sourceUrl": "https://www.edouardphilippe.fr/programme/travail",
+      "dateDeclaration": "2026-11-18",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, priorité « Pour une France plus prospère », pour « que le travail supplémentaire paie ». La décision se prendrait entreprise par entreprise, après discussion interne ; gain chiffré pour un salarié au SMIC qui travaille deux heures de plus par semaine."
+      "contexte": "Site de campagne, page « Travail et salaires » du programme (18/11/2026). L'entreprise ne paierait plus de cotisations patronales au-delà de la 37e heure ; plus de 1 000 euros par an pour un salarié au SMIC qui travaille deux heures de plus par semaine."
     },
     {
       "id": "prop-ez-1",
@@ -1486,30 +2044,6 @@
       "dateDeclaration": "2026-09-17",
       "typeSource": "prise_de_position",
       "contexte": "Propos sur BFMTV en confirmant qu'il serait candidat, rapportés par Paris Match Belgique. Vise aussi tous les étrangers détenus et les condamnés sous bracelet électronique."
-    },
-    {
-      "id": "prop-ez-2",
-      "ref": "P-243",
-      "candidatId": "eric-zemmour",
-      "thematiqueId": "education",
-      "sujetId": "uniforme-autorite",
-      "titre": "Rendre obligatoire le port de la blouse pour les élèves de l'école primaire",
-      "description": "« Lutter contre le harcèlement scolaire, le communautarisme et les inégalités sociales en rendant le port de la blouse obligatoire à l'école primaire »",
-      "sourceUrl": "https://assets.nationbuilder.com/themes/61c071ce4764e8b1483d1a8c/attachments/original/1648220408/programme_eric_zemmour_presidentielle_2022.pdf?1648220408",
-      "typeSource": "programme_anterieur",
-      "contexte": "Programme présidentiel 2022, p. 22, faute de mesure plus récente sur la tenue des élèves. Le même programme (p. 10) veut « gommer les différences vestimentaires » à l'école."
-    },
-    {
-      "id": "prop-ez-4",
-      "ref": "P-957",
-      "candidatId": "eric-zemmour",
-      "thematiqueId": "institutions",
-      "sujetId": "union-europeenne",
-      "titre": "Faire primer les nouvelles lois françaises sur les traités et textes internationaux antérieurs",
-      "description": "« Instaurer la supériorité des nouvelles lois nationales sur tout texte international antérieur et sur tout acte dérivé qui en résulte en modifiant l'article 55 de la Constitution »",
-      "sourceUrl": "https://assets.nationbuilder.com/themes/61c071ce4764e8b1483d1a8c/attachments/original/1648220408/programme_eric_zemmour_presidentielle_2022.pdf?1648220408",
-      "typeSource": "programme_anterieur",
-      "contexte": "Programme présidentiel 2022, p. 6. Passe par une révision de l'article 55 de la Constitution et vaut aussi pour les actes dérivés des traités. Le Parlement réuni en Congrès, à la majorité des trois cinquièmes, aurait aussi le dernier mot sur une loi jugée contraire à la Constitution."
     },
     {
       "id": "prop-ez-6",
@@ -1575,6 +2109,128 @@
       "contexte": "Site de campagne, priorité sur la préférence nationale. Prévoit aussi de supprimer l'aide médicale d'État, qui prend en charge les soins des étrangers en situation irrégulière."
     },
     {
+      "id": "prop-ez-11",
+      "ref": "P-514",
+      "candidatId": "eric-zemmour",
+      "thematiqueId": "education",
+      "sujetId": "apprentissages-ecole",
+      "titre": "Mettre fin au collège unique et instaurer des examens exigeants à chaque cycle",
+      "description": "« Rétablir l’exigence, le mérite et la transmission de notre histoire et de notre culture : fin du collège unique, examens exigeants à chaque cycle. »",
+      "sourceUrl": "https://www.ericzemmour.fr/priorites",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne, page « Priorités » (2026), priorité « Une meilleure école pour vos enfants ». Recentrage de l'école sur les savoirs fondamentaux et la transmission de l'histoire et de la culture."
+    },
+    {
+      "id": "prop-ez-12",
+      "ref": "P-156",
+      "candidatId": "eric-zemmour",
+      "thematiqueId": "economie",
+      "sujetId": "impots-patrimoine",
+      "titre": "Supprimer les droits de succession et l'impôt sur la fortune",
+      "description": "« la fin des droits de succession et de l’impôt sur la fortune. »",
+      "sourceUrl": "https://www.ericzemmour.fr/priorites",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne, page « Priorités » (2026), priorité « Dépenser moins pour taxer moins ». Mesure présentée avec la suppression de la CSG des actifs et une baisse de 40 centimes des taxes sur les carburants."
+    },
+    {
+      "id": "prop-er-1",
+      "ref": "P-754",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "environnement",
+      "sujetId": "eolien-solaire",
+      "titre": "Éloigner les éoliennes terrestres des habitations et des élevages d'au moins dix fois leur hauteur",
+      "description": "« Spécifique éolien terrestre : créer une distance minimale éolienne = 10H. »",
+      "sourceUrl": "https://les-ecologistes-mei.org/wp-content/uploads/2026/11/Livre-blanc-sur-la-protection-de-lenvironnement_MEI_2-nov-2026.pdf",
+      "dateDeclaration": "2026-11-02",
+      "typeSource": "programme_2027",
+      "contexte": "Livre blanc pour la protection de l'environnement, p. 55. H est la hauteur hors tout de l'éolienne ; distance aux habitations ou aux élevages proportionnelle à cette hauteur, sans dérogation possible, par révision de l'article L 515-44 du code de l'environnement."
+    },
+    {
+      "id": "prop-er-2",
+      "ref": "P-935",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "institutions",
+      "sujetId": "mode-de-scrutin",
+      "titre": "Élire le Parlement et les assemblées locales à la proportionnelle avec un seuil de 5 %",
+      "description": "« Toutes les assemblées du pays (communes de plus de 3500 habitants, conseil général, conseil régional, Parlement) seront élues au scrutin proportionnel au seuil de 5 %. »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 36, sur lequel s'appuie le projet 2027. Communes de plus de 3 500 habitants, départements, régions et Parlement ; maires, présidents d'exécutif et président de la République élus au scrutin majoritaire direct à deux tours."
+    },
+    {
+      "id": "prop-er-3",
+      "ref": "P-216",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "travail",
+      "sujetId": "retraites",
+      "titre": "Pouvoir partir en retraite avant la durée de cotisation requise, avec une pension réduite d'autant",
+      "description": "« Le cotisant peut choisir de partir à la retraite avant cette échéance avec un revenu proportionnellement réduit. »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 17. Le nombre d'annuités pour le taux plein serait ajusté pour équilibrer l'assurance vieillesse ; on pourrait aussi travailler au-delà en cumulant salaire et retraite ; le niveau des retraites serait plafonné, à un seuil fixé par les partenaires sociaux."
+    },
+    {
+      "id": "prop-er-4",
+      "ref": "P-749",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "international",
+      "sujetId": "otan",
+      "titre": "Défendre une défense européenne autonome qui rendrait à terme l'Alliance atlantique (OTAN) inutile",
+      "description": "« La France plaide la création d’une défense européenne autonome, dont la seule mission est d’assurer la sécurité du territoire européen et de ses habitants. A terme, cette défense rendra inutile l’existence de l’OTAN. »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 33, chapitre sur la paix. La même partie propose d'élargir la compétence du tribunal international aux délits écologiques et de transférer le siège des Nations unies à Oslo."
+    },
+    {
+      "id": "prop-er-5",
+      "ref": "P-930",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "societe",
+      "sujetId": "enfance-famille",
+      "titre": "Supprimer les incitations financières à la natalité, en gardant les aides aux familles en difficulté",
+      "description": "« En France, les incitations financières à la natalité seront supprimées, sans préjudice pour les aides aux familles en difficulté (femme seule avec enfants…). »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 14, chapitre sur la maîtrise de la population. Objectif affiché : stabiliser la population, avec un accroissement naturel nul et un solde migratoire équilibré."
+    },
+    {
+      "id": "prop-er-6",
+      "ref": "P-211",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "logement",
+      "sujetId": "renovation-energetique",
+      "titre": "Augmenter les déductions fiscales pour isoler l'ancien et l'équiper en énergies renouvelables",
+      "description": "« Les déductions fiscales pour les travaux d’isolation et l’équipement en énergies renouvelables dans l’ancien seront amplifiées. »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 26 (habitat). L'isolation thermique du parc immobilier, notamment celui bâti de 1950 à 2000 (la moitié des constructions), y est le grand chantier, le chauffage étant la première source de consommation d'énergie."
+    },
+    {
+      "id": "prop-er-7",
+      "ref": "P-393",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "environnement",
+      "sujetId": "droit-environnement",
+      "titre": "Créer un Défenseur de l'environnement, autorité indépendante sur le modèle du Défenseur des droits",
+      "description": "« Action proposée : instaurer par la voie d’une Loi organique un Défenseur de l’environnement, autorité administrative indépendante sur le modèle du Défenseur des Droits »",
+      "sourceUrl": "https://les-ecologistes-mei.org/wp-content/uploads/2026/11/Livre-blanc-sur-la-protection-de-lenvironnement_MEI_2-nov-2026.pdf",
+      "dateDeclaration": "2026-11-02",
+      "typeSource": "programme_2027",
+      "contexte": "Livre blanc pour la protection de l'environnement, p. 27. Autorité dotée d'une compétence de médiation environnementale, d'un pouvoir d'alerte publique et d'auto-saisine, et d'un droit de veto suspensif sur les projets à risques majeurs."
+    },
+    {
+      "id": "prop-er-8",
+      "ref": "P-221",
+      "candidatId": "erwan-rohou",
+      "thematiqueId": "agriculture",
+      "sujetId": "ogm",
+      "titre": "Interdire la culture des organismes génétiquement modifiés en France et dans l'Union européenne",
+      "description": "« La culture des organismes génétiquement modifiés [...] ne sera pas autorisée sur le territoire français (et européen). »",
+      "sourceUrl": "https://les-ecologistes-mei.org/programme-du-mei/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme du mouvement, point 12. Motifs donnés : un risque important pour la biodiversité et la dépendance économique et technique de l'agriculture envers quelques groupes industriels."
+    },
+    {
       "id": "prop-fro-1",
       "ref": "P-842",
       "candidatId": "fabien-roussel",
@@ -1620,13 +2276,14 @@
       "ref": "P-837",
       "candidatId": "fabien-roussel",
       "thematiqueId": "agriculture",
-      "sujetId": "revenu-agricole",
       "titre": "Fixer des prix planchers agricoles couvrant les coûts de production et encadrer les marges",
       "description": "« La véritable urgence est le revenu. [...] des prix planchers couvrant les coûts de production, l'encadrement des marges, le rétablissement du coefficient multiplicateur et des outils publics de stockage. »",
       "sourceUrl": "https://www.pcf.fr/reaction_loi_agricole2026",
       "dateDeclaration": "2026-07-22",
       "typeSource": "prise_de_position",
-      "contexte": "Déclaration du parti du candidat, après le vote de la loi d'urgence agricole de 2026. Le coefficient multiplicateur plafonne les marges sur les fruits et légumes en crise. Propose aussi un Grenelle de l'agriculture associant les agriculteurs aux nouveaux outils publics."
+      "contexte": "Déclaration du parti du candidat, après le vote de la loi d'urgence agricole de 2026. Le coefficient multiplicateur plafonne les marges sur les fruits et légumes en crise. Propose aussi un Grenelle de l'agriculture associant les agriculteurs aux nouveaux outils publics.",
+      "enjeuId": "prix-planchers-agricoles",
+      "sens": "pour"
     },
     {
       "id": "prop-fro-5",
@@ -1923,14 +2580,13 @@
       "ref": "P-907",
       "candidatId": "francois-ruffin",
       "thematiqueId": "environnement",
+      "sujetId": "adaptation-chaleur",
       "titre": "Créer une branche de la Sécurité sociale pour couvrir les dommages climatiques, après concertation",
       "description": "« nous lancerons un grand cycle de concertation sur l'organisation de la solidarité nationale, pour avancer vers la création d'une Sécurité climatique, nouvelle branche permanente de la Sécurité sociale »",
       "sourceUrl": "https://nouspresident.fr/plan-urgence-climat/",
       "dateDeclaration": "2026-10-12",
       "typeSource": "programme_2027",
-      "contexte": "Plan d'urgence climat de la campagne. Cette « Sécurité climatique » regrouperait les aides face aux catastrophes naturelles (dont le fonds Barnier) et les indemnités agricoles ; dès 2027, le fonds Barnier passerait de 300 millions à 1 milliard d'euros.",
-      "enjeuId": "securite-sociale-climatique",
-      "sens": "pour"
+      "contexte": "Plan d'urgence climat de la campagne. Cette « Sécurité climatique » regrouperait les aides face aux catastrophes naturelles (dont le fonds Barnier) et les indemnités agricoles ; dès 2027, le fonds Barnier passerait de 300 millions à 1 milliard d'euros."
     },
     {
       "id": "prop-fr-8",
@@ -1950,14 +2606,13 @@
       "ref": "P-721",
       "candidatId": "francois-ruffin",
       "thematiqueId": "economie",
+      "sujetId": "impots-patrimoine",
       "titre": "Taxer chaque année à 2 % les patrimoines de plus de 100 millions d'euros",
       "description": "« Proposition 1 : Taxe Zucman (18,5 Md€) : Gabriel Zucman propose une taxe annuelle de 2 % sur les patrimoines supérieurs à 100 M€, après déduction des impôts déjà acquittés. »",
       "sourceUrl": "https://nouspresident.fr/plan-de-redressement/",
       "dateDeclaration": "2026-10-21",
       "typeSource": "programme_2027",
-      "contexte": "Plan de redressement de la campagne, partie sur un impôt continu sur le patrimoine. Recette attendue : 18,5 milliards d'euros par an. Le plan relève un risque juridique (plafonnement imposé par le Conseil constitutionnel en 2012) et propose aussi de taxer davantage les grandes successions.",
-      "enjeuId": "impot-fortune",
-      "sens": "pour"
+      "contexte": "Plan de redressement de la campagne, partie sur un impôt continu sur le patrimoine. Recette attendue : 18,5 milliards d'euros par an. Le plan relève un risque juridique (plafonnement imposé par le Conseil constitutionnel en 2012) et propose aussi de taxer davantage les grandes successions."
     },
     {
       "id": "prop-fr-10",
@@ -2091,6 +2746,206 @@
       "contexte": "Site de campagne, mesure annoncée lors d'un déplacement agricole. Une clause miroir impose aux produits importés les normes sanitaires et environnementales exigées des producteurs français ; même exigence défendue au niveau européen, avec l'opposition à l'accord avec le Mercosur."
     },
     {
+      "id": "prop-gp-1",
+      "ref": "P-905",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "securite",
+      "sujetId": "laicite",
+      "titre": "Interdire en France les Frères musulmans, les mouvements islamistes et leurs soutiens d'ultra-gauche",
+      "description": "« interdiction en France des Frères Musulmans, des mouvements islamistes et de leurs soutiens d’ultra-gauche »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Première mesure de la liste. Le communiqué ne précise ni la procédure (dissolution, loi) ni les critères retenus."
+    },
+    {
+      "id": "prop-gp-2",
+      "ref": "P-183",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "societe",
+      "sujetId": "immigration-asile",
+      "titre": "Rétablir les frontières de la France et réduire fortement la délivrance des titres de séjour",
+      "description": "« rétablissement des frontières pour juguler l’immigration irrégulière et politique de réduction drastique de la délivrance des titres de séjour »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Aucun chiffre de titres de séjour ni calendrier n'est donné."
+    },
+    {
+      "id": "prop-gp-3",
+      "ref": "P-364",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "travail",
+      "sujetId": "temps-de-travail",
+      "titre": "Supprimer la loi des 35 heures et revenir à 39 heures de travail par semaine",
+      "description": "« [...] abolition de la loi des 35 heures et retour aux 39 heures hebdomadaires de travail, ce qui permettra de limiter le recul de l’âge légal de départ en retraite »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Mesure présentée comme un moyen de « réhabiliter la valeur Travail et sauver les retraites ». Le communiqué ne dit rien du salaire des heures ajoutées."
+    },
+    {
+      "id": "prop-gp-4",
+      "ref": "P-547",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "economie",
+      "sujetId": "depenses-dette",
+      "titre": "Ramener la dette publique sous 100 % du produit intérieur brut (PIB)",
+      "description": "« rétablissement des comptes publics avec une réduction de la dette en-dessous de 100% du PIB »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Le texte évoque « la menace d'une crise financière d'une ampleur inédite depuis 1945 ». Ni échéance ni économies chiffrées."
+    },
+    {
+      "id": "prop-gp-5",
+      "ref": "P-727",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "agriculture",
+      "sujetId": "revenu-agricole",
+      "titre": "Accroître le soutien à l'agriculture française pour sauver la souveraineté alimentaire",
+      "description": "« accroissement du soutien à l’agriculture française pour sauver notre souveraineté alimentaire »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Mesure listée sans montant ni forme de soutien (aides, prix, normes)."
+    },
+    {
+      "id": "prop-gp-6",
+      "ref": "P-909",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "education",
+      "sujetId": "etudiants",
+      "titre": "Mettre fin à l'autonomie des universités en France",
+      "description": "« [...] fin de l’autonomie des Universités pour éradiquer le wokisme »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Même ligne que la « fin du pédagogique à l'école » et le « retour de la discipline en classe ». Ce qui remplacerait l'autonomie n'est pas précisé."
+    },
+    {
+      "id": "prop-gp-7",
+      "ref": "P-189",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "institutions",
+      "sujetId": "mode-de-scrutin",
+      "titre": "Élire les députés au scrutin uninominal à un seul tour, sur le modèle anglo-saxon",
+      "description": "« instauration du mode de scrutin uninominal à un tour aux législatives (modèle anglo-saxon) pour mettre un terme à l’émiettement du paysage politique [...] »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». But affiché : « dégager une majorité stable à l'Assemblée nationale »."
+    },
+    {
+      "id": "prop-gp-8",
+      "ref": "P-370",
+      "candidatId": "gilles-platret",
+      "thematiqueId": "international",
+      "sujetId": "defense",
+      "titre": "Accélérer le réarmement de l'armée française face aux menaces extérieures",
+      "description": "« accélération du réarmement militaire français face aux menaces extérieures »",
+      "sourceUrl": "https://x.com/gillesplatret/status/2108481774368027063",
+      "dateDeclaration": "2026-10-09",
+      "typeSource": "prise_de_position",
+      "contexte": "Communiqué de lancement de campagne publié au lendemain d'une réunion publique devant 1 000 soutiens, qui liste quatorze « chevaux de bataille ». Aucun montant ni objectif de dépense militaire n'est donné."
+    },
+    {
+      "id": "prop-jfl-1",
+      "ref": "P-196",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Permettre aux citoyens de proposer par pétition des référendums dont le résultat devient une loi",
+      "description": "« Il faut également que le Peuple puisse lui-même proposer des textes de référendums. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre sur les référendums : un texte réunissant assez de signatures est soumis à tous les électeurs et son résultat devient une loi ; seuil non chiffré. S'y ajoutent des référendums lancés par le gouvernement."
+    },
+    {
+      "id": "prop-jfl-2",
+      "ref": "P-916",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "economie",
+      "sujetId": "depenses-dette",
+      "titre": "Imposer des budgets à l'équilibre pour l'État, la Sécurité sociale et les retraites",
+      "description": "« Les budgets devront au minimum être à l'équilibre. Que ce soit celui de la Sécurité sociale, celui des retraites, celui de l’État... pas de déficit. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre sur la dette : pas de taxe nouvelle mais moins d'exonérations, de subventions et de prestations ; hausse d'impôts réservée aux hauts revenus et forte réduction de l'optimisation fiscale."
+    },
+    {
+      "id": "prop-jfl-3",
+      "ref": "P-736",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "agriculture",
+      "sujetId": "revenu-agricole",
+      "titre": "Garantir aux petits agriculteurs un niveau de vie décent, peut-être par un salaire minimum",
+      "description": "« nous leur garantirons un niveau de vie décent, pourquoi pas un salaire minimum ? »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre agriculture : aide aux petits agriculteurs déclarée prioritaire et numéro d'urgence dont les appels sont traités en priorité absolue, avec visites sur place, sous la responsabilité des chambres d'agriculture."
+    },
+    {
+      "id": "prop-jfl-4",
+      "ref": "P-552",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "environnement",
+      "sujetId": "nucleaire",
+      "titre": "Miser sur le nucléaire, seul moyen jugé suffisant pour produire l'électricité consommée en France",
+      "description": "« Nous sommes résolument en faveur du nucléaire, aucun autre système de production d'énergie électrique ne pourrait suffire à notre consommation. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre climat : le texte souligne que le nucléaire n'émet pas de gaz à effet de serre et cite un projet de fusion nucléaire dans le sud de la France ; il prône aussi de consommer moins et mieux."
+    },
+    {
+      "id": "prop-jfl-5",
+      "ref": "P-371",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "securite",
+      "sujetId": "peines-prisons",
+      "titre": "Conclure des accords avec des pays étrangers pour y détenir des criminels si les prisons débordent",
+      "description": "« Si nos prisons débordent, nous conclurons des accords avec les pays qui proposent d'accueillir des criminels. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre sécurité : nouvelles unités d'intervention d'élite de la police et de la gendarmerie, commissariats ouverts là où il en faut, peines augmentées et appliquées, plus de moyens pour la justice."
+    },
+    {
+      "id": "prop-jfl-6",
+      "ref": "P-190",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "societe",
+      "sujetId": "immigration-asile",
+      "titre": "Exiger des migrants économiques une demande préalable déposée à l'ambassade de France de leur pays",
+      "description": "« Ces personnes ne seront plus acceptées si elles n'ont pas fait la demande préalable auprès de l'ambassade de France de leur pays d'origine. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre immigration, à propos des migrants économiques. Le texte prévoit aussi un accueil temporaire des réfugiés, sans naturalisation, et l'accueil de migrants dont un contribuable se porte garant."
+    },
+    {
+      "id": "prop-jfl-7",
+      "ref": "P-911",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "education",
+      "sujetId": "apprentissages-ecole",
+      "titre": "Ramener à 12 ans au lieu de 15 la durée totale de l'école, du primaire au lycée",
+      "description": "« Durée globale (élémentaire + secondaire) réduite à 12 ans au lieu de 15. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre éducation : présentée comme une piste à définir avec les enseignants, avec plus de stages en entreprise et à l'étranger et une réflexion sur le maintien du baccalauréat."
+    },
+    {
+      "id": "prop-jfl-8",
+      "ref": "P-924",
+      "candidatId": "jean-francois-legendre",
+      "thematiqueId": "logement",
+      "sujetId": "territoires-ruraux",
+      "titre": "Créer un ministère pour coordonner un grand mouvement des habitants des villes vers la campagne",
+      "description": "« Le déclenchement d’un mouvement majeur des citoyens des villes vers la campagne est une idée essentielle du mouvement [...]. Un Ministère de la Relocalisation Verte sera créé pour coordonner cette transformation. »",
+      "sourceUrl": "https://docs.google.com/document/d/1G4dUZaI20umZghEgSgRGCQeiWDJ2fiwhLZvtUK7hofc/edit",
+      "typeSource": "programme_2027",
+      "contexte": "Livre-programme 2027 en ligne, chapitre sur l'exode urbain : cesser de fermer commerces, écoles, bureaux de poste et maternités à la campagne, et relancer des sites industriels avec l'aide des pouvoirs publics."
+    },
+    {
       "id": "prop-jlm-1",
       "ref": "P-762",
       "candidatId": "jean-luc-melenchon",
@@ -2134,13 +2989,14 @@
       "ref": "P-757",
       "candidatId": "jean-luc-melenchon",
       "thematiqueId": "agriculture",
-      "sujetId": "revenu-agricole",
       "titre": "Garantir des prix minimums aux agriculteurs et encadrer les marges des industriels et supermarchés",
       "description": "« Garantir des prix rémunérateurs aux producteurs en instaurant des prix planchers pour les agriculteurs » ; « en encadrant les marges des industries agroalimentaires et de la grande distribution »",
       "sourceUrl": "https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/",
       "dateDeclaration": "2026-11-06",
       "typeSource": "programme_2027",
-      "contexte": "Programme 2027, partie bifurcation écologique, chap. 3, mesure clé. Les prix planchers fixent un seuil sous lequel la production ne peut pas être achetée ; les prix alimentaires seraient plafonnés par des coefficients multiplicateurs."
+      "contexte": "Programme 2027, partie bifurcation écologique, chap. 3, mesure clé. Les prix planchers fixent un seuil sous lequel la production ne peut pas être achetée ; les prix alimentaires seraient plafonnés par des coefficients multiplicateurs.",
+      "enjeuId": "prix-planchers-agricoles",
+      "sens": "pour"
     },
     {
       "id": "prop-jlm-5",
@@ -2197,6 +3053,189 @@
       "sens": "pour"
     },
     {
+      "id": "prop-jc-1",
+      "ref": "P-450",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Permettre à chaque citoyen d'adresser à l'État sept types de requêtes, de l'avis à la réforme",
+      "description": "« chaque personne peut formuler facilement une requête destinée à l’État. Ces requêtes, au nombre de sept, vont de la simple expression d’un avis à la proposition argumentée d’une réforme »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes engagements ». Une requête urgente serait traitée localement, les autres remontées chaque mois de la communauté de communes au département, à la région puis au Gouvernement ; expérimentation territoriale en 2028, révision de la Constitution en 2030."
+    },
+    {
+      "id": "prop-jc-2",
+      "ref": "P-631",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "pouvoirs-locaux",
+      "titre": "Scinder le pouvoir exécutif en deux pouvoirs indépendants l'un de l'autre",
+      "description": "« Scinder le pouvoir Exécutif en deux pouvoirs indépendants serait une condition nécessaire au bon fonctionnement de la [...] »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Pourquoi ce programme ? ». Le Gouvernement ne garderait que son pouvoir réglementaire, les collectivités achèveraient leur décentralisation pour gérer l'outil de requêtes et les services déconcentrés coordonneraient l'action."
+    },
+    {
+      "id": "prop-jc-3",
+      "ref": "P-812",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "parlement-gouvernement",
+      "titre": "Demander une nouvelle délibération ou saisir le Conseil constitutionnel contre une loi contestée par les citoyens",
+      "description": "« Si une loi était sur le point d’être promulguée malgré l’avis contraire et argumenté des citoyens, je demanderais au Parlement une nouvelle délibération ou je saisirais le Conseil constitutionnel. »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations ». La nouvelle délibération, demandée dans les quinze jours suivant la transmission de la loi, suppose le contreseing du Premier ministre ; la saisine du Conseil constitutionnel n'a d'effet que si le désaccord relève de la constitutionnalité."
+    },
+    {
+      "id": "prop-jc-4",
+      "ref": "P-445",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "transparence-vie-publique",
+      "titre": "Faire vérifier les déclarations d'intérêts des ministres par la Haute Autorité pour la transparence avant leur nomination",
+      "description": "« Pour les ministres, je veillerai au choix de personnes connaissant le terrain de leur secteur. Je ferai également vérifier leurs déclarations d’intérêts par la HATVP avant leur nomination. »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations », nomination du Gouvernement. Le Premier ministre recherché réunirait des compétences en budget, gestion administrative et médiation, et s'engagerait publiquement sur la réforme devant l'Assemblée nationale."
+    },
+    {
+      "id": "prop-jc-5",
+      "ref": "P-626",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "international",
+      "sujetId": "union-europeenne",
+      "titre": "Soumettre à référendum toute nouvelle adhésion d'un pays à l'Union européenne",
+      "description": "« Les traités les plus engageants seront ratifiés après vote par le Parlement, et toute nouvelle adhésion à l’Union européenne sera soumise au référendum, comme prévu par nos textes. »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations », politique étrangère et européenne. Le programme prévoit aussi de saisir le Conseil constitutionnel chaque fois qu'un engagement international paraîtrait comporter une clause contraire à la Constitution."
+    },
+    {
+      "id": "prop-jc-6",
+      "ref": "P-807",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "pouvoirs-du-president",
+      "titre": "Ne dissoudre l'Assemblée nationale que pour débloquer une crise institutionnelle majeure",
+      "description": "« La dissolution de l’Assemblée nationale ne serait envisagée que pour débloquer une crise institutionnelle majeure. »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations », pouvoirs propres du président. L'article 16 ne serait déclenché qu'en cas de menace grave et immédiate doublée d'une interruption avérée du fonctionnement des pouvoirs publics ; le référendum législatif ne servirait pas de plébiscite."
+    },
+    {
+      "id": "prop-jc-7",
+      "ref": "P-988",
+      "candidatId": "joel-cheve",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "S'appuyer sur le Conseil économique, social et environnemental, des pétitions et des assemblées citoyennes tirées au sort",
+      "description": "« Autant que possible, je m’appuierai sur le CESE par l’intermédiaire du Gouvernement, sur des pétitions citoyennes et sur des assemblées citoyennes tirées au sort. »",
+      "sourceUrl": "https://joelcheve.fr/programme/",
+      "typeSource": "programme_2027",
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations », en attendant l'outil de requêtes. Il utiliserait aussi la plateforme Agora, les débats de la Commission nationale du débat public et Services publics+, puis rendrait publique la prise en compte des conclusions."
+    },
+    {
+      "id": "prop-jb-1",
+      "ref": "P-302",
+      "candidatId": "juan-branco",
+      "thematiqueId": "institutions",
+      "sujetId": "referendum",
+      "titre": "Proposer par référendum un référendum d'initiative citoyenne (RIC) en toutes matières",
+      "description": "« Référendum fondé sur l’article 11 de la Constitution proposant : [...] Création d’un RIC en toutes matières. »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-democratie",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, partie « Les normes », section Démocratie. Le même référendum propose le mandat révocable et la possibilité de rendre le mandat impératif à toute échelle ; une assemblée constituante définirait le champ et les modalités des RIC."
+    },
+    {
+      "id": "prop-jb-2",
+      "ref": "P-844",
+      "candidatId": "juan-branco",
+      "thematiqueId": "international",
+      "titre": "Soumettre à référendum la sortie de l'Union européenne, de l'euro, du Conseil de l'Europe ou de Schengen",
+      "description": "« Référendum fondé sur l’article 11 de la Constitution proposant : [...] Sortie de l’Union européenne, de l’euro, du Conseil de l’Europe et/ou de l’espace Schengen. »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-souverainete",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, section Souveraineté. Le même référendum propose la sortie de l'OTAN et la création d'une Union des peuples européens et d'une Union des peuples francophones ; une sortie serait suivie de politiques de transition pour éviter tout choc économique.",
+      "enjeuId": "referendum-sortie-ue",
+      "sens": "pour"
+    },
+    {
+      "id": "prop-jb-3",
+      "ref": "P-663",
+      "candidatId": "juan-branco",
+      "thematiqueId": "economie",
+      "sujetId": "etat-actionnaire",
+      "titre": "Nationaliser les marchés de l'électricité, de l'eau, de la santé, des télécoms et des autoroutes",
+      "description": "« Nationalisation du marché de l’électricité, de l’eau, de la santé, des télécoms et des autoroutes »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-priorites",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, « Nos priorités ». Le détail prévoit l'expropriation des acteurs privés de la distribution d'électricité (fin de la concurrence), la renationalisation de la distribution de l'eau, l'expropriation des opérateurs télécoms et des compagnies d'autoroutes."
+    },
+    {
+      "id": "prop-jb-4",
+      "ref": "P-306",
+      "candidatId": "juan-branco",
+      "thematiqueId": "travail",
+      "sujetId": "smic-salaires",
+      "titre": "Relever le seuil national du SMIC à 1 500 euros net et le déconcentrer",
+      "description": "« Déconcentration du SMIC, avec rehaussement du seuil minimal national à 1500 euros net. »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-economie",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, réforme 04 « L'Économie », rubrique Travail. Le texte ne précise pas les modalités de la déconcentration ; la même rubrique prévoit la suppression de la prime d'activité et un objectif de 1 800 heures travaillées par actif."
+    },
+    {
+      "id": "prop-jb-5",
+      "ref": "P-125",
+      "candidatId": "juan-branco",
+      "thematiqueId": "sante",
+      "sujetId": "acces-aux-soins",
+      "titre": "Supprimer les mutuelles et complémentaires santé au profit d'une sécurité sociale unique intégrale",
+      "description": "« Abolition des complémentaires santé et mutuelles publiques et privées [...] et absorption au sein d’un grand système unique de sécurité sociale intégrale de tous les dispositifs compensatoires »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-sante",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, réforme 07 « La Santé ». Il chiffre les frais de gestion des complémentaires à 8,7 milliards d'euros contre 7 pour la sécurité sociale ; un dispositif universel remplacerait forfaits hospitaliers, tickets modérateurs et franchises, avec une limite annuelle de dépense selon revenu et patrimoine."
+    },
+    {
+      "id": "prop-jb-6",
+      "ref": "P-668",
+      "candidatId": "juan-branco",
+      "thematiqueId": "education",
+      "sujetId": "etudiants",
+      "titre": "Augmenter tout de suite de 30 % les budgets des universités et de la recherche publique",
+      "description": "« Augmentation immédiate de 30 % des budgets de toutes les structures universitaires et de recherche publiques françaises, financée par la suppression du CIR. »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-instruction",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, réforme 06 « L'Instruction », rubrique Supérieur. Hausse financée par la suppression du crédit d'impôt recherche (CIR) ; le programme prévoit aussi la gratuité réelle des études universitaires pour tout résident français et la fin de Parcoursup."
+    },
+    {
+      "id": "prop-jb-7",
+      "ref": "P-487",
+      "candidatId": "juan-branco",
+      "thematiqueId": "agriculture",
+      "titre": "Rétablir des prix planchers garantis pour les agriculteurs et un prix minimum d'entrée",
+      "description": "« Plan de sauvetage des agriculteurs [...] Rétablissement des prix planchers garantis et prix minimum d’entrée. »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-agriculture",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, réforme 10 « L'Agriculture, le Vivant et la Mer ». Le texte ne définit pas le prix minimum d'entrée ; le même plan prévoit un moratoire et une restructuration de la dette des agriculteurs et l'alignement de leurs droits assurantiels sur ceux des salariés.",
+      "enjeuId": "prix-planchers-agricoles",
+      "sens": "pour"
+    },
+    {
+      "id": "prop-jb-8",
+      "ref": "P-131",
+      "candidatId": "juan-branco",
+      "thematiqueId": "environnement",
+      "titre": "Construire 14 nouveaux réacteurs nucléaires de nouvelle génération (EPR 2) en France",
+      "description": "« Construction de 14 EPR 2 [...] »",
+      "sourceUrl": "https://ruches.org/le-projet#sec-energie",
+      "typeSource": "programme_2027",
+      "contexte": "Programme intégral en ligne, réforme 12 « L'Énergie, l'Écologie et les Logements ». Il prévoit aussi une filière de réacteurs à neutrons rapides, le stockage des déchets nucléaires en subsurface et la sortie du marché européen de l'électricité.",
+      "enjeuId": "nouveaux-reacteurs",
+      "sens": "pour"
+    },
+    {
       "id": "prop-kb-1",
       "ref": "P-868",
       "candidatId": "karim-bouamrane",
@@ -2213,13 +3252,12 @@
       "ref": "P-325",
       "candidatId": "karim-bouamrane",
       "thematiqueId": "international",
+      "sujetId": "defense",
       "titre": "Augmenter l'effort de défense de la France, avec plus de moyens pour l'armée",
       "description": "« La dissuasion ne dissuade que si elle est crédible et nos soldats méritent les moyens de leur mission. J'augmenterai l'effort de défense. »",
       "sourceUrl": "https://www.karimbouamrane2027.org/output/pdf/manifeste-karim-bouamrane-2027-v2.pdf",
       "typeSource": "programme_2027",
-      "contexte": "Manifeste de campagne, p. 5. Aucun montant ni objectif chiffré ; la défense est présentée comme un investissement pour éviter la guerre, revenue sur le sol européen.",
-      "enjeuId": "budget-defense",
-      "sens": "pour"
+      "contexte": "Manifeste de campagne, p. 5. Aucun montant ni objectif chiffré ; la défense est présentée comme un investissement pour éviter la guerre, revenue sur le sol européen."
     },
     {
       "id": "prop-kb-3",
@@ -2297,17 +3335,54 @@
       "contexte": "Manifeste de campagne, p. 4, partie sur la bonne gestion de l'argent public, « parce que chaque euro dépensé est l'argent des Français ». Aucun montant d'économies ni liste des structures visées."
     },
     {
-      "id": "prop-mlp-1",
-      "ref": "P-409",
+      "id": "prop-ml-1",
+      "ref": "P-876",
+      "candidatId": "manolo-mlekuz",
+      "thematiqueId": "institutions",
+      "titre": "Confier à 200 citoyens tirés au sort la conception d'un nouveau système politique pour la France",
+      "description": "« L’assemblée citoyenne : 200 citoyen·nes tiré·es au sort, qui conçoivent et décident du nouveau système politique à installer en France »",
+      "sourceUrl": "https://trajectoire2027.fr/docs/programme-detaille-trajectoire.pdf",
+      "typeSource": "programme_2027",
+      "contexte": "Programme détaillé, p. 17-20 : volontaires de plus de 16 ans, Français ou résidant en France depuis plus de 3 ans, payés environ 7 500 euros brut par mois pour 9 à 12 mois de travaux ; nouvelle Constitution soumise à référendum (p. 7).",
+      "enjeuId": "constitution-tirage-au-sort",
+      "sens": "pour"
+    },
+    {
+      "id": "prop-ml-2",
+      "ref": "P-333",
+      "candidatId": "manolo-mlekuz",
+      "thematiqueId": "institutions",
+      "sujetId": "parlement-gouvernement",
+      "titre": "Dissoudre l'Assemblée et nommer Premier ministre le chef du parti ou de la coalition arrivée en tête",
+      "description": "« Si nous sommes au pouvoir, nous procéderons à une nouvelle dissolution et, à l'issue des élections législatives, le ou la président·e du parti ou de la coalition arrivée en tête sera nommé·e Premier ou Première ministre. »",
+      "sourceUrl": "https://trajectoire2027.fr/programme",
+      "typeSource": "programme_2027",
+      "contexte": "Page programme du site de campagne : pendant les deux ans d'écriture de la nouvelle Constitution, ce Premier ministre forme le gouvernement et dirige la politique du pays ; le président reste en retrait, comme en cohabitation."
+    },
+    {
+      "id": "prop-ml-3",
+      "ref": "P-515",
+      "candidatId": "manolo-mlekuz",
+      "thematiqueId": "institutions",
+      "sujetId": "pouvoirs-du-president",
+      "titre": "Quitter la présidence de la République dès la fin du processus de nouvelle Constitution, adoptée ou non",
+      "description": "« Que la nouvelle Constitution soit adoptée ou rejetée, nous quittons la présidence de la République une fois le processus terminé. »",
+      "sourceUrl": "https://trajectoire2027.fr/programme",
+      "typeSource": "programme_2027",
+      "contexte": "Page programme du site de campagne : calendrier de juin 2027 à 2029, référendum constituant en décembre 2028, puis élections selon les nouvelles règles en 2029."
+    },
+    {
+      "id": "prop-mlp-16",
+      "ref": "P-646",
       "candidatId": "marine-le-pen",
-      "thematiqueId": "securite",
-      "sujetId": "peines-prisons",
-      "titre": "Rétablir les peines planchers et supprimer les réductions de peine",
-      "description": "« Rétablir les peines planchers pour que tout criminel et délinquant aient une sanction. [...] Supprimer toute possibilité de réduction et d'aménagements de peine [...] »",
-      "sourceUrl": "https://web.archive.org/web/20220206100037id_/https://mlafrance.fr/pdfs/programme-22-mesures-pour-2022.pdf",
-      "dateDeclaration": "2022-02-04",
-      "typeSource": "programme_anterieur",
-      "contexte": "Programme présidentiel 2022 en 22 mesures, p. 2. Les peines planchers imposent une peine minimale ; plus aucune réduction ni aménagement de peine possible. Objectif : 85 000 places de prison en 2027."
+      "thematiqueId": "travail",
+      "sujetId": "retraites",
+      "titre": "Créer un pilier de retraite par capitalisation obligatoire, géré par la Caisse des dépôts",
+      "description": "« la création d'un pilier de capitalisation obligatoire » ; « un flux minimum de 12 milliards d'euros par an, versé à un fonds de capitalisation universel et individuel géré par la Caisse des dépôts et consignations, avec un rendement annuel moyen compris entre 4 et 6% »",
+      "sourceUrl": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/age-de-depart-part-de-capitalisation-referendum-que-propose-le-rassemblement-national-pour-reformer-les-retraites_8286419.html",
+      "dateDeclaration": "2026-11-17",
+      "typeSource": "prise_de_position",
+      "contexte": "Conférence de presse du 17/11/2026 rapportée par franceinfo. Une part de capitalisation s'ajouterait au système par répartition : les actifs financeraient une partie de leur future retraite par leurs cotisations, versées à un fonds individuel."
     },
     {
       "id": "prop-mlp-4",
@@ -2348,7 +3423,7 @@
       "sourceUrl": "https://www.europe1.fr/politique/en-direct-interdiction-du-voile-ia-exclusion-des-eleves-responsables-de-degradations-ce-quil-faut-retenir-de-linterview-de-marine-le-pen-dans-objectif-elysee-2027-1151948",
       "dateDeclaration": "2026-10-15",
       "typeSource": "prise_de_position",
-      "contexte": "Interview radio et télévisée rapportée par Europe 1. La mesure fait partie d'une nouvelle réforme des retraites annoncée pour le 17 novembre. Les annuités sont les années de cotisation ; l'âge légal est l'âge à partir duquel on peut partir."
+      "contexte": "Interview radio et télévisée rapportée par Europe 1. Réforme présentée le 17/11/2026 : cinq paliers de 60 à 62 ans par tranches de six mois, et un pilier de capitalisation obligatoire géré par la Caisse des dépôts. Les annuités sont les années de cotisation."
     },
     {
       "id": "prop-mlp-11",
@@ -2486,14 +3561,13 @@
       "ref": "P-722",
       "candidatId": "marine-tondelier",
       "thematiqueId": "economie",
+      "sujetId": "impots-patrimoine",
       "titre": "Taxer à 2 % les patrimoines de plus de 100 millions d'euros et rétablir l'impôt sur la fortune",
       "description": "« Mettre en place une taxe Zucman de 2 % au-delà de 100 millions d'euros de patrimoine. [...] Rétablir l'Impôt sur la Fortune (ISF) en lui ajoutant une composante climatique »",
       "sourceUrl": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
       "dateDeclaration": "2026-07-13",
       "typeSource": "programme_2027",
-      "contexte": "Programme 2027, p. 66. L'impôt sur la fortune rétabli aurait une composante climatique pour orienter le patrimoine vers des actifs verts ; prévoit aussi d'étendre l'exit tax pour maintenir une contribution des exilés fiscaux qui s'installent hors de France.",
-      "enjeuId": "impot-fortune",
-      "sens": "pour"
+      "contexte": "Programme 2027, p. 66. L'impôt sur la fortune rétabli aurait une composante climatique pour orienter le patrimoine vers des actifs verts ; prévoit aussi d'étendre l'exit tax pour maintenir une contribution des exilés fiscaux qui s'installent hors de France."
     },
     {
       "id": "prop-mt-8",
@@ -2875,12 +3949,13 @@
       "ref": "P-920",
       "candidatId": "nicolas-dupont-aignan",
       "thematiqueId": "international",
-      "sujetId": "union-europeenne",
       "titre": "Organiser un référendum sur le maintien de la France dans l'Union européenne",
       "description": "« Organiser un référendum sur l'appartenance de la France à l'Union européenne. »",
       "sourceUrl": "https://www.debout-la-france.fr/projet/affaires-europeennes/",
       "typeSource": "programme_2027",
-      "contexte": "Programme, volet « Affaires européennes », mesure 1. Si le peuple l'accepte, la France quitterait l'Union pour une Europe des nations et des coopérations à la carte ; prévoit aussi de supprimer la contribution nette au budget européen."
+      "contexte": "Programme, volet « Affaires européennes », mesure 1. Si le peuple l'accepte, la France quitterait l'Union pour une Europe des nations et des coopérations à la carte ; prévoit aussi de supprimer la contribution nette au budget européen.",
+      "enjeuId": "referendum-sortie-ue",
+      "sens": "pour"
     },
     {
       "id": "prop-nda-8",
@@ -3225,6 +4300,103 @@
       "dateDeclaration": "2026-03-01",
       "typeSource": "prise_de_position",
       "contexte": "Interview au Matin d'Algérie, republiée sur le site de l'organisation, pendant la campagne des municipales de mars 2026. Citée avec la régularisation des sans-papiers et la libre circulation ; le type d'élection concerné n'est pas précisé."
+    },
+    {
+      "id": "prop-st-1",
+      "ref": "P-808",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "environnement",
+      "sujetId": "nucleaire",
+      "titre": "Fermer toutes les centrales nucléaires à court et moyen terme, remplacées par du solaire thermique",
+      "description": "« Fermeture programmée de toutes les centrales nucléaires à court et moyen terme. En remplacement, ouverture de centrales solaires thermiques sur l’ensemble du territoire et études d’autres solutions alternatives. »",
+      "sourceUrl": "https://www.sergetinland2027.fr/environnement/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Environnement ». La même page prévoit la fin de toute nouvelle implantation de parcs éoliens et le démantèlement des parcs existants."
+    },
+    {
+      "id": "prop-st-2",
+      "ref": "P-987",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "institutions",
+      "sujetId": "parlement-gouvernement",
+      "titre": "Abroger l'article 49.3 pour qu'aucune loi ne soit adoptée sans majorité pour la voter",
+      "description": "« Abrogation de l’article 49.3 afin d’en finir avec le passage en force d’une loi sans en avoir la majorité pour la faire adopter ! »",
+      "sourceUrl": "https://www.sergetinland2027.fr/vie-politique/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Vie politique ». La même page prévoit aussi la suppression du Sénat et du Conseil économique, social et environnemental, et la fin immédiate du cumul des mandats."
+    },
+    {
+      "id": "prop-st-3",
+      "ref": "P-268",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "international",
+      "titre": "Organiser un référendum sur une sortie immédiate de la France de l'Union européenne et de l'euro",
+      "description": "« Référendum sur la sortie immédiate ou non de l’Europe [...] Si Oui par le peuple de France, sortie immédiate de l’Europe et de l’euro »",
+      "sourceUrl": "https://www.sergetinland2027.fr/politique-europeenne/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Politique européenne ». En cas de oui : article 50 du traité sur l'Union européenne, retour au franc avec une dévaluation contrôlée de 20 % et emprunt direct de l'État auprès de la Banque de France.",
+      "enjeuId": "referendum-sortie-ue",
+      "sens": "pour"
+    },
+    {
+      "id": "prop-st-4",
+      "ref": "P-449",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "sante",
+      "sujetId": "hopital-public",
+      "titre": "Créer 120 000 lits supplémentaires, avec leurs personnels, dans l'hôpital public partout en France",
+      "description": "« Créer au plus vite 120 000 lits supplémentaires avec les personnels spécialisés au sein de l’hôpital public sur l’ensemble du territoire ! »",
+      "sourceUrl": "https://www.sergetinland2027.fr/sante/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Santé ». La page prévoit aussi 120 000 postes à l'hôpital public et des soins totalement gratuits pour les personnes sans emploi, les personnes âgées et les personnes fragiles."
+    },
+    {
+      "id": "prop-st-5",
+      "ref": "P-630",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "education",
+      "sujetId": "uniforme-autorite",
+      "titre": "Revenir au port de l'uniforme à l'école pour une intégration égalitaire de tous les élèves",
+      "description": "« Un retour à l’uniforme favorisera une intégration égalitaire et respectueuse de l’ensemble des étudiants. »",
+      "sourceUrl": "https://www.sergetinland2027.fr/education/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Éducation ». Le site ne précise ni les niveaux concernés ni le calendrier ; la même page prévoit l'arrêt du financement des écoles privées."
+    },
+    {
+      "id": "prop-st-6",
+      "ref": "P-811",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "agriculture",
+      "sujetId": "politique-agricole-commune",
+      "titre": "Faire sortir la France de la politique agricole commune, qui subventionne aussi les exportations",
+      "description": "« Fin de la politique agricole commune pour la France, car cette dernière subventionne la production agricole, mais pas seulement. Elle subventionne aussi les exportations. »",
+      "sourceUrl": "https://www.sergetinland2027.fr/agriculture/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Agriculture ». La même page prévoit l'interdiction des organismes génétiquement modifiés et du rachat de terres agricoles françaises par des pays ou des groupes étrangers."
+    },
+    {
+      "id": "prop-st-7",
+      "ref": "P-992",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "securite",
+      "sujetId": "trafic-de-drogue",
+      "titre": "Légaliser le cannabis dans une économie régulée et le dépénaliser pour un usage thérapeutique",
+      "description": "« Dépénalisation du cannabis à des fins thérapeutiques et légalisation dans un cadre d’économie régulée. »",
+      "sourceUrl": "https://www.sergetinland2027.fr/social/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Social », parmi les moyens de financer le programme. Le site prévoit la fin programmée des politiques répressives et en attend plus de 2 milliards d'euros par an pour l'État."
+    },
+    {
+      "id": "prop-st-8",
+      "ref": "P-977",
+      "candidatId": "serge-tinland",
+      "thematiqueId": "travail",
+      "sujetId": "revenu-universel",
+      "titre": "Verser un revenu universel de 1 800 euros par mois aux adultes et de 900 euros aux mineurs",
+      "description": "« Le Revenu universel de base pour tous [...] 1800 € par mois pour les adultes et 900 € par mois pour les mineurs, de la naissance au décès »",
+      "sourceUrl": "https://www.sergetinland2027.fr/social/",
+      "typeSource": "programme_2027",
+      "contexte": "Site de campagne 2027, page « Social ». Versé sans contrepartie, il remplacerait toutes les aides (chômage, logement...) et serait financé par une hausse de la TVA hors biens de première nécessité ; le site ne dit pas si les montants sont nets ou bruts."
     },
     {
       "id": "prop-tr-1",
@@ -7861,6 +9033,10 @@
         {
           "propositionId": "prop-fro-2",
           "sens": "pour"
+        },
+        {
+          "propositionId": "prop-jb-8",
+          "sens": "pour"
         }
       ],
       "ref": "E-01"
@@ -7957,10 +9133,6 @@
           "sens": "pour"
         },
         {
-          "propositionId": "prop-kb-2",
-          "sens": "pour"
-        },
-        {
           "propositionId": "prop-db-3",
           "sens": "pour"
         },
@@ -7970,24 +9142,6 @@
         }
       ],
       "ref": "E-06"
-    },
-    {
-      "id": "impot-fortune",
-      "thematiqueId": "economie",
-      "sujetId": "impots-patrimoine",
-      "question": "Rétablir un impôt payé chaque année sur le patrimoine des plus riches",
-      "enjeu": "Taxer à nouveau chaque année le patrimoine des plus riches, comme l'impôt de solidarité sur la fortune remplacé en 2018.",
-      "positions": [
-        {
-          "propositionId": "prop-fr-9",
-          "sens": "pour"
-        },
-        {
-          "propositionId": "prop-mt-7",
-          "sens": "pour"
-        }
-      ],
-      "ref": "E-07"
     },
     {
       "id": "taxes-carburants",
@@ -8138,22 +9292,66 @@
       "ref": "E-18"
     },
     {
-      "id": "securite-sociale-climatique",
-      "thematiqueId": "environnement",
-      "sujetId": "adaptation-chaleur",
-      "question": "Créer, sur le modèle de la Sécurité sociale, une protection publique contre les dommages des catastrophes climatiques",
-      "enjeu": "Mettre en place un système de solidarité nationale, sur le modèle de la Sécurité sociale, qui prendrait en charge les dommages causés aux personnes et aux biens par les catastrophes climatiques.",
+      "id": "referendum-sortie-ue",
+      "thematiqueId": "international",
+      "sujetId": "union-europeenne",
+      "question": "Organiser un référendum sur la sortie de la France de l'Union européenne",
+      "enjeu": "Demander aux Français, par référendum, si la France doit quitter l'Union européenne ; selon les propositions, le vote porte aussi sur l'euro ou l'espace Schengen.",
       "positions": [
         {
-          "propositionId": "prop-fr-7",
+          "propositionId": "prop-jb-2",
           "sens": "pour"
         },
         {
-          "propositionId": "prop-db-12",
+          "propositionId": "prop-st-3",
+          "sens": "pour"
+        },
+        {
+          "propositionId": "prop-nda-7",
           "sens": "pour"
         }
       ],
-      "ref": "E-19"
+      "ref": "E-20"
+    },
+    {
+      "id": "constitution-tirage-au-sort",
+      "thematiqueId": "institutions",
+      "sujetId": "pouvoirs-du-president",
+      "question": "Confier à des citoyens tirés au sort l'écriture d'une nouvelle Constitution pour la France",
+      "enjeu": "Remplacer la Constitution de 1958 par un texte écrit par une assemblée de citoyens tirés au sort, puis soumis au vote des Français par référendum.",
+      "positions": [
+        {
+          "propositionId": "prop-bm-1",
+          "sens": "pour"
+        },
+        {
+          "propositionId": "prop-ml-1",
+          "sens": "pour"
+        }
+      ],
+      "ref": "E-21"
+    },
+    {
+      "id": "prix-planchers-agricoles",
+      "thematiqueId": "agriculture",
+      "sujetId": "revenu-agricole",
+      "question": "Garantir aux agriculteurs des prix minimums pour les produits qu'ils vendent",
+      "enjeu": "Fixer pour les produits agricoles un prix d'achat minimum, que les industriels et les supermarchés doivent payer aux agriculteurs, pour protéger leur revenu.",
+      "positions": [
+        {
+          "propositionId": "prop-jlm-4",
+          "sens": "pour"
+        },
+        {
+          "propositionId": "prop-fro-4",
+          "sens": "pour"
+        },
+        {
+          "propositionId": "prop-jb-7",
+          "sens": "pour"
+        }
+      ],
+      "ref": "E-22"
     }
   ],
   "glossaire": [
@@ -8192,9 +9390,19 @@
       "definition": "Juridiction du Conseil de l'Europe qui veille au respect de la Convention européenne des droits de l'homme."
     },
     {
+      "sigle": "CESE",
+      "forme": "Conseil économique, social et environnemental",
+      "definition": "Assemblée consultative où siègent syndicats, entreprises et associations ; elle rend des avis au gouvernement et au Parlement."
+    },
+    {
       "sigle": "CETA",
       "forme": "Accord économique et commercial global",
       "definition": "Accord de libre-échange entre l'Union européenne et le Canada, appliqué en partie depuis 2017."
+    },
+    {
+      "sigle": "CIR",
+      "forme": "Crédit d'impôt recherche",
+      "definition": "Réduction d'impôt accordée aux entreprises pour leurs dépenses de recherche."
     },
     {
       "sigle": "CMR",
@@ -8215,6 +9423,11 @@
       "sigle": "CSG",
       "forme": "Contribution sociale généralisée",
       "definition": "Prélèvement sur les revenus qui finance la Sécurité sociale."
+    },
+    {
+      "sigle": "DEA",
+      "forme": "Drug Enforcement Administration",
+      "definition": "Agence fédérale des États-Unis chargée de la lutte contre le trafic de drogue."
     },
     {
       "sigle": "DPE",
@@ -8247,6 +9460,11 @@
       "definition": "Désigne les cinq géants américains du numérique."
     },
     {
+      "sigle": "HATVP",
+      "forme": "Haute Autorité pour la transparence de la vie publique",
+      "definition": "Autorité indépendante qui contrôle les déclarations de patrimoine et d'intérêts des élus et des ministres."
+    },
+    {
       "sigle": "IA",
       "forme": "Intelligence artificielle",
       "definition": "Programmes informatiques capables de produire du texte, des images ou des décisions à partir de données."
@@ -8265,6 +9483,11 @@
       "sigle": "IVG",
       "forme": "Interruption volontaire de grossesse",
       "definition": "Avortement."
+    },
+    {
+      "sigle": "OGM",
+      "forme": "Organisme génétiquement modifié",
+      "definition": "Plante ou animal dont le patrimoine génétique a été modifié par une technique qui ne se produit pas naturellement."
     },
     {
       "sigle": "OMS",
@@ -8295,6 +9518,11 @@
       "sigle": "PFAS",
       "forme": "Substances per- et polyfluoroalkylées",
       "definition": "Composés chimiques surnommés « polluants éternels », car ils se dégradent très peu."
+    },
+    {
+      "sigle": "PIB",
+      "forme": "Produit intérieur brut",
+      "definition": "Valeur de tout ce qui est produit dans le pays en un an ; la dette publique se mesure en pourcentage du PIB."
     },
     {
       "sigle": "PINM",
@@ -9119,6 +10347,37 @@
       ]
     },
     {
+      "id": "ogm",
+      "thematiqueId": "agriculture",
+      "titre": "Les cultures génétiquement modifiées (OGM)",
+      "aujourdhui": "Depuis 2008, aucune culture commerciale d'OGM n'est permise en France ; une loi de 2014 y interdit le maïs génétiquement modifié, mais des OGM autorisés par l'Union y sont importés. Fin 2025, l'Union a convenu d'alléger les règles pour certaines plantes issues des nouvelles techniques génomiques.",
+      "enDebat": "Les uns veulent interdire toute culture d'OGM et traiter les nouvelles techniques génomiques comme des OGM, pour la biodiversité et l'indépendance des agriculteurs. Les autres veulent les autoriser, pour des plantes plus résistantes à la sécheresse et aux maladies, sans retard sur les concurrents.",
+      "aJour": "2026-12-03",
+      "liens": [
+        {
+          "titre": "La réglementation des OGM en France",
+          "url": "https://fr.wikipedia.org/wiki/R%C3%A9glementation_des_OGM_en_France",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        },
+        {
+          "titre": "Le maïs MON 810",
+          "url": "https://fr.wikipedia.org/wiki/MON_810",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        },
+        {
+          "titre": "Les nouvelles techniques de sélection des plantes",
+          "url": "https://fr.wikipedia.org/wiki/Nouvelles_techniques_de_s%C3%A9lection_des_plantes",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        }
+      ]
+    },
+    {
       "id": "smic-salaires",
       "thematiqueId": "travail",
       "titre": "Le SMIC et les salaires",
@@ -9421,6 +10680,30 @@
           "editeur": "Service-public.fr",
           "media": "article",
           "aveugle": false
+        }
+      ]
+    },
+    {
+      "id": "revenu-universel",
+      "thematiqueId": "travail",
+      "titre": "Le revenu universel",
+      "aujourdhui": "Un revenu universel serait versé à chacun, sans condition. En France, le RSA, de 651,69 euros par mois pour une personne seule, dépend des ressources. En 2017 et 2018, la Finlande a versé 560 euros par mois à 2 000 chômeurs tirés au sort ; en 2016, les Suisses ont rejeté l'idée par référendum.",
+      "enDebat": "Les uns veulent verser à chacun un revenu sans condition, qui remplacerait une partie des aides, pour lutter contre la pauvreté et laisser chacun choisir son activité. Les autres jugent son coût trop élevé, craignent qu'il décourage le travail et préfèrent des aides pour ceux qui en ont besoin.",
+      "aJour": "2026-12-03",
+      "liens": [
+        {
+          "titre": "Le revenu de base",
+          "url": "https://fr.wikipedia.org/wiki/Revenu_de_base",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": false
+        },
+        {
+          "titre": "RSA : demandeur de 25 ans et plus",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778",
+          "editeur": "Service-public.fr",
+          "media": "article",
+          "aveugle": true
         }
       ]
     },
@@ -9803,6 +11086,37 @@
         {
           "titre": "La mode éphémère",
           "url": "https://fr.wikipedia.org/wiki/Mode_%C3%A9ph%C3%A9m%C3%A8re",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        }
+      ]
+    },
+    {
+      "id": "droit-environnement",
+      "thematiqueId": "environnement",
+      "titre": "La protection de l'environnement par le droit",
+      "aujourdhui": "Depuis 2005, la Charte de l'environnement, de valeur constitutionnelle, donne à chacun le droit de vivre dans un environnement équilibré et sain. Le Défenseur des droits, autorité indépendante depuis 2011, défend les droits face aux administrations. Depuis 2021, l'écocide est un délit.",
+      "enDebat": "Les uns veulent une autorité indépendante ou des juges spécialisés, capables d'alerter, de saisir la justice et de suspendre des projets dangereux pour la nature. Les autres craignent une autorité de plus et des recours qui bloquent des projets utiles, et jugent les lois et juges actuels suffisants.",
+      "aJour": "2026-12-03",
+      "liens": [
+        {
+          "titre": "La Charte de l'environnement",
+          "url": "https://fr.wikipedia.org/wiki/Charte_de_l%27environnement",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        },
+        {
+          "titre": "Le Défenseur des droits",
+          "url": "https://fr.wikipedia.org/wiki/D%C3%A9fenseur_des_droits",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
+        },
+        {
+          "titre": "L'écocide",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89cocide",
           "editeur": "Wikipédia",
           "media": "article",
           "aveugle": true
@@ -10332,6 +11646,30 @@
           "editeur": "Wikipédia",
           "media": "article",
           "aveugle": false
+        }
+      ]
+    },
+    {
+      "id": "territoires-ruraux",
+      "thematiqueId": "logement",
+      "titre": "Vivre et s'installer à la campagne",
+      "aujourdhui": "En 2017, selon l'Insee, 88 % des communes étaient rurales et abritaient 33 % de la population. Depuis 2019, des maisons France services regroupent plusieurs services publics près de chez soi : il y en avait 2 840 en septembre 2024.",
+      "enDebat": "Les uns veulent aider les citadins à s'installer à la campagne et y garder écoles, commerces, postes et maternités, pour faire revivre les villages. Les autres préfèrent regrouper les services là où vivent le plus de gens, pour mieux servir à moindre coût, et laisser chacun choisir où vivre.",
+      "aJour": "2026-12-03",
+      "liens": [
+        {
+          "titre": "Une nouvelle définition du rural",
+          "url": "https://www.insee.fr/fr/statistiques/5039991?sommaire=5040030",
+          "editeur": "Insee",
+          "media": "article",
+          "aveugle": true
+        },
+        {
+          "titre": "Les maisons France services",
+          "url": "https://fr.wikipedia.org/wiki/France_Services",
+          "editeur": "Wikipédia",
+          "media": "article",
+          "aveugle": true
         }
       ]
     },
