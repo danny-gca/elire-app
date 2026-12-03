@@ -101,7 +101,8 @@ Ouvrir chaque source (WebFetch, ou `pdftotext` pour un PDF) et vérifier :
 2. Ne jamais renuméroter : les références `P-xxx` / `L-xx` sont stables (`data/refs.json`).
 3. Valider chaque élément relu, même confirmé : `npm run valider -- <id | genre:id>... --par claude --note "<verdict> : source, page, ce qui a été vérifié ou corrigé (avant -> après)"` (`--candidat <id>` : le candidat et ses propositions ; `--modifies` : tout ce qui a changé depuis sa validation). `--par danny` quand Danny a relu et approuvé. La note, datée, s'ajoute en tête de l'historique de l'élément (`valide_note` ou `validation.note`) : c'est le seul registre des vérifications, pas de fichier à part. Une note par verdict : valider séparément les éléments dont le motif diffère. L'empreinte du contenu est enregistrée : toute modification ultérieure fait retomber l'élément en « modifié ».
 4. Un élément retiré n'a plus de validation : le motif va dans le message de commit.
-5. Si un ticket GitHub est à l'origine, citer sa référence et la source correcte dans la réponse.
+5. `node .claude/skills/verifier-donnees/scripts/sync-docs.mjs --fix` : tableau des candidats du README et chiffres du README et de `PRODUCT.md` recalculés depuis `data/` (sans `--fix` : liste les écarts).
+6. Si un ticket GitHub est à l'origine, citer sa référence et la source correcte dans la réponse.
 
 ## Neutralité
 

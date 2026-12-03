@@ -46,44 +46,44 @@ Une application gratuite et neutre pour savoir de quels candidats à la préside
 Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub sans rien installer.
 
 - **Propositions** : un fichier par candidat, affiché en tableau par GitHub (liste ci-dessous).
-- **Scrutins** : [lois.json](data/lois.json), 47 votes réels à l'Assemblée, au Sénat et au Parlement européen, de 2017 à 2026.
-- **Contexte** : [sujets.json](data/sujets.json), 75 sujets expliqués (ce qui existe aujourd'hui, ce qui est en débat, et leurs sources) ; chaque question en a un.
+- **Scrutins** : [lois.json](data/lois.json), 53 votes réels à l'Assemblée, au Sénat et au Parlement européen, de 2017 à 2026.
+- **Contexte** : [sujets.json](data/sujets.json), 77 sujets expliqués (ce qui existe aujourd'hui, ce qui est en débat, et leurs sources) ; chaque question en a un.
 - **Candidats** : [candidats.json](data/candidats.json), avec la source datée de chaque candidature.
 - **Partis** : [partis.json](data/partis.json), avec leur nuance officielle du ministère de l'Intérieur.
 - **Thèmes** : [thematiques.json](data/thematiques.json), les 12 thèmes de l'app.
 - **Questions communes** : [enjeux.json](data/enjeux.json), chaque question et la position, pour ou contre, de chaque candidat.
-- **Sigles et mots** : [glossaire.json](data/glossaire.json), la définition de chaque sigle affiché, et [mots.json](data/mots.json), 60 mots techniques expliqués.
+- **Sigles et mots** : [glossaire.json](data/glossaire.json), la définition de chaque sigle affiché, et [mots.json](data/mots.json), 85 mots techniques expliqués.
 - **À savoir** : faute de programme 2027 publié, certaines mesures viennent d'un programme de 2022 ou 2024 ; chaque proposition dit son type de source (Programme 2027, Programme précédent, Prise de position).
 
 | Candidat | Parti | Propositions | Programme 2027 |
 | --- | --- | --- | --- |
 | [Anasse Kazib](data/candidats/anasse-kazib.csv) | RP | 8 | Partiel |
-| [Antoine Mikolajczak](data/candidats/antoine-mikolajczak.csv) | EQX | 8 | Partiel |
+| [Antoine Mikolajczak](data/candidats/antoine-mikolajczak.csv) | Équinoxe | 8 | Partiel |
 | [Bruno Retailleau](data/candidats/bruno-retailleau.csv) | LR | 8 | Partiel |
-| [David Lisnard](data/candidats/david-lisnard.csv) | NE | 7 | Complet |
-| [Delphine Batho](data/candidats/delphine-batho.csv) | GE | 8 | Aucun |
-| [Édouard Philippe](data/candidats/edouard-philippe.csv) | HOR | 7 | Partiel |
-| [Éric Zemmour](data/candidats/eric-zemmour.csv) | REC | 8 | Aucun |
-| [Fabien Roussel](data/candidats/fabien-roussel.csv) | PCF | 7 | Aucun |
-| [Florian Philippot](data/candidats/florian-philippot.csv) | LP | 8 | Complet |
+| [David Lisnard](data/candidats/david-lisnard.csv) | Nouvelle Énergie | 8 | Complet |
+| [Delphine Batho](data/candidats/delphine-batho.csv) | Génération écologie | 8 | Partiel |
+| [Édouard Philippe](data/candidats/edouard-philippe.csv) | Horizons | 8 | Partiel |
+| [Éric Zemmour](data/candidats/eric-zemmour.csv) | Reconquête! | 8 | Partiel |
+| [Fabien Roussel](data/candidats/fabien-roussel.csv) | PCF | 8 | Aucun |
+| [Florian Philippot](data/candidats/florian-philippot.csv) | Les Patriotes | 8 | Partiel |
 | Francis Lalanne | France Libre | 0 | Aucun |
 | [François Asselineau](data/candidats/francois-asselineau.csv) | UPR | 8 | Aucun |
-| [François Ruffin](data/candidats/francois-ruffin.csv) | DEBOUT | 8 | Partiel |
-| [Gabriel Attal](data/candidats/gabriel-attal.csv) | REN | 8 | Aucun |
-| [Jean-Luc Mélenchon](data/candidats/jean-luc-melenchon.csv) | LFI | 8 | Complet, nouvelle édition annoncée le 6 novembre 2026 |
-| [Karim Bouamrane](data/candidats/karim-bouamrane.csv) | FHuF | 8 | Partiel |
-| [Marine Le Pen](data/candidats/marine-le-pen.csv) | RN | 8 | Partiel |
+| [François Ruffin](data/candidats/francois-ruffin.csv) | Debout ! | 8 | Partiel |
+| [Gabriel Attal](data/candidats/gabriel-attal.csv) | RE | 8 | Partiel |
+| [Jean-Luc Mélenchon](data/candidats/jean-luc-melenchon.csv) | LFI | 8 | Complet |
+| [Karim Bouamrane](data/candidats/karim-bouamrane.csv) | La France Humaine et Forte | 8 | Partiel |
+| [Marine Le Pen](data/candidats/marine-le-pen.csv) | RN | 8 | Aucun |
 | [Marine Tondelier](data/candidats/marine-tondelier.csv) | EELV | 8 | Complet |
-| [Mira Markovic](data/candidats/mira-markovic.csv) | PA | 8 | Aucun |
-| [Natacha Polony](data/candidats/natacha-polony.csv) | Nous sommes la France | 8 | Partiel |
+| [Mira Markovic](data/candidats/mira-markovic.csv) | Parti animaliste | 8 | Aucun |
+| [Natacha Polony](data/candidats/natacha-polony.csv) | Indépendant | 8 | Partiel |
 | [Nathalie Arthaud](data/candidats/nathalie-arthaud.csv) | LO | 8 | Partiel |
 | [Nicolas Dupont-Aignan](data/candidats/nicolas-dupont-aignan.csv) | DLF | 8 | Partiel |
-| [Olivier Becht](data/candidats/olivier-becht.csv) | Projet France | 8 | Complet |
-| [Raphaël Glucksmann](data/candidats/raphael-glucksmann.csv) | PP-PS | 8 | Aucun |
+| [Olivier Becht](data/candidats/olivier-becht.csv) | Le Projet France | 8 | Complet |
+| [Raphaël Glucksmann](data/candidats/raphael-glucksmann.csv) | Place publique | 8 | Partiel |
 | [Selma Labib](data/candidats/selma-labib.csv) | NPA-R | 8 | Partiel |
 | Sylvain Durif | Indépendant | 0 | Aucun |
 | [Teddy Riner](data/candidats/teddy-riner.csv) | Indépendant | 3 | Aucun |
-| [Xavier Bertrand](data/candidats/xavier-bertrand.csv) | NF | 8 | Aucun |
+| [Xavier Bertrand](data/candidats/xavier-bertrand.csv) | Nous France | 8 | Aucun |
 
 ## Une erreur ? Une idée ?
 
