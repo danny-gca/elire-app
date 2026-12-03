@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/danny-gca/elire-app/compare/v1.9.2...v1.10.0) (2026-12-03)
+
+
+### Nouveautés
+
+* **donnees:** 12 candidats ajoutés, candidatures retirées gardées en archive ([#56](https://github.com/danny-gca/elire-app/issues/56)) ([dc0d75d](https://github.com/danny-gca/elire-app/commit/dc0d75d12706ca83d026140f641ee70de6531a75))
+
 ## [1.9.2](https://github.com/danny-gca/elire-app/compare/v1.9.1...v1.9.2) (2026-11-14)
 
 
