@@ -410,5 +410,60 @@
       "empreinte": "b354804e",
       "note": "2026-11-11 corrigée : Nuance LDIV, européennes 2024 (liste n° 30)."
     }
+  },
+  {
+    "id": "la-france-humaniste",
+    "nom": "La France Humaniste",
+    "couleur": "#0F1822",
+    "siteWeb": "https://lafrancehumaniste.fr",
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "c5c42c37",
+      "note": "2026-12-03 confirmée : Association de financement du parti politique La France Humaniste (RNA W751279780, JO du 01/07/2025, art. 11-1 de la loi du 11/03/1988) ; graphie du site ; couleur du logo (SVG monochrome #0F1822) ; jamais classé par le ministère de l'Intérieur."
+    }
+  },
+  {
+    "id": "solution-democratique",
+    "nom": "Solution Démocratique",
+    "couleur": "#00E0E9",
+    "nuanceOfficielle": {
+      "code": "DIV",
+      "libelle": "Divers",
+      "election": "législative partielle 2026 (Haute-Savoie, 3e circonscription)",
+      "sourceUrl": "https://www.haute-savoie.gouv.fr/contenu/telechargement/50362/318806/file/20260126+%C3%A9lections+l%C3%A9gislatives+tour+1+d%C3%A9finitifs.pdf"
+    },
+    "siteWeb": "https://solutiondemocratique.fr",
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "6d3524fe",
+      "note": "2026-12-03 confirmée : parti au sens de la loi du 11/03/1988, association de financement agréée le 13/05/2024 (mentions légales), n° 1505 des comptes 2024 publiés par la CNCCFP ; couleur du logo #00E0E9 ; nuance DIV de son candidat à la législative partielle de Haute-Savoie du 25/01/2026 (proclamation de la préfecture)."
+    }
+  },
+  {
+    "id": "les-ruches",
+    "nom": "Les Ruches",
+    "couleur": "#EDB910",
+    "siteWeb": "https://ruches.org",
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "41a23e6e",
+      "note": "2026-12-03 confirmée : association Les Ruches Françaises (RNA W751284379), mentions légales du 24/11/2026 avec un mandataire financier du mouvement ; non recoupé avec la CNCCFP (créé après les comptes 2024) ; couleur du logo #EDB910 ; jamais classé par le ministère de l'Intérieur."
+    }
+  },
+  {
+    "id": "mouvement-ecologiste-independant",
+    "nom": "Mouvement Ecologiste Indépendant",
+    "sigle": "MEI",
+    "couleur": "#002882",
+    "siteWeb": "https://les-ecologistes-mei.org",
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "523187e5",
+      "note": "2026-12-03 confirmée : n° 182 des comptes 2024 publiés par la CNCCFP (« Les Écologistes - Mouvement écologiste indépendant ») ; graphie du titre du site ; couleur du logo #002882 ; aucune liste propre classée en 2024 : sans nuance."
+    }
   }
 ]

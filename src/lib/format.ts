@@ -27,6 +27,11 @@ export function candidatureText({ statut, date }: Candidature): string {
   }
 }
 
+/** Retrait de candidature, sur la fiche et au Classement. */
+export function retraitText(date: string): string {
+  return `Candidature retirée le ${formatDate(date)}`;
+}
+
 /** Statut du programme 2027, sur la fiche candidat. */
 export function programmeText({ statut, date }: Programme): string {
   if (statut === 'aucun') {

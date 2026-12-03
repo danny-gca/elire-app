@@ -106,7 +106,11 @@ const unreachable = (ref, label, url, src) =>
   report(blocked(src.status) ? 'A LIRE' : 'ERREUR', ref, `${label} ${blocked(src.status) ? 'non lu (anti-robot, serveur ou délai)' : 'introuvable'} (${src.status || src.error}) : ${url}`);
 
 const dir = path.join(ROOT, 'data/candidats');
-const files = fs.readdirSync(dir).filter((f) => f.endsWith('.csv') && (!onlyCandidat || f === `${onlyCandidat}.csv`));
+// Candidats retirés : archive figée, relue seulement si on la demande (--candidat).
+const retires = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/candidats.json'), 'utf8')).filter((c) => c.retrait).map((c) => `${c.id}.csv`));
+const files = fs
+  .readdirSync(dir)
+  .filter((f) => f.endsWith('.csv') && (onlyCandidat ? f === `${onlyCandidat}.csv` : !retires.has(f)));
 let count = 0;
 for (const f of files) {
   const rows = Papa.parse(fs.readFileSync(path.join(dir, f), 'utf8'), { header: true, skipEmptyLines: true }).data;

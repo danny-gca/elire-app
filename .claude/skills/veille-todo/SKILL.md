@@ -10,6 +10,7 @@ Le todo (`todo.md`, à la racine) ne garde que ce qui reste à faire. Une veille
 ## 1. Lire le todo
 
 - Lire `todo.md` et noter la date du jour.
+- Partir aussi de la dernière issue « Veille du … » (GitHub Action `veille.yml`, chaque lundi) : ses pages modifiées et ses pages à vérifier à la main. En local : `node .claude/skills/veille-todo/scripts/veille-pages.mjs --sans-controles` (pages suivies : `data/` et `.claude/skills/veille-todo/pages.json`).
 - À chercher : les points datés passés ou à 7 jours au plus, les points sans date (« au JJ/MM », « fin 2026 »), et les candidats déclarés depuis moins d'un mois ou avec moins de 8 propositions (`wc -l data/candidats/*.csv`), même absents du todo. Les points lointains (décret, liste officielle, relecture des sujets) : rien tant que leur date n'approche pas.
 - Relire les données concernées avant de chercher (`data/candidats/<id>.csv`, `data/candidats.json`), pour savoir ce qui serait nouveau.
 
@@ -18,6 +19,7 @@ Le todo (`todo.md`, à la racine) ne garde que ce qui reste à faire. Une veille
 - WebSearch en mode `extended` (actualité récente), toutes les recherches du tour dans le même message ; une recherche « nouveaux candidats déclarés » à chaque veille.
 - Source primaire d'abord (site du candidat ou du parti, PDF, communiqué), sinon presse qui cite entre guillemets. Un site agrégateur ou un résumé ne suffit pas à confirmer un fait.
 - Lire les pages en entier avec l'agent `web-fetch` (plusieurs en parallèle) ; une page en 403 ou un site de parti : Claude in Chrome.
+- Page lue en partie (l'agent signale une coupure) : son résumé de la suite ne vaut rien, la relire autrement (le 03/12, un résumé donnait Ruffin « maintient sa candidature », retiré le 21/11).
 
 ## 3. Claude in Chrome dans Brave
 
@@ -32,9 +34,11 @@ Par point du todo, une ligne : ce qui est nouveau (fait daté, source), ou « ri
 
 ## 5. Mettre à jour `todo.md`
 
+Le todo ne garde que ce qui reste à faire : ni historique, ni constat (« rien de neuf au JJ/MM », « 0 erreur au 03/12 »), ni ce qui a été fait. Le compte rendu est pour Danny, pas pour le todo.
+
 - Fait et vérifié à 100 %, plus rien à faire : retirer la ligne.
-- Rien de neuf : mettre à jour la date (« au JJ/MM »).
-- Du nouveau, mais une action reste (proposition à relire, choix éditorial) : réécrire la ligne avec seulement ce qui reste.
+- Rien de neuf : laisser la ligne telle quelle.
+- Du nouveau, mais une action reste (proposition à relire, choix éditorial) : réécrire la ligne avec seulement l'action qui reste.
 - Nouvelle date annoncée : ligne datée à sa place chronologique ; si c'est une sortie de programme, aussi `programme.annonce` (`date`, `sourceUrl`) dans `data/candidats.json` (le build la rappelle une fois passée).
 - Garder le style du fichier : une ligne par point, phrases courtes, source en lien.
 

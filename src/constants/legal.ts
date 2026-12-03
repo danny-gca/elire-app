@@ -43,7 +43,8 @@ export const CORRECTIONS: LegalSection[] = [
   {
     titre: 'Ce qui est publié',
     paragraphes: [
-      "Un candidat est ajouté dès que sa candidature est annoncée, par lui-même ou par son parti, avec une source datée. Seule la liste du Conseil constitutionnel, publiée après la validation des 500 parrainages, rend une candidature officielle. Chaque candidat a au plus 8 propositions, choisies parmi les mesures centrales de son programme ou, sans programme publié, parmi ses prises de position publiques : certains en ont donc moins, ou aucune.",
+      "Un candidat est ajouté dès que sa candidature est annoncée, par lui-même ou par son parti, avec une source datée. Seule la liste du Conseil constitutionnel, publiée après la validation des 500 parrainages, rend une candidature officielle. Chaque candidat a au plus 8 propositions, choisies parmi les mesures centrales de son programme ou, sans programme publié, parmi ses prises de position publiques : certains en ont donc moins, ou aucune, signalés « Aucune proposition sourcée ».",
+      "Un candidat qui retire sa candidature reste consultable en archive, avec la date et la source de son retrait : ses propositions ne sont plus proposées au vote ni comptées dans le Classement.",
       "Chaque proposition est une citation exacte, avec son lien. Chaque scrutin est un vote public dont le résultat par élu vient des données ouvertes de l'Assemblée, du Sénat ou du Parlement européen.",
       "Les titres résument la citation sans la déformer. élire ne donne aucune consigne de vote.",
     ],

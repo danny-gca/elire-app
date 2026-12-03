@@ -296,6 +296,40 @@
     }
   },
   {
+    "id": "ogm",
+    "thematiqueId": "agriculture",
+    "titre": "Les cultures génétiquement modifiées (OGM)",
+    "aujourdhui": "Depuis 2008, aucune culture commerciale d'OGM n'est permise en France ; une loi de 2014 y interdit le maïs génétiquement modifié, mais des OGM autorisés par l'Union y sont importés. Fin 2025, l'Union a convenu d'alléger les règles pour certaines plantes issues des nouvelles techniques génomiques.",
+    "enDebat": "Les uns veulent interdire toute culture d'OGM et traiter les nouvelles techniques génomiques comme des OGM, pour la biodiversité et l'indépendance des agriculteurs. Les autres veulent les autoriser, pour des plantes plus résistantes à la sécheresse et aux maladies, sans retard sur les concurrents.",
+    "aJour": "2026-12-03",
+    "liens": [
+      {
+        "titre": "La réglementation des OGM en France",
+        "url": "https://fr.wikipedia.org/wiki/R%C3%A9glementation_des_OGM_en_France",
+        "editeur": "Wikipédia",
+        "media": "article"
+      },
+      {
+        "titre": "Le maïs MON 810",
+        "url": "https://fr.wikipedia.org/wiki/MON_810",
+        "editeur": "Wikipédia",
+        "media": "article"
+      },
+      {
+        "titre": "Les nouvelles techniques de sélection des plantes",
+        "url": "https://fr.wikipedia.org/wiki/Nouvelles_techniques_de_s%C3%A9lection_des_plantes",
+        "editeur": "Wikipédia",
+        "media": "article"
+      }
+    ],
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "b8ebdf4b",
+      "note": "2026-12-03 confirmée : culture commerciale interdite depuis le 07/02/2008 et importations autorisées par l'Union (Wikipédia « Réglementation des OGM en France ») ; loi du 02/06/2014 sur le maïs (« MON 810 ») ; cadre provisoire du 04/12/2025 sur les nouvelles techniques génomiques (« Nouvelles techniques de sélection des plantes »)."
+    }
+  },
+  {
     "id": "smic-salaires",
     "thematiqueId": "travail",
     "titre": "Le SMIC et les salaires",
@@ -641,6 +675,35 @@
       "par": "claude",
       "empreinte": "2f13ff51",
       "note": "2026-11-11 confirmée : Exception validée : la règle en vigueur issue d'un texte voté peut être décrite ; règle écrite dans le skill verifier-donnees."
+    }
+  },
+  {
+    "id": "revenu-universel",
+    "thematiqueId": "travail",
+    "titre": "Le revenu universel",
+    "aujourdhui": "Un revenu universel serait versé à chacun, sans condition. En France, le RSA, de 651,69 euros par mois pour une personne seule, dépend des ressources. En 2017 et 2018, la Finlande a versé 560 euros par mois à 2 000 chômeurs tirés au sort ; en 2016, les Suisses ont rejeté l'idée par référendum.",
+    "enDebat": "Les uns veulent verser à chacun un revenu sans condition, qui remplacerait une partie des aides, pour lutter contre la pauvreté et laisser chacun choisir son activité. Les autres jugent son coût trop élevé, craignent qu'il décourage le travail et préfèrent des aides pour ceux qui en ont besoin.",
+    "aJour": "2026-12-03",
+    "liens": [
+      {
+        "titre": "Le revenu de base",
+        "url": "https://fr.wikipedia.org/wiki/Revenu_de_base",
+        "editeur": "Wikipédia",
+        "media": "article",
+        "aveugle": false
+      },
+      {
+        "titre": "RSA : demandeur de 25 ans et plus",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F19778",
+        "editeur": "Service-public.fr",
+        "media": "article"
+      }
+    ],
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "514d385b",
+      "note": "2026-12-03 confirmée : définition et référendum suisse de 2016, expérience finlandaise 2017-2018 (560 euros, 2 000 chômeurs tirés au sort) lus dans Wikipédia « Revenu de base » (aveugle: false, il cite une proposition d'un candidat) ; RSA de 651,69 euros lu sur service-public.fr."
     }
   },
   {
@@ -1086,6 +1149,40 @@
       "par": "claude",
       "empreinte": "3fa288cd",
       "note": "Audit des 10 et 11/11/2026"
+    }
+  },
+  {
+    "id": "droit-environnement",
+    "thematiqueId": "environnement",
+    "titre": "La protection de l'environnement par le droit",
+    "aujourdhui": "Depuis 2005, la Charte de l'environnement, de valeur constitutionnelle, donne à chacun le droit de vivre dans un environnement équilibré et sain. Le Défenseur des droits, autorité indépendante depuis 2011, défend les droits face aux administrations. Depuis 2021, l'écocide est un délit.",
+    "enDebat": "Les uns veulent une autorité indépendante ou des juges spécialisés, capables d'alerter, de saisir la justice et de suspendre des projets dangereux pour la nature. Les autres craignent une autorité de plus et des recours qui bloquent des projets utiles, et jugent les lois et juges actuels suffisants.",
+    "aJour": "2026-12-03",
+    "liens": [
+      {
+        "titre": "La Charte de l'environnement",
+        "url": "https://fr.wikipedia.org/wiki/Charte_de_l%27environnement",
+        "editeur": "Wikipédia",
+        "media": "article"
+      },
+      {
+        "titre": "Le Défenseur des droits",
+        "url": "https://fr.wikipedia.org/wiki/D%C3%A9fenseur_des_droits",
+        "editeur": "Wikipédia",
+        "media": "article"
+      },
+      {
+        "titre": "L'écocide",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89cocide",
+        "editeur": "Wikipédia",
+        "media": "article"
+      }
+    ],
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "43691f1f",
+      "note": "2026-12-03 confirmée : Charte de l'environnement de 2005 et son article 1er, Défenseur des droits (révision de 2008, en place en 2011, ses missions), délit d'écocide de la loi Climat et résilience du 22/08/2021, lus dans les trois articles Wikipédia liés."
     }
   },
   {
@@ -1684,6 +1781,34 @@
       "par": "claude",
       "empreinte": "1ccb6296",
       "note": "Audit des 10 et 11/11/2026"
+    }
+  },
+  {
+    "id": "territoires-ruraux",
+    "thematiqueId": "logement",
+    "titre": "Vivre et s'installer à la campagne",
+    "aujourdhui": "En 2017, selon l'Insee, 88 % des communes étaient rurales et abritaient 33 % de la population. Depuis 2019, des maisons France services regroupent plusieurs services publics près de chez soi : il y en avait 2 840 en septembre 2024.",
+    "enDebat": "Les uns veulent aider les citadins à s'installer à la campagne et y garder écoles, commerces, postes et maternités, pour faire revivre les villages. Les autres préfèrent regrouper les services là où vivent le plus de gens, pour mieux servir à moindre coût, et laisser chacun choisir où vivre.",
+    "aJour": "2026-12-03",
+    "liens": [
+      {
+        "titre": "Une nouvelle définition du rural",
+        "url": "https://www.insee.fr/fr/statistiques/5039991?sommaire=5040030",
+        "editeur": "Insee",
+        "media": "article"
+      },
+      {
+        "titre": "Les maisons France services",
+        "url": "https://fr.wikipedia.org/wiki/France_Services",
+        "editeur": "Wikipédia",
+        "media": "article"
+      }
+    ],
+    "validation": {
+      "le": "2026-12-03",
+      "par": "claude",
+      "empreinte": "bc8dd010",
+      "note": "2026-12-03 confirmée : 88 % des communes rurales et 33 % de la population en 2017 (Insee, La France et ses territoires) ; France services, nom donné en 2019, 2 840 maisons en septembre 2024 (Wikipédia)."
     }
   },
   {

@@ -18,7 +18,7 @@ import { ReliabilityMark, reliabilityHint } from '@/components/reliability-mark'
 import { ScoreCalcul } from '@/components/score-calcul';
 import { Colors, MinTarget, Numeric, Radius, Spacing, Type } from '@/constants/theme';
 import { readableOn } from '@/lib/color';
-import { candidatureText, plural, programmeText } from '@/lib/format';
+import { candidatureText, plural, programmeText, retraitText } from '@/lib/format';
 import { manquePropositions } from '@/lib/propositions-count';
 import { MIN_VOTES_PER_CANDIDAT, scoreCandidat, scoreDetail } from '@/lib/scoring';
 import type { Loi, Proposition } from '@/schemas/dataset';
@@ -40,6 +40,7 @@ export default function CandidateScreen() {
 
   const candidat = getCandidat(id);
   const parti = partis.find((p) => p.id === candidat?.partiId);
+  const soutien = candidat?.retrait?.soutienId ? getCandidat(candidat.retrait.soutienId) : undefined;
   const props = useMemo(() => getPropositionsByCandidat(id), [id]);
   const loisVotes = useMemo(() => getLoisByCandidat(id), [id]);
   const groups = useMemo(
@@ -59,7 +60,7 @@ export default function CandidateScreen() {
   );
 
   const score = candidat ? scoreCandidat(candidat, propositions, votes, { lois, votes: loiVotes }) : null;
-  useTuto('fiche', score?.score != null);
+  useTuto('fiche', !candidat?.retrait && score?.score != null);
   const calculTarget = useTutoTarget('calcul');
 
   if (!candidat || !score) {
@@ -130,78 +131,101 @@ export default function CandidateScreen() {
         </Pressable>
       )}
 
-      {/* Touchée, la carte pose le calcul : de quoi vérifier le pourcentage à la main. */}
-      <Pressable
-        {...calculTarget}
-        disabled={score.score === null}
-        onPress={() => setCalcul(true)}
-        accessibilityRole={score.score === null ? undefined : 'button'}
-        accessibilityHint="Montre le détail du calcul"
-        accessibilityLabel={score.score === null ? 'Accord : pas encore évalué' : `Accord avec vos votes : ${score.score} %, sur ${plural(score.totalVotes, 'vote')}`}
-        style={({ pressed }) => [styles.accord, pressed && { backgroundColor: Colors.pressed }]}>
-        {/* En-tête : le score en grand à gauche, sa fiabilité dans l'angle. */}
-        <View style={styles.accordHead}>
-          <View style={styles.accordScore}>
-            <Text style={[Type.label, styles.muted]}>Accord avec vos votes</Text>
-            {score.score === null ? (
-              <Text style={[Type.bodyStrong, styles.ink]}>Pas encore évalué : votez sur ses propositions à l’aveugle.</Text>
-            ) : (
-              <Text style={[Type.screenTitle, Numeric, styles.ink]}>{score.score} %</Text>
-            )}
-          </View>
-          {score.score !== null && score.reliability && <ReliabilityMark level={score.reliability} />}
+      {candidat.retrait ? (
+        // Archive : la candidature est retirée, la fiche reste pour l'historique.
+        <View style={styles.retrait}>
+          <Pressable
+            onPress={() => Linking.openURL(candidat.retrait!.sourceUrl)}
+            accessibilityRole="link"
+            accessibilityHint="Ouvre la source du retrait"
+            hitSlop={8}>
+            <Text style={[Type.bodyStrong, styles.underline]}>{retraitText(candidat.retrait.date)}</Text>
+          </Pressable>
+          {soutien && (
+            <Pressable onPress={() => router.push(`/candidate/${soutien.id}`)} accessibilityRole="link" hitSlop={8}>
+              <Text style={[Type.label, styles.soft]}>
+                Soutient désormais <Text style={[Type.labelStrong, styles.underline]}>{soutien.nom}</Text>
+              </Text>
+            </Pressable>
+          )}
+          <Text style={[Type.label, styles.muted]}>
+            Ses propositions et ses votes restent ici en archive : ils ne sont plus posés dans Voter ni comptés dans le Classement.
+          </Text>
         </View>
-        {score.score !== null && (
-          <>
-            {/* Les deux sources du score, côte à côte. */}
-            <View style={styles.accordCols}>
-              <View style={styles.accordCol}>
-                <Text style={[Type.label, styles.muted]}>Programme</Text>
-                <Text style={[Type.bodyStrong, Numeric, styles.ink]}>{score.programme.score === null ? '-' : `${score.programme.score} %`}</Text>
-                <Text style={[Type.label, Numeric, styles.muted]}>
-                  {score.programme.score === null ? 'aucune proposition votée' : `${score.programme.count} sur ${plural(props.length, 'proposition')}`}
-                </Text>
-              </View>
-              <View style={[styles.accordCol, styles.accordColRule]}>
-                <Text style={[Type.label, styles.muted]}>Votes au Parlement</Text>
-                <Text style={[Type.bodyStrong, Numeric, styles.ink]}>
-                  {!score.seated || score.parlement.score === null ? '-' : `${score.parlement.score} %`}
-                </Text>
-                <Text style={[Type.label, Numeric, styles.muted]}>
-                  {!score.seated
-                    ? 'n’a pas siégé : programme seul'
-                    : score.parlement.score === null
-                      ? 'aucun de ses scrutins voté'
-                      : `${plural(score.parlement.count, 'scrutin')}${score.parlement.groupCount > 0 ? `, dont ${score.parlement.groupCount} de groupe (½)` : ''}`}
-                </Text>
-              </View>
+      ) : (
+        // Touchée, la carte pose le calcul : de quoi vérifier le pourcentage à la main.
+        <Pressable
+          {...calculTarget}
+          disabled={score.score === null}
+          onPress={() => setCalcul(true)}
+          accessibilityRole={score.score === null ? undefined : 'button'}
+          accessibilityHint="Montre le détail du calcul"
+          accessibilityLabel={score.score === null ? 'Accord : pas encore évalué' : `Accord avec vos votes : ${score.score} %, sur ${plural(score.totalVotes, 'vote')}`}
+          style={({ pressed }) => [styles.accord, pressed && { backgroundColor: Colors.pressed }]}>
+          {/* En-tête : le score en grand à gauche, sa fiabilité dans l'angle. */}
+          <View style={styles.accordHead}>
+            <View style={styles.accordScore}>
+              <Text style={[Type.label, styles.muted]}>Accord avec vos votes</Text>
+              {score.score === null ? (
+                <Text style={[Type.bodyStrong, styles.ink]}>Pas encore évalué : votez sur ses propositions à l’aveugle.</Text>
+              ) : (
+                <Text style={[Type.screenTitle, Numeric, styles.ink]}>{score.score} %</Text>
+              )}
             </View>
-            <Text style={[Type.label, Numeric, styles.muted, styles.accordFoot]}>
-              {score.reliability
-                ? `Sur ${plural(score.programme.count, 'proposition')}${score.parlement.count > 0 ? ` et ${plural(score.parlement.count, 'scrutin')}` : ''} : ${reliabilityHint(score.reliability)}.`
-                : `Score indicatif : il faut ${MIN_VOTES_PER_CANDIDAT} votes pour le classer.`}
-            </Text>
-            <View style={styles.accordLink}>
-              <Text style={[Type.labelStrong, styles.underline]}>Voir le calcul</Text>
-              <Ionicons name="chevron-forward" size={16} color={Colors.ink} />
-            </View>
-          </>
-        )}
-      </Pressable>
+            {score.score !== null && score.reliability && <ReliabilityMark level={score.reliability} />}
+          </View>
+          {score.score !== null && (
+            <>
+              {/* Les deux sources du score, côte à côte. */}
+              <View style={styles.accordCols}>
+                <View style={styles.accordCol}>
+                  <Text style={[Type.label, styles.muted]}>Programme</Text>
+                  <Text style={[Type.bodyStrong, Numeric, styles.ink]}>{score.programme.score === null ? '-' : `${score.programme.score} %`}</Text>
+                  <Text style={[Type.label, Numeric, styles.muted]}>
+                    {score.programme.score === null ? 'aucune proposition votée' : `${score.programme.count} sur ${plural(props.length, 'proposition')}`}
+                  </Text>
+                </View>
+                <View style={[styles.accordCol, styles.accordColRule]}>
+                  <Text style={[Type.label, styles.muted]}>Votes au Parlement</Text>
+                  <Text style={[Type.bodyStrong, Numeric, styles.ink]}>
+                    {!score.seated || score.parlement.score === null ? '-' : `${score.parlement.score} %`}
+                  </Text>
+                  <Text style={[Type.label, Numeric, styles.muted]}>
+                    {!score.seated
+                      ? 'n’a pas siégé : programme seul'
+                      : score.parlement.score === null
+                        ? 'aucun de ses scrutins voté'
+                        : `${plural(score.parlement.count, 'scrutin')}${score.parlement.groupCount > 0 ? `, dont ${score.parlement.groupCount} de groupe (½)` : ''}`}
+                  </Text>
+                </View>
+              </View>
+              <Text style={[Type.label, Numeric, styles.muted, styles.accordFoot]}>
+                {score.reliability
+                  ? `Sur ${plural(score.programme.count, 'proposition')}${score.parlement.count > 0 ? ` et ${plural(score.parlement.count, 'scrutin')}` : ''} : ${reliabilityHint(score.reliability)}.`
+                  : `Score indicatif : il faut ${MIN_VOTES_PER_CANDIDAT} votes pour le classer.`}
+              </Text>
+              <View style={styles.accordLink}>
+                <Text style={[Type.labelStrong, styles.underline]}>Voir le calcul</Text>
+                <Ionicons name="chevron-forward" size={16} color={Colors.ink} />
+              </View>
+            </>
+          )}
+        </Pressable>
+      )}
 
       <SegmentedControl<Onglet>
         accessibilityLabel="Contenu de la fiche"
         value={onglet}
         onChange={setOnglet}
         segments={[
-          { value: 'programme', label: 'Programme 2027', count: props.length },
+          { value: 'programme', label: candidat.retrait ? 'Propositions (archive)' : 'Programme 2027', count: props.length },
           { value: 'lois', label: 'Votes au Parlement', count: loisVotes.length },
         ]}
       />
 
       {onglet === 'programme' ? (
         <View style={styles.section}>
-          {manquePropositions(props.length) && <Text style={[Type.label, styles.muted]}>{manquePropositions(props.length)}</Text>}
+          {!candidat.retrait && manquePropositions(props.length) && <Text style={[Type.label, styles.muted]}>{manquePropositions(props.length)}</Text>}
           {groups.map((g) => (
             <View key={g.theme.id} style={styles.group}>
               <View style={styles.groupHeader}>
@@ -327,6 +351,17 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
     gap: 2,
+  },
+  // Encadré du retrait, au filet graphite : une archive, pas une alerte.
+  retrait: {
+    marginVertical: Spacing.three,
+    paddingVertical: 12,
+    paddingHorizontal: Spacing.two,
+    borderRadius: Radius.medium,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: Colors.graphite,
+    backgroundColor: Colors.sheet,
+    gap: Spacing.one,
   },
   section: {
     marginTop: Spacing.three,

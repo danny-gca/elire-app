@@ -47,7 +47,7 @@ Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub
 
 - **Propositions** : un fichier par candidat, affiché en tableau par GitHub (liste ci-dessous).
 - **Scrutins** : [lois.json](data/lois.json), 53 votes réels à l'Assemblée, au Sénat et au Parlement européen, de 2017 à 2026.
-- **Contexte** : [sujets.json](data/sujets.json), 77 sujets expliqués (ce qui existe aujourd'hui, ce qui est en débat, et leurs sources) ; chaque question en a un.
+- **Contexte** : [sujets.json](data/sujets.json), 81 sujets expliqués (ce qui existe aujourd'hui, ce qui est en débat, et leurs sources) ; chaque question en a un.
 - **Candidats** : [candidats.json](data/candidats.json), avec la source datée de chaque candidature.
 - **Partis** : [partis.json](data/partis.json), avec leur nuance officielle du ministère de l'Intérieur.
 - **Thèmes** : [thematiques.json](data/thematiques.json), les 12 thèmes de l'app.
@@ -59,19 +59,30 @@ Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub
 | --- | --- | --- | --- |
 | [Anasse Kazib](data/candidats/anasse-kazib.csv) | RP | 8 | Partiel |
 | [Antoine Mikolajczak](data/candidats/antoine-mikolajczak.csv) | Équinoxe | 8 | Partiel |
+| [Augustin Billetdoux](data/candidats/augustin-billetdoux.csv) | Indépendant | 5 | Aucun |
+| [Benoit Mathieu](data/candidats/benoit-mathieu.csv) | Indépendant | 3 | Complet |
 | [Bruno Retailleau](data/candidats/bruno-retailleau.csv) | LR | 8 | Partiel |
+| Christian Collovati | Indépendant | 0 | Partiel |
+| [Clara Egger](data/candidats/clara-egger.csv) | Solution Démocratique | 8 | Complet |
 | [David Lisnard](data/candidats/david-lisnard.csv) | Nouvelle Énergie | 8 | Complet |
 | [Delphine Batho](data/candidats/delphine-batho.csv) | Génération écologie | 8 | Partiel |
+| [Dominique de Villepin](data/candidats/dominique-de-villepin.csv) | La France Humaniste | 8 | Complet |
 | [Édouard Philippe](data/candidats/edouard-philippe.csv) | Horizons | 8 | Partiel |
 | [Éric Zemmour](data/candidats/eric-zemmour.csv) | Reconquête! | 8 | Partiel |
+| [Erwan Rohou](data/candidats/erwan-rohou.csv) | MEI | 8 | Partiel |
 | [Fabien Roussel](data/candidats/fabien-roussel.csv) | PCF | 8 | Aucun |
 | [Florian Philippot](data/candidats/florian-philippot.csv) | Les Patriotes | 8 | Partiel |
 | Francis Lalanne | France Libre | 0 | Aucun |
 | [François Asselineau](data/candidats/francois-asselineau.csv) | UPR | 8 | Aucun |
-| [François Ruffin](data/candidats/francois-ruffin.csv) | Debout ! | 8 | Partiel |
+| [François Ruffin](data/candidats/francois-ruffin.csv) | Debout ! | 8 | Candidature retirée le 21/11/2026 |
 | [Gabriel Attal](data/candidats/gabriel-attal.csv) | RE | 8 | Partiel |
+| [Gilles Platret](data/candidats/gilles-platret.csv) | Indépendant | 8 | Aucun |
+| [Jean-François Legendre](data/candidats/jean-francois-legendre.csv) | Indépendant | 8 | Complet |
 | [Jean-Luc Mélenchon](data/candidats/jean-luc-melenchon.csv) | LFI | 8 | Complet |
-| [Karim Bouamrane](data/candidats/karim-bouamrane.csv) | La France Humaine et Forte | 8 | Partiel |
+| [Joël Chevé](data/candidats/joel-cheve.csv) | Indépendant | 7 | Complet |
+| [Juan Branco](data/candidats/juan-branco.csv) | Les Ruches | 8 | Complet |
+| [Karim Bouamrane](data/candidats/karim-bouamrane.csv) | La France Humaine et Forte | 8 | Candidature retirée le 03/12/2026 |
+| [Manolo Mlekuz](data/candidats/manolo-mlekuz.csv) | Indépendant | 3 | Complet |
 | [Marine Le Pen](data/candidats/marine-le-pen.csv) | RN | 8 | Aucun |
 | [Marine Tondelier](data/candidats/marine-tondelier.csv) | EELV | 8 | Complet |
 | [Mira Markovic](data/candidats/mira-markovic.csv) | Parti animaliste | 8 | Aucun |
@@ -81,8 +92,9 @@ Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub
 | [Olivier Becht](data/candidats/olivier-becht.csv) | Le Projet France | 8 | Complet |
 | [Raphaël Glucksmann](data/candidats/raphael-glucksmann.csv) | Place publique | 8 | Partiel |
 | [Selma Labib](data/candidats/selma-labib.csv) | NPA-R | 8 | Partiel |
+| [Serge Tinland](data/candidats/serge-tinland.csv) | Indépendant | 8 | Complet |
 | Sylvain Durif | Indépendant | 0 | Aucun |
-| [Teddy Riner](data/candidats/teddy-riner.csv) | Indépendant | 3 | Aucun |
+| [Teddy Riner](data/candidats/teddy-riner.csv) | Indépendant | 3 | Partiel |
 | [Xavier Bertrand](data/candidats/xavier-bertrand.csv) | Nous France | 8 | Aucun |
 
 ## Une erreur ? Une idée ?

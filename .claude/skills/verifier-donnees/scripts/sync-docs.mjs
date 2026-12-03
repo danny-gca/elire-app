@@ -36,10 +36,12 @@ const lignes = [...candidats]
     const nom = n === null ? c.nom : `[${c.nom}](data/candidats/${c.id}.csv)`;
     const parti = c.partiId ? (partis.get(c.partiId)?.sigle ?? partis.get(c.partiId)?.nom ?? c.partiId) : 'Indépendant';
     const annonce = c.programme.annonce ? `, annoncé pour le ${dateFr(c.programme.annonce.date)}` : '';
-    return { n: n ?? 0, ligne: `| ${nom} | ${parti} | ${n ?? 0} | ${STATUT[c.programme.statut] ?? c.programme.statut}${annonce} |` };
+    // Candidature retirée : gardée au tableau en archive, hors des chiffres.
+    const statut = c.retrait ? `Candidature retirée le ${dateFr(c.retrait.date)}` : `${STATUT[c.programme.statut] ?? c.programme.statut}${annonce}`;
+    return { n: n ?? 0, enLice: !c.retrait, ligne: `| ${nom} | ${parti} | ${n ?? 0} | ${statut} |` };
   });
-const total = lignes.reduce((s, l) => s + l.n, 0);
-const avec8 = lignes.filter((l) => l.n === 8).length;
+const total = lignes.filter((l) => l.enLice).reduce((s, l) => s + l.n, 0);
+const avec8 = lignes.filter((l) => l.enLice && l.n === 8).length;
 const positions = enjeux.reduce((s, e) => s + e.positions.length, 0);
 
 // [motif, valeur] : le premier groupe capturé est remplacé par la valeur.
@@ -53,7 +55,7 @@ const CHIFFRES = {
   'PRODUCT.md': [
     [/\((\d+) propositions sourcées/, total],
     [/8 par candidat pour (\d+) d'entre eux/, avec8],
-    [/d'entre eux, (\d+) candidats/, candidats.length],
+    [/d'entre eux, (\d+) candidats/, candidats.filter((c) => !c.retrait).length],
     [/(\d+) questions communes qui réunissent/, enjeux.length],
     [/qui réunissent (\d+) propositions/, positions],
     [/\((\d+) scrutins parlementaires/, nb.lois],

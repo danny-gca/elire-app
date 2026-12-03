@@ -7,9 +7,10 @@
     "enjeu": "Lancer en France la construction de réacteurs nucléaires de nouvelle génération (EPR), en plus de ceux qui fonctionnent déjà.",
     "positions": [
       { "propositionId": "prop-ez-7", "sens": "pour" },
-      { "propositionId": "prop-fro-2", "sens": "pour" }
+      { "propositionId": "prop-fro-2", "sens": "pour" },
+      { "propositionId": "prop-jb-8", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"586fd553","note":"ez-7 (14 EPR2) et fro-2 (20 EPR) : construire de nouveaux réacteurs, même idée."}
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"3b743ef4","note":"2026-12-03 confirmée : jb-8 (14 EPR 2) ajoutée « pour », même idée que ez-7 et fro-2 ; choix validé par Danny le 03/12. // ez-7 (14 EPR2) et fro-2 (20 EPR) : construire de nouveaux réacteurs, même idée."}
   },
   {
     "id": "eoliennes",
@@ -69,23 +70,10 @@
     "enjeu": "Consacrer davantage d'argent public à l'armée et à la défense du pays.",
     "positions": [
       { "propositionId": "prop-ez-8", "sens": "pour" },
-      { "propositionId": "prop-kb-2", "sens": "pour" },
       { "propositionId": "prop-db-3", "sens": "pour" },
       { "propositionId": "prop-sl-3", "sens": "contre" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"0bb245e8","note":"ez-8, kb-2, db-3 (augmentation du budget soutenue) pour ; sl-3 contre (réaffecter le budget militaire)."}
-  },
-  {
-    "id": "impot-fortune",
-    "thematiqueId": "economie",
-    "sujetId": "impots-patrimoine",
-    "question": "Rétablir un impôt payé chaque année sur le patrimoine des plus riches",
-    "enjeu": "Taxer à nouveau chaque année le patrimoine des plus riches, comme l'impôt de solidarité sur la fortune remplacé en 2018.",
-    "positions": [
-      { "propositionId": "prop-fr-9", "sens": "pour" },
-      { "propositionId": "prop-mt-7", "sens": "pour" }
-    ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"76bc8c11","note":"2026-11-10 reformulée : prop-fr-5 (2018) remplacée par prop-fr-9 (taxe annuelle de 2 % au-delà de 100 millions, 2026), même sens « pour »."}
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"07146d6a","note":"2026-12-03 corrigée : prop-kb-2 retirée (retrait de Karim Bouamrane le 03/12/2026, Public Sénat) ; 3 candidats restent, sens inchangés. // ez-8, kb-2, db-3 (augmentation du budget soutenue) pour ; sl-3 contre (réaffecter le budget militaire)."}
   },
   {
     "id": "taxes-carburants",
@@ -185,15 +173,41 @@
     "validation": {"le":"2026-11-11","par":"claude","empreinte":"4e23423a","note":"2026-11-10 reformulée : Question et enjeu précisés : échéance 2032, déficit 2025 (152,5 milliards d'euros, 5,1 %, Insee « Comptes des administrations publiques 2025 ») et postes de dépense visés. // 2026-11-10 confirmée : Question commune E-18 créée (validée) : P-351 et P-827 « pour », même idée ; montants propres à chacun gardés dans le détail."}
   },
   {
-    "id": "securite-sociale-climatique",
-    "thematiqueId": "environnement",
-    "sujetId": "adaptation-chaleur",
-    "question": "Créer, sur le modèle de la Sécurité sociale, une protection publique contre les dommages des catastrophes climatiques",
-    "enjeu": "Mettre en place un système de solidarité nationale, sur le modèle de la Sécurité sociale, qui prendrait en charge les dommages causés aux personnes et aux biens par les catastrophes climatiques.",
+    "id": "referendum-sortie-ue",
+    "thematiqueId": "international",
+    "sujetId": "union-europeenne",
+    "question": "Organiser un référendum sur la sortie de la France de l'Union européenne",
+    "enjeu": "Demander aux Français, par référendum, si la France doit quitter l'Union européenne ; selon les propositions, le vote porte aussi sur l'euro ou l'espace Schengen.",
     "positions": [
-      { "propositionId": "prop-fr-7", "sens": "pour" },
-      { "propositionId": "prop-db-12", "sens": "pour" }
+      { "propositionId": "prop-jb-2", "sens": "pour" },
+      { "propositionId": "prop-st-3", "sens": "pour" },
+      { "propositionId": "prop-nda-7", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"4b4562af","note":"2026-11-11 confirmée : Nouvelle question commune (validée) : prop-fr-7 (Sécurité climatique, branche de la Sécurité sociale) et prop-db-12 (sécurité sociale climatique), même idée."}
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"661539e3","note":"2026-12-03 confirmée : jb-2, st-3 et nda-7 proposent un référendum sur la sortie de l'Union européenne, tous « pour » ; choix validé par Danny le 03/12."}
+  },
+  {
+    "id": "constitution-tirage-au-sort",
+    "thematiqueId": "institutions",
+    "sujetId": "pouvoirs-du-president",
+    "question": "Confier à des citoyens tirés au sort l'écriture d'une nouvelle Constitution pour la France",
+    "enjeu": "Remplacer la Constitution de 1958 par un texte écrit par une assemblée de citoyens tirés au sort, puis soumis au vote des Français par référendum.",
+    "positions": [
+      { "propositionId": "prop-bm-1", "sens": "pour" },
+      { "propositionId": "prop-ml-1", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"a53adcb7","note":"2026-12-03 confirmée : bm-1 (500 citoyens) et ml-1 (200 citoyens), Constitution écrite par des citoyens tirés au sort puis soumise à référendum, « pour » ; choix validé par Danny le 03/12."}
+  },
+  {
+    "id": "prix-planchers-agricoles",
+    "thematiqueId": "agriculture",
+    "sujetId": "revenu-agricole",
+    "question": "Garantir aux agriculteurs des prix minimums pour les produits qu'ils vendent",
+    "enjeu": "Fixer pour les produits agricoles un prix d'achat minimum, que les industriels et les supermarchés doivent payer aux agriculteurs, pour protéger leur revenu.",
+    "positions": [
+      { "propositionId": "prop-jlm-4", "sens": "pour" },
+      { "propositionId": "prop-fro-4", "sens": "pour" },
+      { "propositionId": "prop-jb-7", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"674067ed","note":"2026-12-03 confirmée : jlm-4, fro-4 et jb-7, prix minimums garantis aux agriculteurs, tous « pour » ; choix validé par Danny le 03/12."}
   }
 ]

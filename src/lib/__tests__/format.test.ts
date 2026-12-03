@@ -1,4 +1,10 @@
-import { candidatureText, programmeText, TYPE_SOURCE_LABELS } from '@/lib/format';
+import { candidatureText, programmeText, retraitText, TYPE_SOURCE_LABELS } from '@/lib/format';
+
+describe('retraitText', () => {
+  it('date le retrait', () => {
+    expect(retraitText('2026-11-21')).toBe('Candidature retirée le 21\u00a0nov.\u00a02026');
+  });
+});
 
 describe('candidatureText', () => {
   it('dit le statut et la date', () => {

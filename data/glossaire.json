@@ -34,9 +34,19 @@
     "definition": "Juridiction du Conseil de l'Europe qui veille au respect de la Convention européenne des droits de l'homme."
   },
   {
+    "sigle": "CESE",
+    "forme": "Conseil économique, social et environnemental",
+    "definition": "Assemblée consultative où siègent syndicats, entreprises et associations ; elle rend des avis au gouvernement et au Parlement."
+  },
+  {
     "sigle": "CETA",
     "forme": "Accord économique et commercial global",
     "definition": "Accord de libre-échange entre l'Union européenne et le Canada, appliqué en partie depuis 2017."
+  },
+  {
+    "sigle": "CIR",
+    "forme": "Crédit d'impôt recherche",
+    "definition": "Réduction d'impôt accordée aux entreprises pour leurs dépenses de recherche."
   },
   {
     "sigle": "CMR",
@@ -57,6 +67,11 @@
     "sigle": "CSG",
     "forme": "Contribution sociale généralisée",
     "definition": "Prélèvement sur les revenus qui finance la Sécurité sociale."
+  },
+  {
+    "sigle": "DEA",
+    "forme": "Drug Enforcement Administration",
+    "definition": "Agence fédérale des États-Unis chargée de la lutte contre le trafic de drogue."
   },
   {
     "sigle": "DPE",
@@ -89,6 +104,11 @@
     "definition": "Désigne les cinq géants américains du numérique."
   },
   {
+    "sigle": "HATVP",
+    "forme": "Haute Autorité pour la transparence de la vie publique",
+    "definition": "Autorité indépendante qui contrôle les déclarations de patrimoine et d'intérêts des élus et des ministres."
+  },
+  {
     "sigle": "IA",
     "forme": "Intelligence artificielle",
     "definition": "Programmes informatiques capables de produire du texte, des images ou des décisions à partir de données."
@@ -107,6 +127,11 @@
     "sigle": "IVG",
     "forme": "Interruption volontaire de grossesse",
     "definition": "Avortement."
+  },
+  {
+    "sigle": "OGM",
+    "forme": "Organisme génétiquement modifié",
+    "definition": "Plante ou animal dont le patrimoine génétique a été modifié par une technique qui ne se produit pas naturellement."
   },
   {
     "sigle": "OMS",
@@ -137,6 +162,11 @@
     "sigle": "PFAS",
     "forme": "Substances per- et polyfluoroalkylées",
     "definition": "Composés chimiques surnommés « polluants éternels », car ils se dégradent très peu."
+  },
+  {
+    "sigle": "PIB",
+    "forme": "Produit intérieur brut",
+    "definition": "Valeur de tout ce qui est produit dans le pays en un an ; la dette publique se mesure en pourcentage du PIB."
   },
   {
     "sigle": "PINM",
