@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.1](https://github.com/danny-gca/elire-app/compare/v1.11.0...v1.11.1) (2026-12-30)
+
+
+### Corrections
+
+* **eas:** builds iOS avec Xcode 27, exigé par Apple dès avril 2027 ([#77](https://github.com/danny-gca/elire-app/issues/77)) ([7fcf0fd](https://github.com/danny-gca/elire-app/commit/7fcf0fda4e8ee88a07374516e910858a092b5468))
+
 ## [1.11.0](https://github.com/danny-gca/elire-app/compare/v1.10.0...v1.11.0) (2026-12-30)
 
 
