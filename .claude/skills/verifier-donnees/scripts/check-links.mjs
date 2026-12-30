@@ -53,7 +53,7 @@ async function check(url, retried = false) {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA, 'Accept-Language': 'fr' },
       redirect: 'follow',
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(retried ? 15000 : 30000),
     });
     await res.body?.cancel();
     // 429 : trop de requêtes en même temps (web.archive.org), pas un lien mort ; un second essai, espacé.
@@ -63,15 +63,20 @@ async function check(url, retried = false) {
     }
     return { status: res.status, finalUrl: res.url };
   } catch (e) {
+    // Coupure passagère : un second essai avant de conclure.
+    if (!retried) {
+      await new Promise((r) => setTimeout(r, 3000));
+      return check(url, true);
+    }
     return { status: 0, error: String(e.cause?.code ?? e.message ?? e) };
   }
 }
 
-// Anti-robot (202/401/403/406/429, ou 3xx restant après les redirections : défi JavaScript type Sucuri), serveur saturé (5xx) ou délai dépassé : à ouvrir à la main.
+// Anti-robot (202/401/403/406/429, ou 3xx restant après les redirections : défi JavaScript type Sucuri), serveur saturé (5xx), connexion refusée ou délai dépassé : à ouvrir à la main. Seul un domaine introuvable est mort à coup sûr.
 const blocked = (s) => s === 0 || s >= 500 || (s >= 300 && s < 400) || [202, 401, 403, 406, 429].includes(s);
 const level = (r) => {
   if (r.status >= 200 && r.status < 300 && r.status !== 202) return 'OK';
-  if (r.status === 0 && /ENOTFOUND|EAI_AGAIN|ECONNREFUSED/.test(r.error)) return 'ERREUR';
+  if (r.status === 0 && /ENOTFOUND/.test(r.error)) return 'ERREUR';
   return blocked(r.status) ? 'A LIRE' : 'ERREUR';
 };
 
