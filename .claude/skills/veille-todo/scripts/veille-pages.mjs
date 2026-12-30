@@ -15,7 +15,8 @@ const UA = 'elire-veille/1.0';
 const CONCURRENCY = 8;
 const ETAT = /<!-- veille-etat:([A-Za-z0-9+/=]+) -->/;
 // Page de défi anti-robot servie avec un code 200.
-const DEFI = /<title>\s*(Just a moment|Attention Required|Access denied)|cf-chl-|id="challenge-form"|Please enable JavaScript and cookies/i;
+const DEFI =
+  /<title>\s*(Just a moment|Attention Required|Access denied)|cf-chl-|id="challenge-form"|Please enable JavaScript and cookies/i;
 const today = new Date().toISOString().slice(0, 10);
 
 const lireJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -53,7 +54,11 @@ const empreinte = (contenu) => crypto.createHash('sha256').update(contenu).diges
 
 async function lire(url) {
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'fr' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'fr' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(30000),
+    });
     const brut = Buffer.from(await res.arrayBuffer());
     if (!res.ok || res.status === 202) return { lu: false, raison: `HTTP ${res.status}` };
     const finale = res.url;
@@ -77,7 +82,12 @@ function etatPrecedent(fichier) {
 function controle(cmd, argv) {
   let out;
   try {
-    out = execFileSync(cmd, argv, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 });
+    out = execFileSync(cmd, argv, {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+      maxBuffer: 1 << 26,
+    });
   } catch (e) {
     out = e.stdout ?? `échec : ${e.message}`;
   }
@@ -131,15 +141,24 @@ for (const url of urls) {
   else if (ancien.h !== r.h) modifiees.push(`- [ ] ${lien}${compteur}`);
 }
 
-const section = (titre, lignes, intro) => (lignes.length ? [`### ${titre} (${lignes.length})`, ...(intro ? [intro] : []), ...lignes, ''] : []);
+const section = (titre, lignes, intro) =>
+  lignes.length ? [`### ${titre} (${lignes.length})`, ...(intro ? [intro] : []), ...lignes, ''] : [];
 const rapport = [
   `## Veille du ${today}`,
   '',
   `${avant ? `Comparée à la veille du ${avant.date}.` : 'Première veille : chaque page est relevée, sans comparaison.'} ${urls.length} pages suivies : ${modifiees.length} modifiées, ${redirigees.length} redirigées, ${aLaMain.length} à vérifier à la main.`,
   '',
-  ...section('Pages modifiées', modifiees, 'Le texte de la page a changé : la relire et voir si une donnée de l\'app change.'),
+  ...section(
+    'Pages modifiées',
+    modifiees,
+    "Le texte de la page a changé : la relire et voir si une donnée de l'app change.",
+  ),
   ...section('Pages redirigées', redirigees, 'La source a peut-être déménagé : vérifier les liens de data/.'),
-  ...section('À vérifier à la main', aLaMain, 'Pages qu\'un robot ne peut pas lire (anti-robot, erreur, délai) : les ouvrir dans le navigateur.'),
+  ...section(
+    'À vérifier à la main',
+    aLaMain,
+    "Pages qu'un robot ne peut pas lire (anti-robot, erreur, délai) : les ouvrir dans le navigateur.",
+  ),
   ...section('Nouvelles pages suivies', nouvelles),
 ];
 
@@ -156,7 +175,9 @@ if (!args.includes('--sans-controles')) {
     `- Votes : ${votes.bilan}`,
     `- Dates de programme annoncées et passées : ${annonces.length ? annonces.join(', ') : 'aucune'}`,
     '',
-    ...(erreurs.length ? ['<details><summary>Erreurs des contrôles</summary>', '', '```text', ...erreurs, '```', '</details>', ''] : []),
+    ...(erreurs.length
+      ? ['<details><summary>Erreurs des contrôles</summary>', '', '```text', ...erreurs, '```', '</details>', '']
+      : []),
   );
 }
 
@@ -169,4 +190,6 @@ rapport.push(
 const sortie = opt('--sortie');
 if (sortie) fs.writeFileSync(sortie, rapport.join('\n') + '\n');
 else console.log(rapport.join('\n'));
-console.error(`${urls.length} pages : ${modifiees.length} modifiées, ${redirigees.length} redirigées, ${aLaMain.length} à vérifier à la main, ${nouvelles.length} nouvelles.`);
+console.error(
+  `${urls.length} pages : ${modifiees.length} modifiées, ${redirigees.length} redirigées, ${aLaMain.length} à vérifier à la main, ${nouvelles.length} nouvelles.`,
+);

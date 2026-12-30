@@ -30,7 +30,24 @@ const norm = (s) =>
     .toLowerCase()
     .trim();
 
-const ENTITIES = { nbsp: ' ', amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', rsquo: "'", lsquo: "'", laquo: '«', raquo: '»', hellip: '…', ndash: '–', mdash: '—', oelig: 'œ', OElig: 'Œ', euro: '€' };
+const ENTITIES = {
+  nbsp: ' ',
+  amp: '&',
+  apos: "'",
+  quot: '"',
+  lt: '<',
+  gt: '>',
+  rsquo: "'",
+  lsquo: "'",
+  laquo: '«',
+  raquo: '»',
+  hellip: '…',
+  ndash: '–',
+  mdash: '—',
+  oelig: 'œ',
+  OElig: 'Œ',
+  euro: '€',
+};
 const ACCENTS = { acute: '́', grave: '̀', circ: '̂', uml: '̈', cedil: '̧', tilde: '̃' };
 
 // &eacute; &Agrave; &ccedil; : lettre et accent ; les autres par la table, les numériques par leur code.
@@ -48,7 +65,11 @@ function decodeEntities(text) {
 
 // Texte hors du HTML visible : description de la page, et description d'une vidéo YouTube (JSON).
 function metaText(html) {
-  const parts = [...html.matchAll(/<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]+content=["']([^"']*)["']/gi)].map((m) => m[1]);
+  const parts = [
+    ...html.matchAll(
+      /<meta[^>]+(?:name|property)=["'](?:description|og:description)["'][^>]+content=["']([^"']*)["']/gi,
+    ),
+  ].map((m) => m[1]);
   for (const m of html.matchAll(/"shortDescription":"((?:[^"\\]|\\.)*)"/g)) {
     try {
       parts.push(JSON.parse(`"${m[1]}"`));
@@ -68,7 +89,11 @@ async function fetchText(url) {
   if (cache.has(url)) return cache.get(url);
   let result;
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': UA },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(30000),
+    });
     const type = res.headers.get('content-type') ?? '';
     const buf = Buffer.from(await res.arrayBuffer());
     let text = '';
@@ -95,7 +120,10 @@ async function fetchText(url) {
 // Extrait les citations « … » et les découpe aux coupures [...] pour chercher chaque morceau.
 function quoteParts(description) {
   const quotes = [...description.matchAll(/«\s*([^»]+?)\s*»/g)].map((m) => m[1]);
-  return quotes.flatMap((q) => q.split(/\[\s*(?:\.\.\.|…)\s*\]|…/)).map(norm).filter((p) => p.length >= 15);
+  return quotes
+    .flatMap((q) => q.split(/\[\s*(?:\.\.\.|…)\s*\]|…/))
+    .map(norm)
+    .filter((p) => p.length >= 15);
 }
 
 const findings = [];
@@ -103,11 +131,19 @@ const report = (level, ref, msg) => findings.push({ level, ref, msg });
 // Anti-robot (202/403/429), serveur saturé (5xx) ou délai dépassé : la page existe peut-être, à ouvrir à la main.
 const blocked = (s) => s === 0 || s >= 500 || [202, 401, 403, 429].includes(s);
 const unreachable = (ref, label, url, src) =>
-  report(blocked(src.status) ? 'A LIRE' : 'ERREUR', ref, `${label} ${blocked(src.status) ? 'non lu (anti-robot, serveur ou délai)' : 'introuvable'} (${src.status || src.error}) : ${url}`);
+  report(
+    blocked(src.status) ? 'A LIRE' : 'ERREUR',
+    ref,
+    `${label} ${blocked(src.status) ? 'non lu (anti-robot, serveur ou délai)' : 'introuvable'} (${src.status || src.error}) : ${url}`,
+  );
 
 const dir = path.join(ROOT, 'data/candidats');
 // Candidats retirés : archive figée, relue seulement si on la demande (--candidat).
-const retires = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/candidats.json'), 'utf8')).filter((c) => c.retrait).map((c) => `${c.id}.csv`));
+const retires = new Set(
+  JSON.parse(fs.readFileSync(path.join(ROOT, 'data/candidats.json'), 'utf8'))
+    .filter((c) => c.retrait)
+    .map((c) => `${c.id}.csv`),
+);
 const files = fs
   .readdirSync(dir)
   .filter((f) => f.endsWith('.csv') && (onlyCandidat ? f === `${onlyCandidat}.csv` : !retires.has(f)));
@@ -135,7 +171,11 @@ for (const f of files) {
     }
     const missing = parts.filter((part) => !src.text.includes(part));
     if (missing.length) {
-      report('A LIRE', p.id, `${missing.length}/${parts.length} extrait(s) introuvable(s) mot pour mot, ex. « ${missing[0].slice(0, 80)} »`);
+      report(
+        'A LIRE',
+        p.id,
+        `${missing.length}/${parts.length} extrait(s) introuvable(s) mot pour mot, ex. « ${missing[0].slice(0, 80)} »`,
+      );
     }
   }
 }
@@ -150,13 +190,17 @@ if (withLois) {
       if (num(v.sourceUrl) && num(loi.sourceOfficielleUrl) && num(v.sourceUrl) !== num(loi.sourceOfficielleUrl)) {
         report('ERREUR', `${loi.id}/${cid}`, `scrutin ${num(v.sourceUrl)} au lieu de ${num(loi.sourceOfficielleUrl)}`);
       }
-      if (v.typeVote === 'groupe_parti' && !v.groupe) report('ERREUR', `${loi.id}/${cid}`, 'vote de groupe sans sigle de groupe');
+      if (v.typeVote === 'groupe_parti' && !v.groupe)
+        report('ERREUR', `${loi.id}/${cid}`, 'vote de groupe sans sigle de groupe');
     }
   }
 }
 
 for (const level of ['ERREUR', 'A LIRE']) {
-  for (const f of findings.filter((x) => x.level === level)) console.log(`${level.padEnd(7)} ${f.ref.padEnd(28)} ${f.msg}`);
+  for (const f of findings.filter((x) => x.level === level))
+    console.log(`${level.padEnd(7)} ${f.ref.padEnd(28)} ${f.msg}`);
 }
-console.log(`\n${count > limit ? limit : count} proposition(s) contrôlée(s)${withLois ? ', lois incluses' : ''} : ${findings.filter((x) => x.level === 'ERREUR').length} erreur(s), ${findings.filter((x) => x.level === 'A LIRE').length} à lire.`);
+console.log(
+  `\n${count > limit ? limit : count} proposition(s) contrôlée(s)${withLois ? ', lois incluses' : ''} : ${findings.filter((x) => x.level === 'ERREUR').length} erreur(s), ${findings.filter((x) => x.level === 'A LIRE').length} à lire.`,
+);
 process.exitCode = findings.some((x) => x.level === 'ERREUR') ? 1 : 0;

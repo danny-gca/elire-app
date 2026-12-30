@@ -25,7 +25,10 @@ import { usePropositionVotes } from '@/store/votes-store';
 type Filtre = 'toutes' | 'a-voter';
 
 const searchIndex = new Map(
-  propositions.map((p) => [p.id, normalize(`${p.titre} ${p.description} ${getCandidat(p.candidatId)?.nom ?? ''} ${p.ref}`)])
+  propositions.map((p) => [
+    p.id,
+    normalize(`${p.titre} ${p.description} ${getCandidat(p.candidatId)?.nom ?? ''} ${p.ref}`),
+  ]),
 );
 
 export default function ExplorerScreen() {
@@ -47,8 +50,8 @@ export default function ExplorerScreen() {
         setFiltre('toutes');
         setOrder(fisherYates(propositions));
       },
-      []
-    )
+      [],
+    ),
   );
   const matches = useMemo(() => (q ? order.filter((p) => searchIndex.get(p.id)!.includes(q)) : []), [q, order]);
   const pending = matches.filter((p) => votes[p.id] === undefined);
@@ -99,7 +102,9 @@ export default function ExplorerScreen() {
         )}
         renderItem={({ item, index, section }) => (
           <View style={screenStyles.column}>
-            <View style={[styles.rowWrap, index === 0 && styles.first, index === section.data.length - 1 && styles.last]}>
+            <View
+              style={[styles.rowWrap, index === 0 && styles.first, index === section.data.length - 1 && styles.last]}
+            >
               <PropositionRow
                 proposition={item}
                 vote={votes[item.id]}
@@ -114,7 +119,9 @@ export default function ExplorerScreen() {
           q ? (
             <View style={[screenStyles.column, styles.empty]}>
               <Text style={[Type.bodyStrong, styles.ink]}>
-                {matches.length > 0 ? 'Vous avez déjà voté sur tous ces résultats.' : 'Aucune proposition ne correspond.'}
+                {matches.length > 0
+                  ? 'Vous avez déjà voté sur tous ces résultats.'
+                  : 'Aucune proposition ne correspond.'}
               </Text>
               <Button
                 label={matches.length > 0 ? 'Voir tous les résultats' : 'Effacer la recherche'}

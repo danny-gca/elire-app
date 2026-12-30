@@ -21,7 +21,11 @@ export function allVoted(
 }
 
 /** Propositions notées (hors « Je ne sais pas ») de chaque candidat, du plus au moins noté. */
-export function notesPerCandidat(propositions: readonly Proposition[], votes: Record<string, VoteValue>, candidatIds: readonly string[]): number[] {
+export function notesPerCandidat(
+  propositions: readonly Proposition[],
+  votes: Record<string, VoteValue>,
+  candidatIds: readonly string[],
+): number[] {
   const perCandidat = new Map<string, number>(candidatIds.map((id) => [id, 0]));
   for (const p of propositions) {
     if (votes[p.id] !== undefined && votes[p.id] !== UNSURE && perCandidat.has(p.candidatId)) {
@@ -54,11 +58,27 @@ export function nextMilestone(opinions: number, ranked: number, candidats: numbe
   const sideLabel = `${ranked} ${ranked > 1 ? 'candidats classés' : 'candidat classé'} sur ${candidats}`;
   if (opinions < CLASSEMENT_THRESHOLD) {
     const left = CLASSEMENT_THRESHOLD - opinions;
-    return { lead: 'Classement dans', value: left, text: left > 1 ? 'votes' : 'vote', ranked, candidats, sideLabel, ratio: opinions / CLASSEMENT_THRESHOLD };
+    return {
+      lead: 'Classement dans',
+      value: left,
+      text: left > 1 ? 'votes' : 'vote',
+      ranked,
+      candidats,
+      sideLabel,
+      ratio: opinions / CLASSEMENT_THRESHOLD,
+    };
   }
   const done = opinions % PAUSE_EVERY;
   const left = PAUSE_EVERY - done;
-  return { lead: 'Bilan dans', value: left, text: left > 1 ? 'votes' : 'vote', ranked, candidats, sideLabel, ratio: done / PAUSE_EVERY };
+  return {
+    lead: 'Bilan dans',
+    value: left,
+    text: left > 1 ? 'votes' : 'vote',
+    ranked,
+    candidats,
+    sideLabel,
+    ratio: done / PAUSE_EVERY,
+  };
 }
 
 /** Une pause courte à chaque dizaine d'avis, dès l'ouverture du Classement. */

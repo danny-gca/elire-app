@@ -19,7 +19,15 @@ import { Colors, MaxContentWidth, MinTarget, Numeric, Radius, Spacing, Type, Vot
 import { VOTE_CHOICES } from '@/constants/votes';
 import { formatDate, plural } from '@/lib/format';
 import { allVoted, CLASSEMENT_THRESHOLD, opinionCount } from '@/lib/progress';
-import { denseRanks, computeScores, GROUP_VOTE_WEIGHT, MIN_VOTES_PER_CANDIDAT, RELIABILITY_FROM, type CandidateScore, type Reliability } from '@/lib/scoring';
+import {
+  denseRanks,
+  computeScores,
+  GROUP_VOTE_WEIGHT,
+  MIN_VOTES_PER_CANDIDAT,
+  RELIABILITY_FROM,
+  type CandidateScore,
+  type Reliability,
+} from '@/lib/scoring';
 import { SANS_PROPOSITION } from '@/lib/propositions-count';
 import { fisherYates } from '@/lib/shuffle';
 import { candidats, candidatsRetires, lois, propositions, questions } from '@/services/dataset';
@@ -30,7 +38,9 @@ const MIN_VOTES_REQUIRED = CLASSEMENT_THRESHOLD;
 // Départage des égalités tiré au hasard à chaque visite du Cahier : aucun candidat n'est favorisé par son nom.
 const shuffleTies = () => new Map(fisherYates(candidats).map((c, i) => [c.id, i]));
 // À zéro proposition, le candidat ne peut pas être classé : il est marqué et passe en fin de liste, au même titre que les autres.
-const sansProposition = new Set(candidats.filter((c) => !propositions.some((p) => p.candidatId === c.id)).map((c) => c.id));
+const sansProposition = new Set(
+  candidats.filter((c) => !propositions.some((p) => p.candidatId === c.id)).map((c) => c.id),
+);
 // Les retraits, du plus récent au plus ancien.
 const retires = [...candidatsRetires].sort((a, b) => b.retrait!.date.localeCompare(a.retrait!.date));
 const GAP = 8;
@@ -59,7 +69,7 @@ export default function CahierScreen() {
   const loiCount = Object.keys(loiVotes).length;
   const scores = useMemo(
     () => computeScores(candidats, propositions, propositionVotes, tieOrder, { lois, votes: loiVotes }),
-    [propositionVotes, loiVotes, tieOrder]
+    [propositionVotes, loiVotes, tieOrder],
   );
   const ranked = scores.filter((s) => s.ranked);
   // Non classés dans l'ordre tiré au hasard seul : un score partiel ne doit pas les départager.
@@ -68,7 +78,7 @@ export default function CahierScreen() {
     .sort(
       (a, b) =>
         Number(sansProposition.has(a.candidat.id)) - Number(sansProposition.has(b.candidat.id)) ||
-        tieOrder.get(a.candidat.id)! - tieOrder.get(b.candidat.id)!
+        tieOrder.get(a.candidat.id)! - tieOrder.get(b.candidat.id)!,
     );
   const columns = Math.min(width, MaxContentWidth) < 560 ? 3 : 4;
   const complete = allVoted(votes, loiVotes, questions, lois);
@@ -95,7 +105,8 @@ export default function CahierScreen() {
             onPress={() => router.navigate('/reglages')}
             accessibilityRole="button"
             accessibilityLabel="Réglages"
-            style={({ pressed }) => [styles.settings, pressed && { backgroundColor: Colors.pressed }]}>
+            style={({ pressed }) => [styles.settings, pressed && { backgroundColor: Colors.pressed }]}
+          >
             <Ionicons name="settings-outline" size={20} color={Colors.ink} />
             <Text style={[Type.labelStrong, styles.ink]}>Réglages</Text>
           </Pressable>
@@ -103,13 +114,13 @@ export default function CahierScreen() {
       />
 
       <Section title="Classement" />
-      <Text style={[Type.label, styles.muted]}>Vos votes comparés au programme et aux votes au Parlement de chaque candidat.</Text>
+      <Text style={[Type.label, styles.muted]}>
+        Vos votes comparés au programme et aux votes au Parlement de chaque candidat.
+      </Text>
 
       {votedCount < MIN_VOTES_REQUIRED ? (
         <View style={styles.locked}>
-          <Text style={[Type.bodyStrong, styles.ink]}>
-            Le classement s’ouvre après {MIN_VOTES_REQUIRED} votes.
-          </Text>
+          <Text style={[Type.bodyStrong, styles.ink]}>Le classement s’ouvre après {MIN_VOTES_REQUIRED} votes.</Text>
           <Text style={[Type.body, styles.soft]}>
             En dessous, quelques notes suffiraient à placer un candidat en tête par hasard.
           </Text>
@@ -122,20 +133,24 @@ export default function CahierScreen() {
           <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
             Candidats les plus proches de vos votes
           </Text>
-          <Text style={[Type.label, styles.muted]}>
-            Sur {plural(votedCount, 'vote')}.
-          </Text>
+          <Text style={[Type.label, styles.muted]}>Sur {plural(votedCount, 'vote')}.</Text>
           <HowItWorks showLois={loiCount > 0} />
           {ranked.length > 0 ? (
             <>
               <Board entries={ranked} columns={columns} ranked />
-              <Button label="Partager mon classement" icon="share-outline" variant="primary" onPress={() => setSharing(true)} style={styles.share} />
+              <Button
+                label="Partager mon classement"
+                icon="share-outline"
+                variant="primary"
+                onPress={() => setSharing(true)}
+                style={styles.share}
+              />
             </>
           ) : (
             <View style={styles.emptyBoard}>
               <Text style={[Type.body, styles.soft]}>
-                Aucun candidat n’a encore assez de votes pour être classé : il faut noter au moins {MIN_VOTES_PER_CANDIDAT} de
-                ses propositions. Continuez à voter.
+                Aucun candidat n’a encore assez de votes pour être classé : il faut noter au moins{' '}
+                {MIN_VOTES_PER_CANDIDAT} de ses propositions. Continuez à voter.
               </Text>
               <Button label="Continuer à voter" onPress={() => router.navigate('/')} />
             </View>
@@ -146,7 +161,9 @@ export default function CahierScreen() {
               <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
                 Pas encore classés
               </Text>
-              <Text style={[Type.label, styles.muted]}>Trop peu de leurs propositions ont été votées pour comparer.</Text>
+              <Text style={[Type.label, styles.muted]}>
+                Trop peu de leurs propositions ont été votées pour comparer.
+              </Text>
               <OthersList entries={others} />
             </>
           )}
@@ -158,7 +175,9 @@ export default function CahierScreen() {
           <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
             Candidatures retirées
           </Text>
-          <Text style={[Type.label, styles.muted]}>Leur fiche reste en archive : leurs propositions ne sont plus posées ni comptées.</Text>
+          <Text style={[Type.label, styles.muted]}>
+            Leur fiche reste en archive : leurs propositions ne sont plus posées ni comptées.
+          </Text>
           <RetiresList />
         </>
       )}
@@ -201,7 +220,8 @@ function HowItWorks({ showLois }: { showLois: boolean }) {
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        style={({ pressed }) => [styles.howToggle, pressed && { backgroundColor: Colors.pressed }]}>
+        style={({ pressed }) => [styles.howToggle, pressed && { backgroundColor: Colors.pressed }]}
+      >
         <Ionicons name="help-circle-outline" size={20} color={Colors.ink} />
         <Text style={[Type.bodyStrong, styles.ink, styles.grow]}>Comment le score est calculé</Text>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={18} color={Colors.graphite} />
@@ -215,8 +235,8 @@ function HowItWorks({ showLois }: { showLois: boolean }) {
               ))}
             </View>
             <Text style={[Type.label, styles.soft]}>
-              Le score est la moyenne de vos notes sur ses propositions, de 0 à 100 % : que des « Parfait », 100 % ; que des
-              « Jamais », 0 %. « Je ne sais pas » ne compte pas.
+              Le score est la moyenne de vos notes sur ses propositions, de 0 à 100 % : que des « Parfait », 100 % ; que
+              des « Jamais », 0 %. « Je ne sais pas » ne compte pas.
             </Text>
           </HowStep>
           {showLois && (
@@ -230,17 +250,17 @@ function HowItWorks({ showLois }: { showLois: boolean }) {
                 ))}
               </View>
               <Text style={[Type.label, styles.soft]}>
-                Pour chaque scrutin auquel vous avez répondu, votre choix est comparé au vote du candidat, s’il était député,
-                sénateur ou eurodéputé à ce moment-là. Sinon, on prend le vote de son groupe, qui compte {half}. Un candidat qui
-                n’a jamais siégé n’a ni bonus ni malus : son score repose sur son programme seul. Les scrutins ne font jamais plus
-                de la moitié du score : le programme reste la base, pour tous.
+                Pour chaque scrutin auquel vous avez répondu, votre choix est comparé au vote du candidat, s’il était
+                député, sénateur ou eurodéputé à ce moment-là. Sinon, on prend le vote de son groupe, qui compte {half}.
+                Un candidat qui n’a jamais siégé n’a ni bonus ni malus : son score repose sur son programme seul. Les
+                scrutins ne font jamais plus de la moitié du score : le programme reste la base, pour tous.
               </Text>
             </HowStep>
           )}
           <HowStep n={showLois ? 3 : 2} title="Quand il entre au classement">
             <Text style={[Type.label, Numeric, styles.soft]}>
-              Il faut avoir noté au moins {MIN_VOTES_PER_CANDIDAT} de ses propositions. Avant, il reste dans « Pas encore classés ».
-              Ensuite, la jauge dit sur combien de vos votes repose son score :
+              Il faut avoir noté au moins {MIN_VOTES_PER_CANDIDAT} de ses propositions. Avant, il reste dans « Pas
+              encore classés ». Ensuite, la jauge dit sur combien de vos votes repose son score :
             </Text>
             <View style={styles.levels}>
               {RELIABILITY_LEVELS.map((l) => (
@@ -254,8 +274,8 @@ function HowItWorks({ showLois }: { showLois: boolean }) {
           </HowStep>
           <HowStep n={showLois ? 4 : 3} title="En cas d’égalité">
             <Text style={[Type.label, styles.soft]}>
-              Même score, même rang (« ex æquo »), dans un ordre tiré au hasard à chaque ouverture : ni par nom, ni par nombre de
-              votes.
+              Même score, même rang (« ex æquo »), dans un ordre tiré au hasard à chaque ouverture : ni par nom, ni par
+              nombre de votes.
             </Text>
           </HowStep>
         </View>
@@ -287,14 +307,21 @@ function OthersList({ entries }: { entries: CandidateScore[] }) {
         // Il est classé à partir de MIN_VOTES_PER_CANDIDAT propositions notées : on montre où il en est.
         const vide = sansProposition.has(candidat.id);
         const noted = vide ? SANS_PROPOSITION : `${programme.count} / ${MIN_VOTES_PER_CANDIDAT} notées`;
-        const label = vide ? SANS_PROPOSITION.toLowerCase() : `${programme.count} proposition${programme.count > 1 ? 's' : ''} notée${programme.count > 1 ? 's' : ''} sur ${MIN_VOTES_PER_CANDIDAT} nécessaires`;
+        const label = vide
+          ? SANS_PROPOSITION.toLowerCase()
+          : `${programme.count} proposition${programme.count > 1 ? 's' : ''} notée${programme.count > 1 ? 's' : ''} sur ${MIN_VOTES_PER_CANDIDAT} nécessaires`;
         return (
           <Pressable
             key={candidat.id}
             onPress={() => router.push(`/candidate/${candidat.id}`)}
             accessibilityRole="link"
             accessibilityLabel={`${candidat.nom}, ${candidat.parti}, pas encore classé, ${label}`}
-            style={({ pressed }) => [styles.otherRow, i > 0 && styles.otherSeparator, pressed && { backgroundColor: Colors.pressed }]}>
+            style={({ pressed }) => [
+              styles.otherRow,
+              i > 0 && styles.otherSeparator,
+              pressed && { backgroundColor: Colors.pressed },
+            ]}
+          >
             <CandidateAvatar candidat={candidat} size={36} ring={vide ? Colors.rule : candidat.couleurParti} />
             <View style={styles.grow}>
               <Text style={[Type.bodyStrong, vide ? styles.muted : styles.ink]} numberOfLines={1}>
@@ -326,7 +353,12 @@ function RetiresList() {
             onPress={() => router.push(`/candidate/${candidat.id}`)}
             accessibilityRole="link"
             accessibilityLabel={`${candidat.nom}, ${candidat.parti}, candidature retirée le ${date}`}
-            style={({ pressed }) => [styles.otherRow, i > 0 && styles.otherSeparator, pressed && { backgroundColor: Colors.pressed }]}>
+            style={({ pressed }) => [
+              styles.otherRow,
+              i > 0 && styles.otherSeparator,
+              pressed && { backgroundColor: Colors.pressed },
+            ]}
+          >
             <CandidateAvatar candidat={candidat} size={36} ring={Colors.rule} />
             <View style={styles.grow}>
               <Text style={[Type.bodyStrong, styles.muted]} numberOfLines={1}>
@@ -389,7 +421,8 @@ function Board({ entries, columns, ranked = false }: { entries: CandidateScore[]
         const { width, height } = e.nativeEvent.layout;
         setInner(width - GAP * 2);
         setSize({ width, height });
-      }}>
+      }}
+    >
       <SeyesGrid width={size.width} height={size.height} />
       {rows.map((row, r) => (
         <View key={r} style={styles.boardRow}>

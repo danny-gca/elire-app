@@ -27,7 +27,8 @@ export function ThemeIndex({ votes }: { votes: Record<string, VoteValue> }) {
             onPress={() => router.push({ pathname: '/theme/[id]', params: { id: t.id } })}
             accessibilityRole="link"
             accessibilityLabel={`${t.titre}, ${voted} votées sur ${items.length}`}
-            style={({ pressed }) => [styles.row, i > 0 && styles.separator, pressed && styles.pressed]}>
+            style={({ pressed }) => [styles.row, i > 0 && styles.separator, pressed && styles.pressed]}
+          >
             <ThemeMark thematiqueId={t.id} size={32} />
             <View style={styles.body}>
               <View style={styles.line}>
@@ -37,7 +38,11 @@ export function ThemeIndex({ votes }: { votes: Record<string, VoteValue> }) {
                 <View style={styles.leader} importantForAccessibility="no-hide-descendants">
                   <Text style={[Type.label, styles.leaderText]}>{LEADER}</Text>
                 </View>
-                <Marked active={done && voted > 0} marker={marker} style={[Type.labelStrong, Numeric, done ? styles.ink : styles.muted]}>
+                <Marked
+                  active={done && voted > 0}
+                  marker={marker}
+                  style={[Type.labelStrong, Numeric, done ? styles.ink : styles.muted]}
+                >
                   {voted}/{items.length}
                 </Marked>
               </View>

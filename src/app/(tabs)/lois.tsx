@@ -35,8 +35,7 @@ export default function LoisScreen() {
     const q = normalize(query.trim());
     const filtered = lois.filter(
       (l) =>
-        (filtre === 'tous' || l.statut === filtre) &&
-        (!q || normalize(`${l.titre} ${l.resume} ${l.ref}`).includes(q))
+        (filtre === 'tous' || l.statut === filtre) && (!q || normalize(`${l.titre} ${l.resume} ${l.ref}`).includes(q)),
     );
     const byYear = new Map<string, Loi[]>();
     for (const loi of filtered) {
@@ -85,7 +84,10 @@ export default function LoisScreen() {
           </View>
         )}
         renderItem={({ item, index, section }) => (
-          <View {...(index === 0 && section === sections[0] ? firstTarget : {})} style={[screenStyles.column, styles.item]}>
+          <View
+            {...(index === 0 && section === sections[0] ? firstTarget : {})}
+            style={[screenStyles.column, styles.item]}
+          >
             <LoiCard loi={item} userVote={loiVotes[item.id]} onPress={() => setSelected(item)} />
           </View>
         )}

@@ -32,7 +32,11 @@ export function VoteRow({ vote, candidat }: VoteRowProps) {
       {candidat ? (
         <View style={styles.head}>
           <Link href={`/candidate/${candidat.id}`} asChild>
-            <Pressable style={styles.who} accessibilityRole="link" accessibilityLabel={`${candidat.nom}, ${candidat.parti}`}>
+            <Pressable
+              style={styles.who}
+              accessibilityRole="link"
+              accessibilityLabel={`${candidat.nom}, ${candidat.parti}`}
+            >
               <CandidateAvatar candidat={candidat} size={36} />
               <View style={styles.whoText}>
                 <Text style={[Type.bodyStrong, styles.ink]}>{candidat.nom}</Text>
@@ -55,7 +59,12 @@ export function VoteRow({ vote, candidat }: VoteRowProps) {
             {vote.explication}
           </Text>
         )}
-        <Pressable onPress={() => Linking.openURL(vote.sourceUrl)} accessibilityRole="link" hitSlop={8} style={styles.link}>
+        <Pressable
+          onPress={() => Linking.openURL(vote.sourceUrl)}
+          accessibilityRole="link"
+          hitSlop={8}
+          style={styles.link}
+        >
           <Text style={[Type.label, styles.muted, styles.underline]}>Voir le scrutin officiel</Text>
         </Pressable>
       </View>

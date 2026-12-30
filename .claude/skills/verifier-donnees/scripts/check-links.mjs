@@ -50,7 +50,11 @@ for (const f of fs.readdirSync(constDir).filter((f) => f.endsWith('.ts'))) {
 
 async function check(url, retried = false) {
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'fr' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+    const res = await fetch(url, {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'fr' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(30000),
+    });
     await res.body?.cancel();
     // 429 : trop de requêtes en même temps (web.archive.org), pas un lien mort ; un second essai, espacé.
     if (res.status === 429 && !retried) {
@@ -99,5 +103,7 @@ for (const lvl of ['ERREUR', 'A LIRE', ...(showAll ? ['OK'] : [])]) {
   }
 }
 for (const url of urls) counts[level(results.get(url))]++;
-console.log(`\n${urls.length} lien(s) unique(s) : ${counts.OK} OK, ${counts.ERREUR} erreur(s), ${counts['A LIRE']} à lire.`);
+console.log(
+  `\n${urls.length} lien(s) unique(s) : ${counts.OK} OK, ${counts.ERREUR} erreur(s), ${counts['A LIRE']} à lire.`,
+);
 process.exitCode = counts.ERREUR ? 1 : 0;

@@ -18,15 +18,31 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const root = resolve(import.meta.dirname, '..');
 const args = Object.fromEntries(
-  process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith('--') ? [...acc, [a.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? 'true' : all[i + 1]]] : acc), [])
+  process.argv
+    .slice(2)
+    .reduce(
+      (acc, a, i, all) =>
+        a.startsWith('--')
+          ? [...acc, [a.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? 'true' : all[i + 1]]]
+          : acc,
+      [],
+    ),
 );
 const pkg = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8')).expo.android.package;
 const apks = args.apk ? args.apk.split(',').map((a) => resolve(a)) : [null];
 const runs = Number(args.runs ?? 1);
-const scenarios = (args.scenarios ?? 'demarrage,votes,rapide,retour,tiroirs,gomme,bilan,visites,defilement,selection').split(',');
+const scenarios = (
+  args.scenarios ?? 'demarrage,votes,rapide,retour,tiroirs,gomme,bilan,visites,defilement,selection'
+).split(',');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const adb = async (...a) => (await run('adb', [...(args.serial ? ['-s', args.serial] : []), ...a], { maxBuffer: 64 * 1024 * 1024, encoding: 'buffer' })).stdout;
+const adb = async (...a) =>
+  (
+    await run('adb', [...(args.serial ? ['-s', args.serial] : []), ...a], {
+      maxBuffer: 64 * 1024 * 1024,
+      encoding: 'buffer',
+    })
+  ).stdout;
 const shell = async (cmd) => String(await adb('shell', cmd));
 const tapXY = ({ x, y }) => shell(`input tap ${x} ${y}`);
 
@@ -37,9 +53,22 @@ async function dump() {
     if (/dumped to/.test(out)) {
       const xml = String(await adb('exec-out', 'cat', '/sdcard/elire-ui.xml'));
       return [...xml.matchAll(/<node ([^>]*?)\/?>/g)].map(([, attrs]) => {
-        const get = (k) => (new RegExp(`${k}="([^"]*)"`).exec(attrs)?.[1] ?? '').replace(/&(quot|amp|#10);/g, (_, e) => ({ quot: '"', amp: '&', '#10': ' ' })[e]);
+        const get = (k) =>
+          (new RegExp(`${k}="([^"]*)"`).exec(attrs)?.[1] ?? '').replace(
+            /&(quot|amp|#10);/g,
+            (_, e) => ({ quot: '"', amp: '&', '#10': ' ' })[e],
+          );
         const [x1, y1, x2, y2] = (get('bounds').match(/\d+/g) ?? [0, 0, 0, 0]).map(Number);
-        return { text: get('text'), desc: get('content-desc'), x: (x1 + x2) >> 1, y: (y1 + y2) >> 1, left: x1, right: x2, top: y1, bottom: y2 };
+        return {
+          text: get('text'),
+          desc: get('content-desc'),
+          x: (x1 + x2) >> 1,
+          y: (y1 + y2) >> 1,
+          left: x1,
+          right: x2,
+          top: y1,
+          bottom: y2,
+        };
       });
     }
     await sleep(500);
@@ -101,8 +130,14 @@ async function calibrate() {
   if (!r) {
     throw new Error('Échelle de vote introuvable pour le calibrage');
   }
-  const pick = (re) => (({ x, y, left, right, top, bottom }) => ({ x, y, left, right, top, bottom }))(find(r.nodes, re));
-  Object.assign(L, { pour: pick(/^Pour, \+1$/), jamais: pick(/^Jamais, −2$/), contre: pick(/^Contre, −1$/), jnsp: pick(/^Je ne sais pas$/) });
+  const pick = (re) =>
+    (({ x, y, left, right, top, bottom }) => ({ x, y, left, right, top, bottom }))(find(r.nodes, re));
+  Object.assign(L, {
+    pour: pick(/^Pour, \+1$/),
+    jamais: pick(/^Jamais, −2$/),
+    contre: pick(/^Contre, −1$/),
+    jnsp: pick(/^Je ne sais pas$/),
+  });
   for (const tab of ['Voter', 'Cahier', 'Lois', 'Explorer']) {
     L[tab] = pick(new RegExp(`^${tab}$`));
   }
@@ -131,7 +166,19 @@ const steps = [];
 let pid = null;
 let current = '';
 const threadGroup = (name) =>
-  /mqt_v_js|mqt_js/.test(name) ? 'js' : name === 'RenderThread' ? 'rendu' : /mqt_v_native|mqt_native/.test(name) ? 'natif' : pkg.startsWith(name) ? 'ui' : /ExoPlayer|MediaCodec|AudioTrack/.test(name) ? 'son' : /HeapTaskDaemon|GC|hermes/i.test(name) ? 'gc' : 'autres';
+  /mqt_v_js|mqt_js/.test(name)
+    ? 'js'
+    : name === 'RenderThread'
+      ? 'rendu'
+      : /mqt_v_native|mqt_native/.test(name)
+        ? 'natif'
+        : pkg.startsWith(name)
+          ? 'ui'
+          : /ExoPlayer|MediaCodec|AudioTrack/.test(name)
+            ? 'son'
+            : /HeapTaskDaemon|GC|hermes/i.test(name)
+              ? 'gc'
+              : 'autres';
 async function cpuByThread() {
   const acc = {};
   if (!pid) {
@@ -191,9 +238,18 @@ async function measure(label, action, settle = 1200) {
     geste: label,
     images: fr.length,
     saccadees: fr.filter((f) => f.total > 16.7).length,
-    p90ms: pct(fr.map((f) => f.total), 0.9),
-    uiP90ms: pct(fr.map((f) => f.ui), 0.9),
-    renduP90ms: pct(fr.map((f) => f.rendu), 0.9),
+    p90ms: pct(
+      fr.map((f) => f.total),
+      0.9,
+    ),
+    uiP90ms: pct(
+      fr.map((f) => f.ui),
+      0.9,
+    ),
+    renduP90ms: pct(
+      fr.map((f) => f.rendu),
+      0.9,
+    ),
     cpuJsMs: cpu('js'),
     cpuUiMs: cpu('ui'),
     cpuRenduMs: cpu('rendu'),
@@ -207,7 +263,10 @@ async function measure(label, action, settle = 1200) {
 // Avis posés modulo 10 (le bilan tombe à 0), lus sur le palier : « Classement dans 3 votes » ou « Bilan dans 7 votes ».
 const state = { mod: 0, fallbacks: 0, scrutins: 0, resultats: 0, stopAtBilan: false };
 async function checkpoint({ continuer = true } = {}) {
-  const r = await until((n) => find(n, /^(Classement|Bilan) dans \d+ votes?/) || find(n, /^10 questions de plus$/), 20000);
+  const r = await until(
+    (n) => find(n, /^(Classement|Bilan) dans \d+ votes?/) || find(n, /^10 questions de plus$/),
+    20000,
+  );
   const pause = r && find(r.nodes, /^10 questions de plus$/);
   if (pause) {
     state.mod = 0;
@@ -233,19 +292,27 @@ async function voteFast() {
   if (s !== 'vote') {
     // Scrutin (échelle à trois choix) ou écran inattendu : une lecture complète.
     state.fallbacks++;
-    const r = await until((n) => find(n, VOTE) || find(n, /^10 questions de plus$/) || find(n, /^Question suivante$/) || find(n, /^Fermer$/));
+    const r = await until(
+      (n) =>
+        find(n, VOTE) || find(n, /^10 questions de plus$/) || find(n, /^Question suivante$/) || find(n, /^Fermer$/),
+    );
     // Un toucher tombé sur le résultat quand l'écran changeait (processeur lent) : la fiche du scrutin s'est ouverte.
     if (r && find(r.nodes, /^Fermer$/)) {
       await shell('input keyevent KEYCODE_BACK');
       await sleep(800);
       return voteFast();
     }
-    const target = r && (find(r.nodes, /^Question suivante$/) ?? find(r.nodes, /^10 questions de plus$/) ?? find(r.nodes, VOTE));
+    const target =
+      r && (find(r.nodes, /^Question suivante$/) ?? find(r.nodes, /^10 questions de plus$/) ?? find(r.nodes, VOTE));
     if (!target) {
       throw new Error('Voter bloqué : ni vote, ni suite, ni bilan');
     }
     const isVote = VOTE.test(target.desc) || VOTE.test(target.text);
-    const label = isVote ? 'vote scrutin (résultat et hémicycle)' : /10 questions/.test(target.text + target.desc) ? 'reprise après le bilan' : 'question suivante (après un résultat)';
+    const label = isVote
+      ? 'vote scrutin (résultat et hémicycle)'
+      : /10 questions/.test(target.text + target.desc)
+        ? 'reprise après le bilan'
+        : 'question suivante (après un résultat)';
     await measure(label, () => tapXY(target), 1100);
     if (isVote) {
       state.mod = (state.mod + 1) % 10;
@@ -306,7 +373,10 @@ async function onboard() {
   }
   // Échauffement lu à l'écran : les astuces des premiers votes (arrivée, premier vote, scrutin, bilan…) passent.
   for (let i = 0; i < 12; i++) {
-    const r = await until((n) => find(n, /^Question suivante$/) || find(n, /^10 questions de plus$/) || find(n, VOTE), 20000);
+    const r = await until(
+      (n) => find(n, /^Question suivante$/) || find(n, /^10 questions de plus$/) || find(n, VOTE),
+      20000,
+    );
     if (!r) {
       throw new Error('Présentation ou échauffement bloqué');
     }
@@ -369,13 +439,17 @@ const scenarioFns = {
       }
       const before = state.mod;
       let second = 'vote';
-      await measure('double toucher pendant le tour de page', async () => {
-        await tapXY(L.pour);
-        await sleep(700);
-        // Le second vote ne compte que si la question suivante est aussi une proposition ou une question commune.
-        second = await dockState();
-        await tapXY(L.pour);
-      }, 1500);
+      await measure(
+        'double toucher pendant le tour de page',
+        async () => {
+          await tapXY(L.pour);
+          await sleep(700);
+          // Le second vote ne compte que si la question suivante est aussi une proposition ou une question commune.
+          second = await dockState();
+          await tapXY(L.pour);
+        },
+        1500,
+      );
       if ((await dockState()) === 'suivante') {
         await measure('question suivante (après un résultat)', () => tapXY(L.jnsp), 1000);
       }
@@ -436,7 +510,11 @@ const scenarioFns = {
     }
     if (!out.bilanAtteint) {
       // Diagnostic : ce que l'écran montre au lieu du bilan.
-      out.ecran = (await dump()).map((n) => n.desc || n.text).filter(Boolean).slice(0, 12).join(' | ');
+      out.ecran = (await dump())
+        .map((n) => n.desc || n.text)
+        .filter(Boolean)
+        .slice(0, 12)
+        .join(' | ');
     }
     await measure('swipe retour depuis le bilan', () => swipe(size), 1000);
     out.retourDepuisBilan = !!(await until((n) => find(n, /^Revenir à la question en cours$/), 5000));
@@ -470,7 +548,10 @@ const scenarioFns = {
       return n.find((x) => note && x.top > note.bottom + 40 && x.text.length >= 30);
     };
     await step('ficheScrutin', firstCard, (n) => find(n, /^Fermer$/));
-    const closeButton = (n) => n.filter((x) => /^Fermer$/.test(x.desc)).sort((a, b) => (a.right - a.left) * (a.bottom - a.top) - (b.right - b.left) * (b.bottom - b.top))[0];
+    const closeButton = (n) =>
+      n
+        .filter((x) => /^Fermer$/.test(x.desc))
+        .sort((a, b) => (a.right - a.left) * (a.bottom - a.top) - (b.right - b.left) * (b.bottom - b.top))[0];
     await step('fermerScrutin', closeButton, (n) => !find(n, /^Fermer$/));
     await step('explorer', /^Explorer$/, (n) => find(n, /votées sur/));
     await step('pageTheme', /votées sur/, (n) => !find(n, /votées sur/));
@@ -497,16 +578,23 @@ const scenarioFns = {
   async defilement(out, size) {
     await votes(12);
     const x = Math.round(size.w / 2);
-    const fling = (down) => shell(`input swipe ${x} ${Math.round(size.h * (down ? 0.75 : 0.3))} ${x} ${Math.round(size.h * (down ? 0.3 : 0.75))} 120`);
+    const fling = (down) =>
+      shell(
+        `input swipe ${x} ${Math.round(size.h * (down ? 0.75 : 0.3))} ${x} ${Math.round(size.h * (down ? 0.3 : 0.75))} 120`,
+      );
     for (const tab of ['Explorer', 'Lois', 'Cahier']) {
       await tapXY(L[tab]);
       await sleep(1500);
-      await measure(`défilement : ${tab}`, async () => {
-        for (const down of [true, true, true, true, false, false, false, false]) {
-          await fling(down);
-          await sleep(250);
-        }
-      }, 800);
+      await measure(
+        `défilement : ${tab}`,
+        async () => {
+          for (const down of [true, true, true, true, false, false, false, false]) {
+            await fling(down);
+            await sleep(250);
+          }
+        },
+        800,
+      );
     }
     await tapXY(L.Voter);
     await sleep(1000);
@@ -610,28 +698,36 @@ for (const r of steps) {
   groups.set(key, [...(groups.get(key) ?? []), r]);
 }
 const avg = (rows, k) => Math.round(rows.reduce((a, r) => a + (r[k] ?? 0), 0) / rows.length);
-const perGesture = [...groups].map(([geste, rows]) => {
-  const images = rows.reduce((a, r) => a + r.images, 0);
-  return {
-    geste,
-    fois: rows.length,
-    saccadesPct: images ? Math.round((100 * rows.reduce((a, r) => a + r.saccadees, 0)) / images) : null,
-    p90ms: median(rows.map((r) => r.p90ms)),
-    uiP90ms: median(rows.map((r) => r.uiP90ms)),
-    renduP90ms: median(rows.map((r) => r.renduP90ms)),
-    cpuJsMs: avg(rows, 'cpuJsMs'),
-    cpuUiMs: avg(rows, 'cpuUiMs'),
-    cpuRenduMs: avg(rows, 'cpuRenduMs'),
-    cpuGcMs: avg(rows, 'cpuGcMs'),
-    cpuSonMs: avg(rows, 'cpuSonMs'),
-  };
-}).sort((a, b) => b.cpuJsMs + b.cpuUiMs - (a.cpuJsMs + a.cpuUiMs));
-console.log('\nPar geste (moyenne par occurrence ; cpu* = temps de processeur du fil, en ms ; *P90ms = 90e centile par image)');
+const perGesture = [...groups]
+  .map(([geste, rows]) => {
+    const images = rows.reduce((a, r) => a + r.images, 0);
+    return {
+      geste,
+      fois: rows.length,
+      saccadesPct: images ? Math.round((100 * rows.reduce((a, r) => a + r.saccadees, 0)) / images) : null,
+      p90ms: median(rows.map((r) => r.p90ms)),
+      uiP90ms: median(rows.map((r) => r.uiP90ms)),
+      renduP90ms: median(rows.map((r) => r.renduP90ms)),
+      cpuJsMs: avg(rows, 'cpuJsMs'),
+      cpuUiMs: avg(rows, 'cpuUiMs'),
+      cpuRenduMs: avg(rows, 'cpuRenduMs'),
+      cpuGcMs: avg(rows, 'cpuGcMs'),
+      cpuSonMs: avg(rows, 'cpuSonMs'),
+    };
+  })
+  .sort((a, b) => b.cpuJsMs + b.cpuUiMs - (a.cpuJsMs + a.cpuUiMs));
+console.log(
+  '\nPar geste (moyenne par occurrence ; cpu* = temps de processeur du fil, en ms ; *P90ms = 90e centile par image)',
+);
 console.table(Object.fromEntries(perGesture.map(({ geste, ...v }) => [geste, v])));
 
 // Où chercher, pour les gestes les plus chers : le fil qui domine dit quoi optimiser.
 const hint = (g) => {
-  const top = [['js', g.cpuJsMs], ['ui', g.cpuUiMs], ['rendu', g.cpuRenduMs]].sort((a, b) => b[1] - a[1])[0][0];
+  const top = [
+    ['js', g.cpuJsMs],
+    ['ui', g.cpuUiMs],
+    ['rendu', g.cpuRenduMs],
+  ].sort((a, b) => b[1] - a[1])[0][0];
   return {
     js: 'JavaScript : rendus React et calculs (profil Hermes, mémoïsation, moins de rendus)',
     ui: 'fil d’interface : mise en page et vues natives, animations Reanimated, nombre de vues',
@@ -639,7 +735,13 @@ const hint = (g) => {
   }[top];
 };
 console.log('\nÀ regarder en premier :');
-perGesture.slice(0, 5).forEach((g, i) => console.log(`${i + 1}. ${g.geste} : JS ${g.cpuJsMs} ms, interface ${g.cpuUiMs} ms, rendu ${g.cpuRenduMs} ms, ${g.saccadesPct} % d’images saccadées. Piste : ${hint(g)}.`));
+perGesture
+  .slice(0, 5)
+  .forEach((g, i) =>
+    console.log(
+      `${i + 1}. ${g.geste} : JS ${g.cpuJsMs} ms, interface ${g.cpuUiMs} ms, rendu ${g.cpuRenduMs} ms, ${g.saccadesPct} % d’images saccadées. Piste : ${hint(g)}.`,
+    ),
+  );
 if (args.json) {
   writeFileSync(args.json, JSON.stringify({ runs, reduced, results, perGesture, steps }, null, 2));
 }

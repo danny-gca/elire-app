@@ -39,7 +39,10 @@ interface ShareCardProps {
 }
 
 // L'image partagée, capturée telle qu'affichée : le classement, ou sans aucun nom l'avancée, les thèmes ou les scrutins.
-export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard({ mode, scores, answered, marker, complete = false, themes, scrutins, enjeux }, ref) {
+export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard(
+  { mode, scores, answered, marker, complete = false, themes, scrutins, enjeux },
+  ref,
+) {
   const ranked = scores.filter((s) => s.ranked);
   const ranks = denseRanks(ranked);
   const summary = shareSummary(scores);
@@ -78,7 +81,9 @@ export const ShareCard = forwardRef<View, ShareCardProps>(function ShareCard({ m
             </View>
           ))}
           {ranked.length > rows && (
-            <Text style={[Type.label, styles.muted, styles.more]}>et {ranked.length - rows} autres candidats classés</Text>
+            <Text style={[Type.label, styles.muted, styles.more]}>
+              et {ranked.length - rows} autres candidats classés
+            </Text>
           )}
         </View>
       ) : (
@@ -131,7 +136,10 @@ function ThemesBody({ themes }: { themes: ThemeAverage[] }) {
                   style={[
                     styles.fill,
                     average >= 0 ? { left: BAR_HALF } : { right: BAR_HALF },
-                    { width: (Math.abs(average) / 2) * BAR_HALF, backgroundColor: VoteColors[average >= 0 ? '1' : '-1'] },
+                    {
+                      width: (Math.abs(average) / 2) * BAR_HALF,
+                      backgroundColor: VoteColors[average >= 0 ? '1' : '-1'],
+                    },
                   ]}
                 />
               </View>
@@ -151,8 +159,10 @@ function ScrutinsBody({ scrutins, band }: { scrutins: ScrutinsSummary; band: { b
   }
   const { same, adoptedAgainst, rejectedFor } = scrutins;
   const detail = [
-    adoptedAgainst > 0 && `${adoptedAgainst} ${adoptedAgainst > 1 ? 'textes adoptés' : 'texte adopté'} que j’aurais rejeté${adoptedAgainst > 1 ? 's' : ''}`,
-    rejectedFor > 0 && `${rejectedFor} ${rejectedFor > 1 ? 'textes rejetés' : 'texte rejeté'} que j’aurais adopté${rejectedFor > 1 ? 's' : ''}`,
+    adoptedAgainst > 0 &&
+      `${adoptedAgainst} ${adoptedAgainst > 1 ? 'textes adoptés' : 'texte adopté'} que j’aurais rejeté${adoptedAgainst > 1 ? 's' : ''}`,
+    rejectedFor > 0 &&
+      `${rejectedFor} ${rejectedFor > 1 ? 'textes rejetés' : 'texte rejeté'} que j’aurais adopté${rejectedFor > 1 ? 's' : ''}`,
   ]
     .filter(Boolean)
     .join(', ');
@@ -169,7 +179,13 @@ function ScrutinsBody({ scrutins, band }: { scrutins: ScrutinsSummary; band: { b
 }
 
 // Les questions communes tranchées (Je ne sais pas exclu), sans nom.
-function EnjeuxBody({ enjeux, band }: { enjeux: { tranches: number; total: number }; band: { backgroundColor: string } }) {
+function EnjeuxBody({
+  enjeux,
+  band,
+}: {
+  enjeux: { tranches: number; total: number };
+  band: { backgroundColor: string };
+}) {
   if (enjeux.tranches === 0) {
     return <Empty text="Notez une question commune pour remplir cette image." />;
   }
@@ -180,7 +196,8 @@ function EnjeuxBody({ enjeux, band }: { enjeux: { tranches: number; total: numbe
         <Text style={[styles.big, Numeric, styles.ink]}>{enjeux.tranches}</Text>
       </View>
       <Text style={[Type.bodyStrong, styles.ink]}>
-        {enjeux.tranches > 1 ? 'débats tranchés' : 'débat tranché'} sur {enjeux.total}, là où plusieurs candidats s’opposent ou se rejoignent.
+        {enjeux.tranches > 1 ? 'débats tranchés' : 'débat tranché'} sur {enjeux.total}, là où plusieurs candidats
+        s’opposent ou se rejoignent.
       </Text>
     </View>
   );

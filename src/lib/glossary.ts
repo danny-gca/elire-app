@@ -50,7 +50,10 @@ function formsOf(words: readonly WordEntry[]) {
 }
 
 // RegExp compilées une fois par liste et résultats gardés par texte : Voter les redemande à chaque rendu.
-const compiled = new WeakMap<readonly WordEntry[], { forms: ReturnType<typeof formsOf>; spans: Map<string, WordSpan[]> }>();
+const compiled = new WeakMap<
+  readonly WordEntry[],
+  { forms: ReturnType<typeof formsOf>; spans: Map<string, WordSpan[]> }
+>();
 
 /** Mots du glossaire dans un texte, première occurrence de chacun, sans chevauchement, dans l'ordre du texte. */
 export function wordSpans(text: string, words: readonly WordEntry[]): WordSpan[] {
@@ -88,7 +91,7 @@ export function wordSpans(text: string, words: readonly WordEntry[]): WordSpan[]
 export function glossarySpans(
   text: string,
   words: readonly WordEntry[],
-  sigles: readonly SigleEntry[] = []
+  sigles: readonly SigleEntry[] = [],
 ): WordSpan[] {
   const spans = wordSpans(text, words);
   const knownSigles = new Set(sigles.map((s) => s.sigle));

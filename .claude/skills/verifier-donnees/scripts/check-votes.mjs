@@ -7,11 +7,25 @@ const ROOT = process.cwd();
 const args = process.argv.slice(2);
 const onlyLoi = args.includes('--loi') ? args[args.indexOf('--loi') + 1] : undefined;
 const UA = 'ElireApp/1.0 (verification des sources; https://github.com/danny-gca/elire-app)';
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+];
 const POSITIONS = { Pour: 'pour', Contre: 'contre', Abstention: 'abstention', 'Non votant': 'non_votant' };
 
 const groupKey = (s) => norm(s.replace(/\s*\(membre de l.intergroupe NUPES\)/, ''));
-const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'").replace(/\s+/g, ' ').toLowerCase().trim();
+const norm = (s) =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, "'").replace(/\s+/g, ' ').toLowerCase().trim();
 const decode = (s) =>
   s
     .replace(/&#(\d+);/g, (_, c) => String.fromCodePoint(Number(c)))
@@ -48,7 +62,10 @@ function groupCounts(lines) {
 function personalVote(html, nom) {
   const esc = nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Député : lien vers sa fiche ; sénateur (Congrès) : nom seul.
-  const re = new RegExp(`title="Accéder à la fiche de (?:M\\.|Mme) ${esc}\\s*"|<span class="_small">(?:M\\.|Mme) ${esc}\\s*</span>`, 'i');
+  const re = new RegExp(
+    `title="Accéder à la fiche de (?:M\\.|Mme) ${esc}\\s*"|<span class="_small">(?:M\\.|Mme) ${esc}\\s*</span>`,
+    'i',
+  );
   const m = re.exec(decode(html));
   if (!m) return undefined;
   const before = decode(html).slice(0, m.index);
@@ -64,7 +81,9 @@ function majority(c, censure) {
 }
 
 const lois = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/lois.json'), 'utf8'));
-const candidats = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/candidats.json'), 'utf8')).map((c) => [c.id, c.nom]));
+const candidats = new Map(
+  JSON.parse(fs.readFileSync(path.join(ROOT, 'data/candidats.json'), 'utf8')).map((c) => [c.id, c.nom]),
+);
 const report = (level, loi, msg) => console.log(`${level.padEnd(7)} ${loi.padEnd(44)} ${msg}`);
 let errors = 0;
 let todo = 0;
@@ -88,17 +107,23 @@ for (const loi of lois) {
   const [y, mo, d] = loi.dateVote.split('-').map(Number);
   const dateText = norm(`${d === 1 ? '1er' : d} ${MOIS[mo - 1]} ${y}`);
   const congres = /\/c\d+$/.test(loi.sourceOfficielleUrl);
-  if (!congres && !lines.some((l) => norm(l).includes(dateText))) problems.push(`date ${loi.dateVote} absente de la page (${lines.find((l) => /séance du /i.test(l)) ?? '?'})`);
+  if (!congres && !lines.some((l) => norm(l).includes(dateText)))
+    problems.push(`date ${loi.dateVote} absente de la page (${lines.find((l) => /séance du /i.test(l)) ?? '?'})`);
   // Motion de rejet, amendement de suppression, censure d'une réforme : « pour » sur la page = « contre » la question.
   const inverse = /motion de rejet|amendements? de suppression|motion de censure/i.test(
-    [loi.nature === 'motion_censure' ? '' : loi.titre, loi.nature === 'motion_censure' ? '' : loi.resume, ...Object.values(loi.votes).map((v) => v.explication)].join(' '),
+    [
+      loi.nature === 'motion_censure' ? '' : loi.titre,
+      loi.nature === 'motion_censure' ? '' : loi.resume,
+      ...Object.values(loi.votes).map((v) => v.explication),
+    ].join(' '),
   );
-  const flip = (p) => (inverse ? { pour: 'contre', contre: 'pour' }[p] ?? p : p);
+  const flip = (p) => (inverse ? ({ pour: 'contre', contre: 'pour' }[p] ?? p) : p);
   const adopted = lines.some((l) => /a adopté/.test(l) && !/n'a pas adopté/.test(l));
   const rejected = lines.some((l) => /n'a pas adopté/.test(l));
   const pageStatut = rejected ? 'rejetee' : adopted ? 'adoptee' : '?';
   const expected = inverse ? { adoptee: 'rejetee', rejetee: 'adoptee' }[pageStatut] : pageStatut;
-  if (loi.statut !== 'en_cours' && loi.statut !== expected) problems.push(`statut ${loi.statut}, page : ${pageStatut}${inverse ? ' (scrutin inversé)' : ''}`);
+  if (loi.statut !== 'en_cours' && loi.statut !== expected)
+    problems.push(`statut ${loi.statut}, page : ${pageStatut}${inverse ? ' (scrutin inversé)' : ''}`);
   const synth = (label) => Number(lines[lines.indexOf(label) + 1]);
   const voix = /(\d+) voix contre (\d+)/.exec(loi.resume ?? '');
   const pair = [synth("Pour l'adoption :"), synth('Contre :')].sort().join();
@@ -122,7 +147,9 @@ for (const loi of lois) {
     if (own !== undefined) problems.push(`${cid} : a voté lui-même (${own}), noté en groupe`);
     const g = groups.get(groupKey(v.groupeNom ?? ''));
     if (!g) {
-      problems.push(`${cid} : groupe « ${v.groupeNom} » introuvable (${[...groups.values()].map((x) => x.nom).join(' / ')})`);
+      problems.push(
+        `${cid} : groupe « ${v.groupeNom} » introuvable (${[...groups.values()].map((x) => x.nom).join(' / ')})`,
+      );
       continue;
     }
     const censure = loi.nature === 'motion_censure' || /motion de censure/i.test(v.explication);

@@ -16,8 +16,8 @@ export function DataFooter() {
         <Brand />
       </View>
       <Text style={[Type.label, Numeric, styles.muted]}>
-        {APP_VERSION && `Version ${APP_VERSION} · `}Données du {formatDate(metadata.generatedAt.slice(0, 10))} · {metadata.propositionsCount} propositions ·{' '}
-        {metadata.loisCount} scrutins. Tout reste sur votre appareil.
+        {APP_VERSION && `Version ${APP_VERSION} · `}Données du {formatDate(metadata.generatedAt.slice(0, 10))} ·{' '}
+        {metadata.propositionsCount} propositions · {metadata.loisCount} scrutins. Tout reste sur votre appareil.
       </Text>
       {report && (
         <Pressable onPress={() => Linking.openURL(report)} accessibilityRole="link" hitSlop={8}>

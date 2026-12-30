@@ -60,7 +60,11 @@ export const SCRIBBLE_WIDTH = 16;
  * Gribouillis d'un seul geste sur un encart, de gauche à droite : des hachures serrées et penchées
  * (une montée en biais, une descente qui revient presque au même endroit) qui couvrent tout le texte, pointes arrondies.
  */
-export function scribblePath(width: number, height: number, random: () => number = Math.random): { d: string; length: number } {
+export function scribblePath(
+  width: number,
+  height: number,
+  random: () => number = Math.random,
+): { d: string; length: number } {
   const inset = SCRIBBLE_WIDTH;
   const clampY = (y: number) => Math.min(height - inset / 2, Math.max(inset / 2, y));
   const top = () => clampY(between(random, 0.02, 0.14) * height);
@@ -81,7 +85,10 @@ export function scribblePath(width: number, height: number, random: () => number
     points.push([x, bottom()]);
   }
   // Pointes arrondies au bout : on coupe chaque coin d'un sixième de segment par une courbe.
-  const toward = (a: [number, number], b: [number, number], f: number): [number, number] => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  const toward = (a: [number, number], b: [number, number], f: number): [number, number] => [
+    a[0] + (b[0] - a[0]) * f,
+    a[1] + (b[1] - a[1]) * f,
+  ];
   const fmt = ([px, py]: [number, number]) => `${px.toFixed(1)} ${py.toFixed(1)}`;
   let d = `M${fmt(points[0])}`;
   let length = 0;
@@ -101,7 +108,10 @@ export function scribblePath(width: number, height: number, random: () => number
     for (let k = 1; k <= 6; k++) {
       const t = k / 6;
       const u = 1 - t;
-      const pt: [number, number] = [u * u * enter[0] + 2 * u * t * tip[0] + t * t * leave[0], u * u * enter[1] + 2 * u * t * tip[1] + t * t * leave[1]];
+      const pt: [number, number] = [
+        u * u * enter[0] + 2 * u * t * tip[0] + t * t * leave[0],
+        u * u * enter[1] + 2 * u * t * tip[1] + t * t * leave[1],
+      ];
       length += Math.hypot(pt[0] - prev[0], pt[1] - prev[1]);
       prev = pt;
     }
@@ -150,7 +160,10 @@ export function loopPath(
     const wobble = 1 + 0.035 * Math.sin(2 * a + phase) + 0.02 * Math.sin(5 * a + phase2) + 0.07 * t;
     const c = Math.cos(a);
     const s = Math.sin(a);
-    return clamp([cx + rx * wobble * Math.sign(c) * Math.abs(c) ** 0.2, cy + ry * wobble * Math.sign(s) * Math.abs(s) ** 0.2]);
+    return clamp([
+      cx + rx * wobble * Math.sign(c) * Math.abs(c) ** 0.2,
+      cy + ry * wobble * Math.sign(s) * Math.abs(s) ** 0.2,
+    ]);
   };
   const p0 = at(start, 0);
   // Approche en S : le trait quitte le message en biais, puis plonge vers la boucle.

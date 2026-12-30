@@ -61,7 +61,8 @@ function Scribble({ color }: { color: string }) {
           setPath(scribblePath(width, height));
         }
         setSize({ width, height });
-      }}>
+      }}
+    >
       {size && path && (
         <Svg width={size.width} height={size.height}>
           <DrawnPath

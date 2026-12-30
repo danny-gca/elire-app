@@ -140,7 +140,10 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
 function crowdTick() {
   const [now, next] = [crowd.decks[crowd.active], crowd.decks[1 - crowd.active]];
-  crowd.level = crowd.level < crowd.target ? Math.min(crowd.target, crowd.level + crowd.step) : Math.max(crowd.target, crowd.level - crowd.step);
+  crowd.level =
+    crowd.level < crowd.target
+      ? Math.min(crowd.target, crowd.level + crowd.step)
+      : Math.max(crowd.target, crowd.level - crowd.step);
   // Avant la fin du lecteur, l'autre repart du début et prend le relais en fondu.
   if (crowd.relay === null && now.duration > CROSSFADE_S * 2 && now.currentTime >= now.duration - CROSSFADE_S) {
     crowd.relay = Date.now();

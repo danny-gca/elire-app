@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useSharedValue,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
 import { MARKER_IDS, Markers } from '@/constants/theme';
@@ -17,7 +23,9 @@ const PAD = 16;
 // `pen` : un seul trait de stylo fin à la place des quatre surligneurs (étiquette de la présentation).
 export function EnjeuFrame({ animate, pen, children }: { animate: boolean; pen?: string; children: React.ReactNode }) {
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
-  const [colors] = useState(() => (pen ? MARKER_IDS.map(() => pen) : fisherYates(MARKER_IDS).map((id) => Markers[id].solid)));
+  const [colors] = useState(() =>
+    pen ? MARKER_IDS.map(() => pen) : fisherYates(MARKER_IDS).map((id) => Markers[id].solid),
+  );
   // Tirage figé : la feuille qui grandit (un onglet ouvert) garde le même cadre.
   const [draws] = useState(() => Array.from({ length: 12 }, Math.random));
   const progress = useSharedValue(animate ? 0 : 1);
@@ -33,7 +41,12 @@ export function EnjeuFrame({ animate, pen, children }: { animate: boolean; pen?:
     <View onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
       {children}
       {size && (
-        <View pointerEvents="none" style={styles.svg} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <View
+          pointerEvents="none"
+          style={styles.svg}
+          importantForAccessibility="no-hide-descendants"
+          accessibilityElementsHidden
+        >
           <Svg width={size.width + 8 + PAD * 2} height={size.height + 8 + PAD * 2}>
             {sides.map((side, i) => (
               <Side key={i} points={side} color={colors[i]} width={pen ? 2 : 4} index={i} progress={progress} />
@@ -45,7 +58,19 @@ export function EnjeuFrame({ animate, pen, children }: { animate: boolean; pen?:
   );
 }
 
-function Side({ points, color, width, index, progress }: { points: [number, number][]; color: string; width: number; index: number; progress: SharedValue<number> }) {
+function Side({
+  points,
+  color,
+  width,
+  index,
+  progress,
+}: {
+  points: [number, number][];
+  color: string;
+  width: number;
+  index: number;
+  progress: SharedValue<number>;
+}) {
   const { d, length } = polyline(points.map(([x, y]) => [x + PAD, y + PAD]));
   const animatedProps = useAnimatedProps(() => {
     const drawn = Math.min(1, Math.max(0, progress.value * 4 - index));

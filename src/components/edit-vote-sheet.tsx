@@ -66,7 +66,8 @@ export function EditVoteSheet({
     <Sheet
       visible={visible && !!(proposition || loi || enjeu || example)}
       title={example ? 'Modifier votre vote' : 'Votre vote'}
-      onClose={onClose}>
+      onClose={onClose}
+    >
       {example && (
         <>
           <Text style={[Type.bodyStrong, styles.ink]}>{example.titre}</Text>
@@ -80,7 +81,15 @@ export function EditVoteSheet({
           />
         </>
       )}
-      {proposition && <PropositionPage key={proposition.id} proposition={proposition} blind={blind} onVoted={voted} onClose={onClose} />}
+      {proposition && (
+        <PropositionPage
+          key={proposition.id}
+          proposition={proposition}
+          blind={blind}
+          onVoted={voted}
+          onClose={onClose}
+        />
+      )}
       {enjeu && <EnjeuPage key={enjeu.id} enjeu={enjeu} blind={blind} onVoted={voted} />}
       {loi && <LoiPage key={loi.id} loi={loi} blind={blind} onVoted={voted} />}
     </Sheet>

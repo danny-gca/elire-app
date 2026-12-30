@@ -17,7 +17,8 @@ export function ProgressCounter({ value, total, unit, track = false }: ProgressC
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={`${value} sur ${total} ${unit}`}
-      accessibilityValue={{ min: 0, max: total, now: value }}>
+      accessibilityValue={{ min: 0, max: total, now: value }}
+    >
       <Text style={[Type.label, Numeric, styles.text]}>
         <Text style={[Type.bodyStrong, Numeric, { color: Colors.ink }]}>{value}</Text> sur {total} {unit}
       </Text>

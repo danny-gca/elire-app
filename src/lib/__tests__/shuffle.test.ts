@@ -65,7 +65,10 @@ describe('interleaveLois', () => {
 });
 
 describe('questionOrder', () => {
-  const solo = Array.from({ length: 30 }, (_, i) => ({ id: `p${i}`, candidatId: `c${i % 6}`, thematiqueId: `t${i % 4}` }) as Proposition);
+  const solo = Array.from(
+    { length: 30 },
+    (_, i) => ({ id: `p${i}`, candidatId: `c${i % 6}`, thematiqueId: `t${i % 4}` }) as Proposition,
+  );
   const enjeuIds = ['e1', 'e2', 'e3', 'e4', 'e5'];
   const loiIds = ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'];
 
@@ -86,12 +89,17 @@ describe('questionOrder', () => {
   });
 
   it('répartit les scrutins sur toute la série, sans les entasser à la fin', () => {
-    const many = Array.from({ length: 152 }, (_, i) => ({ id: `p${i}`, candidatId: `c${i % 25}`, thematiqueId: `t${i % 12}` }) as Proposition);
+    const many = Array.from(
+      { length: 152 },
+      (_, i) => ({ id: `p${i}`, candidatId: `c${i % 25}`, thematiqueId: `t${i % 12}` }) as Proposition,
+    );
     const enjeux = Array.from({ length: 17 }, (_, i) => `e${i}`);
     const scrutins = Array.from({ length: 42 }, (_, i) => `l${i}`);
     let last20 = 0;
     for (let run = 0; run < 100; run++) {
-      last20 += questionOrder(many, enjeux, scrutins).slice(-20).filter((id) => id.startsWith('l')).length;
+      last20 += questionOrder(many, enjeux, scrutins)
+        .slice(-20)
+        .filter((id) => id.startsWith('l')).length;
     }
     // Régulier : 42 scrutins sur 211 questions, environ 4 dans les 20 dernières.
     expect(last20 / 100).toBeLessThan(6);

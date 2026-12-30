@@ -42,10 +42,17 @@ export function MyVoteRow({ id, kind, pendingNote }: { id: string; kind: 'propos
         disabled={!voted}
         onPress={() => setEditing((v) => !v)}
         accessibilityRole={voted ? 'button' : undefined}
-        accessibilityLabel={voted ? `Votre vote : ${label}. ${editing ? 'Garder ce vote' : 'Modifier mon vote'}` : undefined}
+        accessibilityLabel={
+          voted ? `Votre vote : ${label}. ${editing ? 'Garder ce vote' : 'Modifier mon vote'}` : undefined
+        }
         accessibilityState={voted ? { expanded: editing } : undefined}
-        style={({ pressed }) => [styles.head, pressed && { backgroundColor: Colors.pressed }]}>
-        <View style={[styles.avatar, { backgroundColor: Markers[marker].soft }]} accessibilityElementsHidden importantForAccessibility="no">
+        style={({ pressed }) => [styles.head, pressed && { backgroundColor: Colors.pressed }]}
+      >
+        <View
+          style={[styles.avatar, { backgroundColor: Markers[marker].soft }]}
+          accessibilityElementsHidden
+          importantForAccessibility="no"
+        >
           <Ionicons name="person" size={18} color={Colors.ink} />
         </View>
         <View style={styles.who}>
@@ -55,7 +62,11 @@ export function MyVoteRow({ id, kind, pendingNote }: { id: string; kind: 'propos
         {/* Gomme à gauche : le vote reste aligné sur ceux des candidats. */}
         {voted && (
           <View style={styles.vote}>
-            {editing ? <Ionicons name="close" size={18} color={Colors.ink} /> : <EraserIcon size={18} color={Colors.ink} />}
+            {editing ? (
+              <Ionicons name="close" size={18} color={Colors.ink} />
+            ) : (
+              <EraserIcon size={18} color={Colors.ink} />
+            )}
             <View style={[styles.band, { backgroundColor: Markers[marker].soft }]}>
               {kind === 'loi' ? <LoiVoteTag value={loiVote!} /> : <VoteTag value={vote!} />}
             </View>

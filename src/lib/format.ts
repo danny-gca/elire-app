@@ -1,4 +1,13 @@
-import type { Candidature, Chambre, NatureLoi, PositionVote, Programme, StatutLoi, TypeSource, TypeVote } from '@/schemas/dataset';
+import type {
+  Candidature,
+  Chambre,
+  NatureLoi,
+  PositionVote,
+  Programme,
+  StatutLoi,
+  TypeSource,
+  TypeVote,
+} from '@/schemas/dataset';
 
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 
@@ -60,7 +69,8 @@ export const NATURE_EXPLAINED: Record<NatureLoi, string> = {
   projet_loi: 'Un texte proposé par le gouvernement. Adopté, il devient une loi.',
   proposition_loi: 'Un texte proposé par des députés ou des sénateurs. Adopté, il devient une loi.',
   motion_censure: 'Adoptée, elle oblige le gouvernement à démissionner.',
-  declaration_gouvernement: 'Le gouvernement présente sa position, puis demande aux députés de la soutenir. Ce vote ne crée pas de loi.',
+  declaration_gouvernement:
+    'Le gouvernement présente sa position, puis demande aux députés de la soutenir. Ce vote ne crée pas de loi.',
   resolution: 'Un avis voté par les députés ou les sénateurs. Il ne crée pas de loi.',
   texte_europeen: "Un texte voté au Parlement européen. Adopté, il fixe des règles pour toute l'Union européenne.",
 };
@@ -94,8 +104,5 @@ export function plural(count: number, singular: string, pluralForm = `${singular
 
 /** Comparaison insensible à la casse et aux accents. */
 export function normalize(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase();
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }

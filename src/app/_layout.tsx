@@ -17,7 +17,14 @@ SplashScreen.preventAutoHideAsync();
 
 const theme = {
   ...DefaultTheme,
-  colors: { ...DefaultTheme.colors, background: Colors.paper, card: Colors.sheet, text: Colors.ink, border: Colors.rule, primary: Colors.ink },
+  colors: {
+    ...DefaultTheme.colors,
+    background: Colors.paper,
+    card: Colors.sheet,
+    text: Colors.ink,
+    border: Colors.rule,
+    primary: Colors.ink,
+  },
 };
 
 export default function RootLayout() {
@@ -50,7 +57,10 @@ export default function RootLayout() {
         <Stack.Screen name="reglages" />
         <Stack.Screen name="mentions-legales" />
         <Stack.Screen name="corrections" />
-        <Stack.Screen name="onboarding" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen
+          name="onboarding"
+          options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade' }}
+        />
       </Stack>
       <TutoLayer />
       <CelebrationLayer host="app" />

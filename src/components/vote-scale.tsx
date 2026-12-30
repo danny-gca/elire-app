@@ -37,7 +37,8 @@ export function VoteScale({ value, onVote, disabled, stroke }: VoteScaleProps) {
           selected && [styles.selected, { borderColor: wide ? Colors.ink : choice.color }],
           pressed && { backgroundColor: Colors.pressed },
           stroke?.value === choice.value && styles.stroked,
-        ]}>
+        ]}
+      >
         {stroke?.value === choice.value && <ButtonStroke color={stroke.color} />}
         {choice.sign ? <Text style={[Type.bodyStrong, Numeric, { color: choice.color }]}>{choice.sign}</Text> : null}
         <Text style={[wide ? Type.labelStrong : Type.label, styles.label]} numberOfLines={1}>

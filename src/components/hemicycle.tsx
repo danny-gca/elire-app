@@ -52,7 +52,11 @@ export function Hemicycle({ loi, user, markColor = Markers[DEFAULT_MARKER].solid
           .join(', ');
 
   return (
-    <View style={styles.root} accessible accessibilityLabel={`Hémicycle : ${seats.length} candidats ont voté ce texte. ${summary}.`}>
+    <View
+      style={styles.root}
+      accessible
+      accessibilityLabel={`Hémicycle : ${seats.length} candidats ont voté ce texte. ${summary}.`}
+    >
       <View style={styles.arc}>
         <View style={styles.base} />
         <Text style={[Type.label, styles.you]}>
@@ -77,7 +81,17 @@ export function Hemicycle({ loi, user, markColor = Markers[DEFAULT_MARKER].solid
   );
 }
 
-function Seat({ index, total, relation, markColor }: { index: number; total: number; relation: Relation; markColor: string }) {
+function Seat({
+  index,
+  total,
+  relation,
+  markColor,
+}: {
+  index: number;
+  total: number;
+  relation: Relation;
+  markColor: string;
+}) {
   // De gauche (π) à droite (0), au centre de chaque part de l'arc.
   const angle = Math.PI * (1 - (index + 0.5) / total);
   const x = WIDTH / 2 + RADIUS * Math.cos(angle) - DOT / 2;

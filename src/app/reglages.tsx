@@ -35,7 +35,8 @@ export default function ReglagesScreen() {
         accessibilityRole="button"
         accessibilityLabel="Retour"
         hitSlop={8}
-        style={styles.back}>
+        style={styles.back}
+      >
         <Ionicons name="chevron-back" size={26} color={Colors.ink} />
       </Pressable>
       <ScreenHeader title="Réglages" note="Tout reste sur votre appareil." />
@@ -83,7 +84,9 @@ export default function ReglagesScreen() {
           Astuces
         </Text>
         <Text style={[Type.label, styles.muted]} accessibilityLiveRegion="polite">
-          {tutosReset ? 'Elles reviendront au fil de l’app, là où elles servent.' : 'Les explications des premières fois, une par une.'}
+          {tutosReset
+            ? 'Elles reviendront au fil de l’app, là où elles servent.'
+            : 'Les explications des premières fois, une par une.'}
         </Text>
         <Button
           label="Revoir les astuces"

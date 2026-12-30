@@ -13,7 +13,11 @@ interface PropositionInput {
 }
 
 /** Messages d'erreur, chacun nommant l'enjeu : une proposition dans un enjeu au plus, 2 candidats au moins, un thème commun. */
-export function checkEnjeux(enjeux: readonly EnjeuInput[], propositions: readonly PropositionInput[], thematiqueIds: ReadonlySet<string>): string[] {
+export function checkEnjeux(
+  enjeux: readonly EnjeuInput[],
+  propositions: readonly PropositionInput[],
+  thematiqueIds: ReadonlySet<string>,
+): string[] {
   const errors: string[] = [];
   const byId = new Map(propositions.map((p) => [p.id, p]));
   const linked = new Map<string, string>();

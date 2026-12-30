@@ -27,10 +27,19 @@ const white = stripComments(fs.readFileSync(path.join(BRAND, 'mark-monochrome.sv
 const paper = `<rect width="1024" height="1024" fill="${PAPER}"/>`;
 // Zone sûre des icônes adaptatives Android : la marque à 62 %, centrée.
 const safe = (body) => `<g transform="translate(194.56 194.56) scale(0.62)">${body}</g>`;
-const svg = (body) => `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${body}</svg>`;
+const svg = (body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">${body}</svg>`;
 
 const VARIANTS = [
-  { svg: 'icon.svg', body: paper + mark, png: [['icon.png', 1024], ['logo.png', 1024], ['icon-512.png', 512]] },
+  {
+    svg: 'icon.svg',
+    body: paper + mark,
+    png: [
+      ['icon.png', 1024],
+      ['logo.png', 1024],
+      ['icon-512.png', 512],
+    ],
+  },
   { svg: 'adaptive-bg.svg', body: paper, png: [['android-icon-background.png', 1024]] },
   { svg: 'adaptive-fg.svg', body: safe(mark), png: [['android-icon-foreground.png', 1024]] },
   { svg: 'monochrome.svg', body: safe(white), png: [['android-icon-monochrome.png', 1024]] },
@@ -39,12 +48,25 @@ const VARIANTS = [
 ];
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
-const chrome = spawn('google-chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, '--no-first-run', '--allow-file-access-from-files', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(
+  'google-chrome',
+  [
+    '--headless=new',
+    `--remote-debugging-port=${PORT}`,
+    '--no-first-run',
+    '--allow-file-access-from-files',
+    `--user-data-dir=${profile}`,
+    'about:blank',
+  ],
+  { stdio: 'ignore' },
+);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let url;
 for (let i = 0; i < 50 && !url; i++) {
   try {
-    url = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find((t) => t.type === 'page')?.webSocketDebuggerUrl;
+    url = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find(
+      (t) => t.type === 'page',
+    )?.webSocketDebuggerUrl;
   } catch {}
   await sleep(200);
 }
@@ -59,7 +81,12 @@ ws.onmessage = (e) => {
     pending.delete(m.id);
   }
 };
-const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const send = (method, params = {}) =>
+  new Promise((r) => {
+    const i = ++id;
+    pending.set(i, r);
+    ws.send(JSON.stringify({ id: i, method, params }));
+  });
 
 await send('Page.enable');
 await send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
@@ -67,11 +94,24 @@ for (const v of VARIANTS) {
   const source = svg(v.body);
   fs.writeFileSync(path.join(BRAND, v.svg), `${source}\n`);
   for (const [file, size] of v.png) {
-    await send('Emulation.setDeviceMetricsOverride', { width: size, height: size, deviceScaleFactor: 1, mobile: false });
-    const sized = source.replace('width="1024" height="1024"', `width="${size}" height="${size}" style="display:block"`);
-    await send('Page.navigate', { url: `data:text/html,${encodeURIComponent(`<!doctype html><body style="margin:0;background:transparent">${sized}</body>`)}` });
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: size,
+      height: size,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    const sized = source.replace(
+      'width="1024" height="1024"',
+      `width="${size}" height="${size}" style="display:block"`,
+    );
+    await send('Page.navigate', {
+      url: `data:text/html,${encodeURIComponent(`<!doctype html><body style="margin:0;background:transparent">${sized}</body>`)}`,
+    });
     await sleep(300);
-    const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: size, height: size, scale: 1 } });
+    const shot = await send('Page.captureScreenshot', {
+      format: 'png',
+      clip: { x: 0, y: 0, width: size, height: size, scale: 1 },
+    });
     fs.writeFileSync(path.join(IMAGES, file), Buffer.from(shot.result.data, 'base64'));
   }
   console.log(`✅ ${v.svg}`);
@@ -86,11 +126,21 @@ const BANNERS = [
 ];
 await send('Emulation.setDefaultBackgroundColorOverride', {});
 for (const b of BANNERS) {
-  await send('Emulation.setDeviceMetricsOverride', { width: b.width, height: b.height, deviceScaleFactor: b.scale, mobile: false });
-  await send('Page.navigate', { url: `file://${path.join(BRAND, 'feature-graphic.html')}?w=${b.width}&h=${b.height}&apple=${b.apple ? 1 : 0}` });
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: b.width,
+    height: b.height,
+    deviceScaleFactor: b.scale,
+    mobile: false,
+  });
+  await send('Page.navigate', {
+    url: `file://${path.join(BRAND, 'feature-graphic.html')}?w=${b.width}&h=${b.height}&apple=${b.apple ? 1 : 0}`,
+  });
   await sleep(800);
   await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
-  const banner = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: b.width, height: b.height, scale: 1 } });
+  const banner = await send('Page.captureScreenshot', {
+    format: 'png',
+    clip: { x: 0, y: 0, width: b.width, height: b.height, scale: 1 },
+  });
   fs.writeFileSync(path.join(IMAGES, b.file), Buffer.from(banner.result.data, 'base64'));
   console.log(`✅ ${b.file} (${b.width * b.scale} x ${b.height * b.scale})`);
 }

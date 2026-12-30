@@ -2,7 +2,9 @@ import { contexteStats, thinContexte, usefulContext } from '@/lib/contexte';
 
 describe('usefulContext', () => {
   it('retire la phrase qui nomme le document, sans couper « p. 8 »', () => {
-    expect(usefulContext('Programme présidentiel 2022, p. 8. Concerne aussi la fibre.')).toBe('Concerne aussi la fibre.');
+    expect(usefulContext('Programme présidentiel 2022, p. 8. Concerne aussi la fibre.')).toBe(
+      'Concerne aussi la fibre.',
+    );
     expect(usefulContext('Programme, chap. 9, p. 73.')).toBe('');
   });
 

@@ -27,7 +27,8 @@ export function LegalPage({
         accessibilityRole="button"
         accessibilityLabel="Retour"
         hitSlop={8}
-        style={styles.back}>
+        style={styles.back}
+      >
         <Ionicons name="chevron-back" size={26} color={Colors.ink} />
       </Pressable>
       <ScreenHeader title={title} note={note} />
@@ -44,7 +45,12 @@ export function LegalPage({
         </View>
       ))}
       {action && (
-        <Pressable onPress={() => Linking.openURL(action.url)} accessibilityRole="link" hitSlop={8} style={styles.action}>
+        <Pressable
+          onPress={() => Linking.openURL(action.url)}
+          accessibilityRole="link"
+          hitSlop={8}
+          style={styles.action}
+        >
           <Text style={[Type.labelStrong, styles.link]}>{action.label}</Text>
         </Pressable>
       )}

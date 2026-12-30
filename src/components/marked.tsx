@@ -23,7 +23,9 @@ function waveOf(children: React.ReactNode): number {
 
 // Web : trait bas ondulé par portions (global.css, [data-marked]) ; natif : fond de ligne.
 function markProps(marker: MarkerId, wave: number) {
-  return Platform.OS === 'web' ? ({ dataSet: { marked: marker, wave } } as object) : { style: { backgroundColor: Markers[marker].soft } };
+  return Platform.OS === 'web'
+    ? ({ dataSet: { marked: marker, wave } } as object)
+    : { style: { backgroundColor: Markers[marker].soft } };
 }
 
 // Trait de surligneur ligne par ligne : réservé aux éléments votés.

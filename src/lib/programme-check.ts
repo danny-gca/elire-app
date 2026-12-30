@@ -9,5 +9,8 @@ interface CandidatInput {
 export function programmeReminders(candidats: readonly CandidatInput[], today: string): string[] {
   return candidats
     .filter((c) => c.programme.annonce && c.programme.annonce.date <= today)
-    .map((c) => `candidats.json ${c.id} : programme annoncé pour le ${c.programme.annonce!.date}, le relire et mettre à jour programme (puis retirer annonce)`);
+    .map(
+      (c) =>
+        `candidats.json ${c.id} : programme annoncé pour le ${c.programme.annonce!.date}, le relire et mettre à jour programme (puis retirer annonce)`,
+    );
 }

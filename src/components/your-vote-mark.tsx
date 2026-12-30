@@ -6,7 +6,9 @@ import { loiChoice, voteChoice } from '@/constants/votes';
 import type { LoiVoteValue, VoteValue } from '@/lib/scoring';
 import { useMarkOf } from '@/store/votes-store';
 
-type YourVoteMarkProps = { id: string; /** Surligneur imposé (exemples de l'onboarding). */ marker?: MarkerId } & ({ vote: VoteValue; loiVote?: never } | { loiVote: LoiVoteValue; vote?: never });
+type YourVoteMarkProps = { id: string; /** Surligneur imposé (exemples de l'onboarding). */ marker?: MarkerId } & (
+  { vote: VoteValue; loiVote?: never } | { loiVote: LoiVoteValue; vote?: never }
+);
 
 // Votre vote dans l'angle d'une ligne : la valeur passée au surligneur, comme un mot marqué à la main.
 export function YourVoteMark({ id, vote, loiVote, marker: forced }: YourVoteMarkProps) {
@@ -16,7 +18,11 @@ export function YourVoteMark({ id, vote, loiVote, marker: forced }: YourVoteMark
   return (
     <View style={styles.root} accessible accessibilityLabel={`Votre vote : ${label ?? ''}`}>
       <View style={[styles.band, { backgroundColor: Markers[marker].soft }]}>
-        {loiVote !== undefined ? <LoiVoteTag value={loiVote} style={Type.bodyStrong} /> : <VoteTag value={vote!} style={Type.bodyStrong} />}
+        {loiVote !== undefined ? (
+          <LoiVoteTag value={loiVote} style={Type.bodyStrong} />
+        ) : (
+          <VoteTag value={vote!} style={Type.bodyStrong} />
+        )}
       </View>
     </View>
   );

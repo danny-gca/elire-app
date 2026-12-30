@@ -17,7 +17,11 @@ export interface Doublon {
 }
 
 /** Paires de questions au-dessus du seuil, de la plus proche à la moins proche, hors paires relues et gardées (`distinctes`). */
-export function closeQuestions(items: readonly QuestionInput[], distinctes: readonly [string, string][] = [], seuil = SEUIL_DOUBLON): Doublon[] {
+export function closeQuestions(
+  items: readonly QuestionInput[],
+  distinctes: readonly [string, string][] = [],
+  seuil = SEUIL_DOUBLON,
+): Doublon[] {
   const words = items.map((i) => normalize(i.text));
   // Rareté de chaque racine : un mot présent partout ne rapproche rien.
   const df = new Map<string, number>();

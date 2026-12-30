@@ -22,7 +22,9 @@ const dataset = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'datas
 const TUTOS = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'constants', 'tutos.json'), 'utf8'));
 
 if (!fs.existsSync(path.join(DIST, 'index.html'))) {
-  console.error('Export web introuvable : npx expo export --platform web --output-dir <dossier>, puis passer ce dossier.');
+  console.error(
+    'Export web introuvable : npx expo export --platform web --output-dir <dossier>, puis passer ce dossier.',
+  );
   process.exit(1);
 }
 
@@ -69,8 +71,16 @@ for (let round = 0; voted.length < 93; round++) {
     }
   }
 }
-voted.push(...dataset.enjeux.map((e) => e.id).filter((id) => id !== NEXT_PROPOSITION).slice(0, 5));
-const votedLois = dataset.lois.map((l) => l.id).filter((id) => id !== NEXT_LOI).slice(0, 5);
+voted.push(
+  ...dataset.enjeux
+    .map((e) => e.id)
+    .filter((id) => id !== NEXT_PROPOSITION)
+    .slice(0, 5),
+);
+const votedLois = dataset.lois
+  .map((l) => l.id)
+  .filter((id) => id !== NEXT_LOI)
+  .slice(0, 5);
 const votes = Object.fromEntries(voted.map((id, i) => [id, VALUES[i % VALUES.length]]));
 const loiVotes = Object.fromEntries(votedLois.map((id, i) => [id, LOI_VALUES[i % LOI_VALUES.length]]));
 const rest = [...solo.map((p) => p.id), ...dataset.enjeux.map((e) => e.id), ...dataset.lois.map((l) => l.id)].filter(
@@ -91,24 +101,87 @@ const state = (first, onboarded, marker) =>
     version: 4,
   });
 // Toutes les astuces déjà vues : aucune ne couvre les captures.
-const tutos = JSON.stringify({ state: { seen: (Array.isArray(TUTOS) ? TUTOS : Object.values(TUTOS)[0]).map((t) => t.id), queue: [] }, version: 1 });
+const tutos = JSON.stringify({
+  state: { seen: (Array.isArray(TUTOS) ? TUTOS : Object.values(TUTOS)[0]).map((t) => t.id), queue: [] },
+  version: 1,
+});
 
 // first : la question à l'écran ; title et sub : l'encart Astuce des versions Apple ; icon : code Ionicons (glyphmaps/Ionicons.json).
 const SHOTS = [
   // La présentation n'apparaît qu'au bout de son fondu : capturée avec les animations.
-  { name: '1-presentation', route: '/onboarding', first: NEXT_PROPOSITION, onboarding: true, motion: true, title: 'Faites-vous votre avis.', sub: 'Sans savoir qui parle.', icon: 61889 },
-  { name: '2-voter', route: '/', first: NEXT_PROPOSITION, open: 'Contexte', title: 'Jugez la mesure, pas l’auteur.', sub: 'Son nom reste masqué.', icon: 62184 },
-  { name: '3-scrutin', route: '/', first: NEXT_LOI, open: 'Précisions', title: 'Votez comme au Parlement.', sub: 'Comparez-vous aux vrais votes des élus.', icon: 62390 },
-  { name: '4-classement', route: '/cahier', first: NEXT_PROPOSITION, title: 'De qui êtes-vous proche ?', sub: 'Le classement s’affine à chaque avis.', icon: 62693 },
-  { name: '5-lois', route: '/lois', first: NEXT_PROPOSITION, title: 'Retrouvez chaque scrutin.', sub: 'Et la position de chaque candidat.', icon: 62132 },
-  { name: '6-explorer', route: '/explore', first: NEXT_PROPOSITION, title: 'Explorez par thème.', sub: 'Chaque proposition avec sa source.', icon: 62084 },
-  { name: '7-thematique', route: '/theme/economie', first: NEXT_PROPOSITION, title: 'Tout est sourcé.', sub: 'Un document précis derrière chaque mesure.', icon: 62393 },
+  {
+    name: '1-presentation',
+    route: '/onboarding',
+    first: NEXT_PROPOSITION,
+    onboarding: true,
+    motion: true,
+    title: 'Faites-vous votre avis.',
+    sub: 'Sans savoir qui parle.',
+    icon: 61889,
+  },
+  {
+    name: '2-voter',
+    route: '/',
+    first: NEXT_PROPOSITION,
+    open: 'Contexte',
+    title: 'Jugez la mesure, pas l’auteur.',
+    sub: 'Son nom reste masqué.',
+    icon: 62184,
+  },
+  {
+    name: '3-scrutin',
+    route: '/',
+    first: NEXT_LOI,
+    open: 'Précisions',
+    title: 'Votez comme au Parlement.',
+    sub: 'Comparez-vous aux vrais votes des élus.',
+    icon: 62390,
+  },
+  {
+    name: '4-classement',
+    route: '/cahier',
+    first: NEXT_PROPOSITION,
+    title: 'De qui êtes-vous proche ?',
+    sub: 'Le classement s’affine à chaque avis.',
+    icon: 62693,
+  },
+  {
+    name: '5-lois',
+    route: '/lois',
+    first: NEXT_PROPOSITION,
+    title: 'Retrouvez chaque scrutin.',
+    sub: 'Et la position de chaque candidat.',
+    icon: 62132,
+  },
+  {
+    name: '6-explorer',
+    route: '/explore',
+    first: NEXT_PROPOSITION,
+    title: 'Explorez par thème.',
+    sub: 'Chaque proposition avec sa source.',
+    icon: 62084,
+  },
+  {
+    name: '7-thematique',
+    route: '/theme/economie',
+    first: NEXT_PROPOSITION,
+    title: 'Tout est sourcé.',
+    sub: 'Un document précis derrière chaque mesure.',
+    icon: 62393,
+  },
 ];
 
 // Neutralité : aucun candidat ni parti reconnaissable sur une capture. Noms et partis deviennent « Candidat A », « Parti A »,
 // les photos des initiales neutres, les anneaux et liserés aux couleurs des partis passent en gris.
 const ANON = {
-  cands: dataset.candidats.map((c, i) => ({ id: c.id, nom: c.nom, initiales: c.avatar, parti: c.parti, couleur: c.couleurParti, lettre: String.fromCharCode(65 + i) })),
+  cands: dataset.candidats.map((c, i) => ({
+    id: c.id,
+    nom: c.nom,
+    initiales: c.avatar,
+    parti: c.parti,
+    couleur: c.couleurParti,
+    lettre: String.fromCharCode(65 + i),
+  })),
   grey: '#C9CED3',
 };
 // Exécutée dans la page (call), avec ANON en argument.
@@ -143,11 +216,25 @@ function anonymize(anon) {
     const size = Math.min(r.width, r.height);
     const letter = document.createElement('div');
     letter.textContent = c.lettre;
-    letter.style.cssText = 'position:absolute;display:flex;align-items:center;justify-content:center;background:#E8EBED;color:#5B6168;border-radius:50%;font-weight:700;pointer-events:none'
-      + ';left:' + (r.left - hr.left - host.clientLeft + (r.width - size) / 2) + 'px;top:' + (r.top - hr.top - host.clientTop + (r.height - size) / 2) + 'px;width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.36) + 'px';
+    letter.style.cssText =
+      'position:absolute;display:flex;align-items:center;justify-content:center;background:#E8EBED;color:#5B6168;border-radius:50%;font-weight:700;pointer-events:none' +
+      ';left:' +
+      (r.left - hr.left - host.clientLeft + (r.width - size) / 2) +
+      'px;top:' +
+      (r.top - hr.top - host.clientTop + (r.height - size) / 2) +
+      'px;width:' +
+      size +
+      'px;height:' +
+      size +
+      'px;font-size:' +
+      Math.round(size * 0.36) +
+      'px';
     host.appendChild(letter);
   }
-  const hex = (h) => { const n = parseInt(h.slice(1), 16); return 'rgb(' + (n >> 16) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ')'; };
+  const hex = (h) => {
+    const n = parseInt(h.slice(1), 16);
+    return 'rgb(' + (n >> 16) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255) + ')';
+  };
   const party = new Set(anon.cands.map((c) => hex(c.couleur)));
   for (const el of document.querySelectorAll('*')) {
     const cs = getComputedStyle(el);
@@ -167,12 +254,22 @@ function openTab(label) {
         if (el.scrollTop > 0 && getComputedStyle(el).overflowY !== 'visible') el.scrollTop = 0;
       });
       resolve(!!tab);
-    }, 400)
+    }, 400),
   );
 }
 
 // Serveur de l'export, sous le même chemin que sur GitHub Pages ; une route sans extension sert sa page .html (ou [id].html).
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json', '.ico': 'image/x-icon', '.m4a': 'audio/mp4', '.webp': 'image/webp' };
+const TYPES = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.png': 'image/png',
+  '.ttf': 'font/ttf',
+  '.json': 'application/json',
+  '.ico': 'image/x-icon',
+  '.m4a': 'audio/mp4',
+  '.webp': 'image/webp',
+};
 function resolve(urlPath) {
   const rel = decodeURIComponent(urlPath.replace(BASE, '').split('?')[0]).replace(/^\/+/, '');
   const candidates = [rel, `${rel}.html`, path.join(rel, 'index.html'), path.join(path.dirname(rel), '[id].html')];
@@ -196,12 +293,27 @@ await new Promise((r) => server.listen(PORT, r));
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-'));
 const RAW = fs.mkdtempSync(path.join(os.tmpdir(), 'shots-raw-'));
-const chrome = spawn('google-chrome', ['--headless=new', `--remote-debugging-port=${CHROME_PORT}`, '--no-first-run', '--hide-scrollbars', '--mute-audio', '--allow-file-access-from-files', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(
+  'google-chrome',
+  [
+    '--headless=new',
+    `--remote-debugging-port=${CHROME_PORT}`,
+    '--no-first-run',
+    '--hide-scrollbars',
+    '--mute-audio',
+    '--allow-file-access-from-files',
+    `--user-data-dir=${profile}`,
+    'about:blank',
+  ],
+  { stdio: 'ignore' },
+);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let url;
 for (let i = 0; i < 50 && !url; i++) {
   try {
-    url = (await (await fetch(`http://127.0.0.1:${CHROME_PORT}/json`)).json()).find((t) => t.type === 'page')?.webSocketDebuggerUrl;
+    url = (await (await fetch(`http://127.0.0.1:${CHROME_PORT}/json`)).json()).find(
+      (t) => t.type === 'page',
+    )?.webSocketDebuggerUrl;
   } catch {}
   await sleep(200);
 }
@@ -215,16 +327,29 @@ ws.onmessage = (e) => {
     pending.get(m.id)(m);
   }
 };
-const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+const send = (method, params = {}) =>
+  new Promise((r) => {
+    const i = ++id;
+    pending.set(i, r);
+    ws.send(JSON.stringify({ id: i, method, params }));
+  });
 // Exécute fn dans la page, les arguments passés par CDP : aucun code construit par concaténation.
 const call = async (fn, ...args) => {
   const page = await send('Runtime.evaluate', { expression: 'window' });
-  const res = await send('Runtime.callFunctionOn', { objectId: page.result.result.objectId, functionDeclaration: fn.toString(), arguments: args.map((value) => ({ value })), awaitPromise: true, returnByValue: true });
+  const res = await send('Runtime.callFunctionOn', {
+    objectId: page.result.result.objectId,
+    functionDeclaration: fn.toString(),
+    arguments: args.map((value) => ({ value })),
+    awaitPromise: true,
+    returnByValue: true,
+  });
   return res.result.result.value;
 };
 const origin = `http://127.0.0.1:${PORT}${BASE}`;
 const goto = async (route, motion = false) => {
-  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: motion ? 'no-preference' : 'reduce' }] });
+  await send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: motion ? 'no-preference' : 'reduce' }],
+  });
   await send('Page.navigate', { url: `${origin}${route}` });
   await sleep(motion ? 3500 : 2500);
   await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
@@ -236,12 +361,25 @@ await send('Runtime.enable');
 for (const device of DEVICES) {
   const dir = path.join(device.store === 'apple' ? RAW : OUT, device.store, device.dir);
   fs.mkdirSync(dir, { recursive: true });
-  await send('Emulation.setDeviceMetricsOverride', { width: device.width, height: device.height, deviceScaleFactor: device.scale, mobile: device.mobile });
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: device.width,
+    height: device.height,
+    deviceScaleFactor: device.scale,
+    mobile: device.mobile,
+  });
   await send('Emulation.setTouchEmulationEnabled', { enabled: device.mobile });
   for (const [i, shot] of SHOTS.entries()) {
     const votes = state(shot.first, !shot.onboarding, markerOf(i)[0]);
     await goto('/mentions-legales');
-    await call((v, t) => { localStorage.clear(); localStorage.setItem('elire-votes', v); localStorage.setItem('elire-tutos', t); }, votes, tutos);
+    await call(
+      (v, t) => {
+        localStorage.clear();
+        localStorage.setItem('elire-votes', v);
+        localStorage.setItem('elire-tutos', t);
+      },
+      votes,
+      tutos,
+    );
     await goto(shot.route, shot.motion);
     if (shot.open && device.width >= WIDE) {
       await call(openTab, shot.open);
@@ -263,11 +401,27 @@ async function frame(device, dir) {
   const out = path.join(OUT, 'apple', device.dir);
   fs.mkdirSync(out, { recursive: true });
   for (const [i, shot] of SHOTS.entries()) {
-    const params = new URLSearchParams({ w: device.width, h: device.height, title: shot.title, sub: shot.sub, icon: shot.icon, marker: markerOf(i)[1] });
+    const params = new URLSearchParams({
+      w: device.width,
+      h: device.height,
+      title: shot.title,
+      sub: shot.sub,
+      icon: shot.icon,
+      marker: markerOf(i)[1],
+    });
     const shotUrl = pathToFileURL(path.join(dir, `${shot.name}.png`)).href;
     await send('Page.navigate', { url: `${pathToFileURL(FRAME).href}?${params}` });
     await sleep(500);
-    const [width, height] = await call((url) => window.frameReady.then(() => window.setShot(url)).then(() => { const t = document.querySelector('.tip'); return [t.offsetWidth, t.offsetHeight]; }), shotUrl);
+    const [width, height] = await call(
+      (url) =>
+        window.frameReady
+          .then(() => window.setShot(url))
+          .then(() => {
+            const t = document.querySelector('.tip');
+            return [t.offsetWidth, t.offsetHeight];
+          }),
+      shotUrl,
+    );
     // Hasard rejoué à l'identique : le même gribouillis d'une génération à l'autre.
     let seed = i + 1;
     const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -299,7 +453,18 @@ fs.rmSync(RAW, { recursive: true, force: true });
 
 function updateSite(dir) {
   const source = path.join(RAW, 'apple', 'iphone-6.9', '6-explorer.png');
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', source, '-vf', 'scale=780:-1:flags=lanczos,crop=780:1200:0:0', '-quality', '82', path.join(dir, 'explorer.webp')]);
+  execFileSync('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    '-i',
+    source,
+    '-vf',
+    'scale=780:-1:flags=lanczos,crop=780:1200:0:0',
+    '-quality',
+    '82',
+    path.join(dir, 'explorer.webp'),
+  ]);
   const today = new Date().toISOString();
   const prompt = `Capture d'écran réelle de l'app ÉLIRE (écran Explorer), reprise de la capture brute iPhone 6,9 de scripts/build-screenshots.mjs de danny-gca/elire-app (export web Expo, 440x956 à 3x, Chrome headless, scripts/build-screenshots.mjs) le ${today.slice(0, 10)}, ramenée à 780 px de large, recadrée en 780x1200 et convertie en WebP qualité 82 avec ffmpeg. Aucune génération d'image.`;
   fs.writeFileSync(path.join(dir, 'explorer.webp.json'), `${JSON.stringify({ prompt, createdAt: today }, null, 2)}\n`);

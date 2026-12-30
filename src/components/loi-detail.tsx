@@ -38,9 +38,10 @@ export function LoiDetail({ loi, candidatId, anonymous = false, underVote = fals
   const entries = useMemo(
     () =>
       fisherYates(Object.entries(loi.votes)).sort(
-        ([a, va], [b, vb]) => Number(b === candidatId) - Number(a === candidatId) || ORDER[va.position] - ORDER[vb.position]
+        ([a, va], [b, vb]) =>
+          Number(b === candidatId) - Number(a === candidatId) || ORDER[va.position] - ORDER[vb.position],
       ),
-    [loi, candidatId]
+    [loi, candidatId],
   );
 
   return (

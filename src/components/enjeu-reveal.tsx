@@ -55,7 +55,9 @@ export function EnjeuReveal({
         const content = (
           <View style={styles.text}>
             <View style={styles.head}>
-              <Text style={[Type.label, styles.muted, styles.flex]}>Une mesure · {TYPE_SOURCE_LABELS[p.typeSource]}</Text>
+              <Text style={[Type.label, styles.muted, styles.flex]}>
+                Une mesure · {TYPE_SOURCE_LABELS[p.typeSource]}
+              </Text>
               <PositionMark label={mark} />
             </View>
             <View style={styles.head}>
@@ -71,7 +73,8 @@ export function EnjeuReveal({
             accessibilityRole="button"
             accessibilityLabel={`${p.titre}, ${mark}`}
             accessibilityHint="Ouvre la fiche de la mesure, sans son auteur"
-            style={({ pressed }) => [styles.row, styles.openable, pressed && styles.pressed]}>
+            style={({ pressed }) => [styles.row, styles.openable, pressed && styles.pressed]}
+          >
             {content}
           </Pressable>
         ) : (

@@ -13,7 +13,7 @@ interface SujetInput {
 export function sujetGaps(s: SujetInput, today: string): string[] {
   const gaps: string[] = [];
   if (!/\b(19|20)\d{2}\b/.test(s.aujourdhui)) {
-    gaps.push('« Aujourd\'hui » sans année : un fait daté attendu');
+    gaps.push("« Aujourd'hui » sans année : un fait daté attendu");
   }
   if (s.liens.length === 0) {
     gaps.push('aucune source (liens)');

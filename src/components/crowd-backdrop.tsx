@@ -1,7 +1,16 @@
 import { useIsFocused } from 'expo-router';
 import { memo, useEffect, useMemo } from 'react';
 import { StyleSheet, useWindowDimensions } from 'react-native';
-import Animated, { Easing, FadeOut, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeOut,
+  useAnimatedProps,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import { Colors } from '@/constants/theme';
@@ -96,8 +105,20 @@ function plan(width: number, height: number): Row[] {
 }
 
 // Un rang apparaît quand la vague venue de la tribune l'atteint.
-function CrowdRow({ row, index, count, reveal }: { row: Row; index: number; count: number; reveal: SharedValue<number> }) {
-  const animatedProps = useAnimatedProps(() => ({ opacity: Math.min(1, Math.max(0, reveal.value * (count + 2) - index)) }));
+function CrowdRow({
+  row,
+  index,
+  count,
+  reveal,
+}: {
+  row: Row;
+  index: number;
+  count: number;
+  reveal: SharedValue<number>;
+}) {
+  const animatedProps = useAnimatedProps(() => ({
+    opacity: Math.min(1, Math.max(0, reveal.value * (count + 2) - index)),
+  }));
   return (
     <AnimatedG animatedProps={animatedProps}>
       <Path d={row.desks} stroke="url(#crowd)" strokeWidth={1.5} strokeLinecap="round" fill="none" />
@@ -135,7 +156,8 @@ export const CrowdBackdrop = memo(function CrowdBackdrop({ quiet = false }: { qu
       pointerEvents="none"
       style={StyleSheet.absoluteFill}
       accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants">
+      importantForAccessibility="no-hide-descendants"
+    >
       {/* Android : fondus en texture. iOS compose déjà l'opacité seul ; rastérisée, la salle y assombrissait le fond. */}
       <Animated.View style={[StyleSheet.absoluteFill, levelStyle]} renderToHardwareTextureAndroid>
         <Svg width={size.width} height={size.height}>

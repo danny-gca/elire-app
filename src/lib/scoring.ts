@@ -76,9 +76,11 @@ export function scoreCandidat(
   candidat: Candidat,
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
-  ballot: LoiBallot = { lois: [], votes: {} }
+  ballot: LoiBallot = { lois: [], votes: {} },
 ): CandidateScore {
-  const voted = propositions.filter((p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE);
+  const voted = propositions.filter(
+    (p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE,
+  );
   const propSum = voted.reduce((acc, p) => acc + votes[p.id], 0);
   const propMax = voted.length * 2;
 
@@ -133,11 +135,15 @@ export function scoreDetail(
   candidat: Candidat,
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
-  ballot: LoiBallot = { lois: [], votes: {} }
+  ballot: LoiBallot = { lois: [], votes: {} },
 ): ScoreDetail {
-  const voted = propositions.filter((p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE);
+  const voted = propositions.filter(
+    (p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE,
+  );
   const values: VoteValue[] = [2, 1, -1, -2];
-  const propRows = values.map((value) => ({ value, count: voted.filter((p) => votes[p.id] === value).length })).filter((r) => r.count > 0);
+  const propRows = values
+    .map((value) => ({ value, count: voted.filter((p) => votes[p.id] === value).length }))
+    .filter((r) => r.count > 0);
   const propSum = propRows.reduce((acc, r) => acc + r.value * r.count, 0);
   const propMax = voted.length * 2;
 
@@ -179,7 +185,7 @@ export function computeScores(
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
   tieOrder: ReadonlyMap<string, number> = new Map(),
-  ballot?: LoiBallot
+  ballot?: LoiBallot,
 ): CandidateScore[] {
   const group = (s: CandidateScore) => (s.ranked ? 0 : s.score !== null ? 1 : 2);
   const tie = (s: CandidateScore) => tieOrder.get(s.candidat.id) ?? 0;

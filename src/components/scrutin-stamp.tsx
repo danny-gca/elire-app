@@ -1,6 +1,13 @@
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
-import Animated, { Easing, interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  interpolate,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Colors } from '@/constants/theme';
@@ -49,7 +56,12 @@ export function ScrutinStamp({ left }: { left: number }) {
     return null;
   }
   return (
-    <Animated.View pointerEvents="none" style={[styles.stamp, { left }, style]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.stamp, { left }, style]}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
       <Svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
         {/* Poignée, col, socle, puis le caoutchouc encré. */}
         <Circle cx={28} cy={11} r={8} fill={Colors.sheet} stroke={Colors.ink} strokeWidth={2.5} />

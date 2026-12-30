@@ -20,13 +20,46 @@ interface ButtonProps {
 }
 
 const VARIANTS: Record<Variant, { bg: string; pressedBg: string; fg: string; border: string; countdown: string }> = {
-  primary: { bg: Colors.ink, pressedBg: Colors.inkSoft, fg: Colors.sheet, border: Colors.ink, countdown: Colors.graphite },
-  secondary: { bg: Colors.sheet, pressedBg: Colors.pressed, fg: Colors.ink, border: Colors.rule, countdown: Colors.ruleSoft },
-  quiet: { bg: 'transparent', pressedBg: Colors.pressed, fg: Colors.ink, border: 'transparent', countdown: Colors.ruleSoft },
-  danger: { bg: Colors.negativeSoft, pressedBg: Colors.negativePressed, fg: Colors.negative, border: Colors.negative, countdown: Colors.negativePressed },
+  primary: {
+    bg: Colors.ink,
+    pressedBg: Colors.inkSoft,
+    fg: Colors.sheet,
+    border: Colors.ink,
+    countdown: Colors.graphite,
+  },
+  secondary: {
+    bg: Colors.sheet,
+    pressedBg: Colors.pressed,
+    fg: Colors.ink,
+    border: Colors.rule,
+    countdown: Colors.ruleSoft,
+  },
+  quiet: {
+    bg: 'transparent',
+    pressedBg: Colors.pressed,
+    fg: Colors.ink,
+    border: 'transparent',
+    countdown: Colors.ruleSoft,
+  },
+  danger: {
+    bg: Colors.negativeSoft,
+    pressedBg: Colors.negativePressed,
+    fg: Colors.negative,
+    border: Colors.negative,
+    countdown: Colors.negativePressed,
+  },
 };
 
-export function Button({ label, onPress, variant = 'secondary', icon, disabled, accessibilityHint, style, countdown }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  variant = 'secondary',
+  icon,
+  disabled,
+  accessibilityHint,
+  style,
+  countdown,
+}: ButtonProps) {
   const v = VARIANTS[variant];
   return (
     <Pressable
@@ -41,7 +74,8 @@ export function Button({ label, onPress, variant = 'secondary', icon, disabled, 
         countdown && styles.clip,
         { backgroundColor: pressed ? v.pressedBg : v.bg, borderColor: v.border, opacity: disabled ? 0.45 : 1 },
         style,
-      ]}>
+      ]}
+    >
       {countdown && <CountdownFill remaining={countdown} color={v.countdown} />}
       {icon && <Ionicons name={icon} size={18} color={v.fg} />}
       <Text style={[Type.bodyStrong, { color: v.fg }]}>{label}</Text>

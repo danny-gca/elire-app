@@ -51,7 +51,13 @@ export function contexteStats(items: readonly ContexteInput[]): ContexteStat[] {
   }
   return items.map((i, n) => {
     const m = medians.get(i.kind) || 1;
-    return { ref: i.ref, kind: i.kind, precisions: lengths[n], sujet: i.sujet?.length ?? 0, part: Math.round((lengths[n] / m) * 100) };
+    return {
+      ref: i.ref,
+      kind: i.kind,
+      precisions: lengths[n],
+      sujet: i.sujet?.length ?? 0,
+      part: Math.round((lengths[n] / m) * 100),
+    };
   });
 }
 

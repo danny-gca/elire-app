@@ -72,7 +72,22 @@ function encode(name, samples, rate, level, filter, bitrate = '64k') {
   const wav = path.join(os.tmpdir(), `elire-${path.basename(name)}.wav`);
   fs.writeFileSync(wav, pcm);
   const out = path.join(DIR, `${name}.m4a`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', wav, '-af', filter, '-ar', '44100', '-c:a', 'aac', '-b:a', bitrate, out]);
+  execFileSync('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    '-i',
+    wav,
+    '-af',
+    filter,
+    '-ar',
+    '44100',
+    '-c:a',
+    'aac',
+    '-b:a',
+    bitrate,
+    out,
+  ]);
   fs.rmSync(wav);
   console.log(`✅ ${name} (${(fs.statSync(out).size / 1024).toFixed(1)} Ko)`);
 }
@@ -192,13 +207,30 @@ function syllable({ onset, vowel }, len, amp, p0, p1) {
     if (k.burst) {
       // Occlusion (une sourde vibration pour les voisées), explosion, puis souffle pour les sourdes.
       segs.push({ shape, dur: between(0.03, 0.055), av: k.voiced ? 0.1 : 0, p0, p1: p0 });
-      segs.push({ shape, dur: between(0.007, 0.012), av: k.voiced ? 0.25 : 0, an: 0.5 * amp, burst: k.burst * between(0.85, 1.15), p0, p1: p0 });
+      segs.push({
+        shape,
+        dur: between(0.007, 0.012),
+        av: k.voiced ? 0.25 : 0,
+        an: 0.5 * amp,
+        burst: k.burst * between(0.85, 1.15),
+        p0,
+        p1: p0,
+      });
       if (k.asp) {
         segs.push({ shape, dur: k.asp * between(0.7, 1.3), av: 0, an: 0.18, burst: 1500, p0, p1: p0 });
       }
     } else if (k.fric) {
       // Friction continue entre les lèvres et les dents, voisée pour v.
-      segs.push({ shape, dur: between(0.06, 0.09), av: k.voiced ? 0.35 : 0, an: k.voiced ? 0.12 : 0.22, burst: k.fric, steady: true, p0, p1: p0 });
+      segs.push({
+        shape,
+        dur: between(0.06, 0.09),
+        av: k.voiced ? 0.35 : 0,
+        an: k.voiced ? 0.12 : 0.22,
+        burst: k.fric,
+        steady: true,
+        p0,
+        p1: p0,
+      });
     } else {
       segs.push({ shape, dur: between(0.045, 0.075), av: k.nasal ? 0.45 : 0.7, p0, p1: p0 });
     }
@@ -311,7 +343,12 @@ function render(segs, p) {
       // Voix douce : glotte plus ouverte, plus de souffle ; voix forte : fermeture nette, plus d'aigus.
       const open = 0.45 + 0.25 * (1 - Math.min(1, av)) + p.breath;
       const [tp, tn] = [open * 0.72, open * 0.28];
-      const flow = phase < tp ? 0.5 * (1 - Math.cos((Math.PI * phase) / tp)) : phase < tp + tn ? Math.cos((Math.PI * (phase - tp)) / (2 * tn)) : 0;
+      const flow =
+        phase < tp
+          ? 0.5 * (1 - Math.cos((Math.PI * phase) / tp))
+          : phase < tp + tn
+            ? Math.cos((Math.PI * (phase - tp)) / (2 * tn))
+            : 0;
       const glottis = ((flow - flowPrev) * RATE) / f0;
       flowPrev = flow;
       tilt += (0.18 + 0.35 * Math.min(1, av) * p.bright) * (glottis - tilt);
@@ -373,7 +410,14 @@ const person = (v, spread = 1) => {
 // Réverbération de salle (peignes de Schroeder) : les mots se fondent, il ne reste que la rumeur.
 function room(input) {
   const out = new Float32Array(input.length);
-  for (const [delay, gain] of [[1557, 0.55], [1617, 0.53], [1491, 0.56], [1422, 0.51], [1277, 0.5], [1356, 0.48]]) {
+  for (const [delay, gain] of [
+    [1557, 0.55],
+    [1617, 0.53],
+    [1491, 0.56],
+    [1422, 0.51],
+    [1277, 0.5],
+    [1356, 0.48],
+  ]) {
     const buf = new Float32Array(delay);
     let p = 0;
     for (let i = 0; i < input.length; i++) {
@@ -384,7 +428,10 @@ function room(input) {
     }
   }
   // Deux passe-tout en série diffusent l'écho : une salle, pas un tuyau métallique.
-  for (const [delay, gain] of [[278, 0.5], [220, 0.5]]) {
+  for (const [delay, gain] of [
+    [278, 0.5],
+    [220, 0.5],
+  ]) {
     const buf = new Float32Array(delay);
     let p = 0;
     for (let i = 0; i < out.length; i++) {
@@ -399,7 +446,9 @@ function room(input) {
 
 function voices() {
   fs.mkdirSync(path.join(DIR, 'voix'), { recursive: true });
-  VOICES.forEach((v, i) => encode(`voix/voix-${i + 1}`, speak(person(v, 0), 8 * RATE, [0.4, 0.7]), RATE, 0.8, 'highpass=f=80,lowpass=f=5000'));
+  VOICES.forEach((v, i) =>
+    encode(`voix/voix-${i + 1}`, speak(person(v, 0), 8 * RATE, [0.4, 0.7]), RATE, 0.8, 'highpass=f=80,lowpass=f=5000'),
+  );
 }
 
 function brouhaha() {
@@ -456,7 +505,18 @@ function woosh(name, duration, top, wseed) {
 
 for (const [name, graph] of Object.entries(SOUNDS)) {
   const out = path.join(DIR, `${name}.m4a`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-filter_complex', `${graph},aformat=channel_layouts=mono,aresample=44100`, '-c:a', 'aac', '-b:a', '64k', out]);
+  execFileSync('ffmpeg', [
+    '-y',
+    '-loglevel',
+    'error',
+    '-filter_complex',
+    `${graph},aformat=channel_layouts=mono,aresample=44100`,
+    '-c:a',
+    'aac',
+    '-b:a',
+    '64k',
+    out,
+  ]);
   console.log(`✅ ${name} (${(fs.statSync(out).size / 1024).toFixed(1)} Ko)`);
 }
 voices();

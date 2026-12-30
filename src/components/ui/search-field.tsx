@@ -28,7 +28,8 @@ export function SearchField({ value, onChangeText, placeholder }: SearchFieldPro
           onPress={() => onChangeText('')}
           hitSlop={12}
           accessibilityRole="button"
-          accessibilityLabel="Effacer la recherche">
+          accessibilityLabel="Effacer la recherche"
+        >
           <Ionicons name="close-circle" size={18} color={Colors.graphite} />
         </Pressable>
       )}

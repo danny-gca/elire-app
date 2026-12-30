@@ -37,7 +37,12 @@ export function MarkerPicker({
               accessibilityRole="radio"
               accessibilityLabel={`Surligneur ${Markers[id].label.toLowerCase()}`}
               accessibilityState={{ selected }}
-              style={({ pressed }) => [styles.swatch, selected && styles.swatchSelected, pressed && { backgroundColor: Colors.pressed }]}>
+              style={({ pressed }) => [
+                styles.swatch,
+                selected && styles.swatchSelected,
+                pressed && { backgroundColor: Colors.pressed },
+              ]}
+            >
               <View style={[styles.compactStroke, { backgroundColor: Markers[id].soft }]} />
             </Pressable>
           );
@@ -57,7 +62,12 @@ export function MarkerPicker({
             accessibilityRole="radio"
             accessibilityLabel={`Surligneur ${Markers[id].label.toLowerCase()}`}
             accessibilityState={{ selected }}
-            style={({ pressed }) => [styles.option, selected && styles.selected, pressed && { backgroundColor: Colors.pressed }]}>
+            style={({ pressed }) => [
+              styles.option,
+              selected && styles.selected,
+              pressed && { backgroundColor: Colors.pressed },
+            ]}
+          >
             <View style={[styles.stroke, { backgroundColor: Markers[id].soft }]} />
             <Text style={[selected ? Type.bodyStrong : Type.body, styles.ink]}>{Markers[id].label}</Text>
           </Pressable>

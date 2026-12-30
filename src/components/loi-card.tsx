@@ -33,10 +33,16 @@ export function LoiCard({ loi, candidatId, userVote, onPress }: LoiCardProps) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityHint="Voir les positions, votre vote et la source"
-      style={({ pressed }) => [styles.card, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.card, pressed && { backgroundColor: Colors.pressed }]}
+    >
       {/* Titre, et votre vote dans l'angle. */}
       <View style={styles.line}>
-        <Marked active={!!userVote} marker={marker} style={[Type.bodyStrong, styles.ink, styles.grow]} numberOfLines={3}>
+        <Marked
+          active={!!userVote}
+          marker={marker}
+          style={[Type.bodyStrong, styles.ink, styles.grow]}
+          numberOfLines={3}
+        >
           {loi.titre}
         </Marked>
         {userVote && <YourVoteMark id={loi.id} loiVote={userVote} />}
@@ -47,17 +53,23 @@ export function LoiCard({ loi, candidatId, userVote, onPress }: LoiCardProps) {
           <View style={[styles.focus, styles.grow]}>
             <Ionicons name={focusVote.typeVote === 'groupe_parti' ? 'people' : 'person'} size={14} color={Colors.ink} />
             <Text style={[Type.labelStrong, styles.ink, styles.grow]} numberOfLines={2}>
-              {candidat?.nom ?? ''} · <Text style={styles.muted}>{focusVote.typeVote === 'groupe_parti' ? 'vote de son groupe' : 'vote personnel'}</Text>
+              {candidat?.nom ?? ''} ·{' '}
+              <Text style={styles.muted}>
+                {focusVote.typeVote === 'groupe_parti' ? 'vote de son groupe' : 'vote personnel'}
+              </Text>
             </Text>
           </View>
           <PositionMark label={POSITION_LABELS[focusVote.position]} />
         </View>
       ) : (
-        <Text style={[Type.label, Numeric, styles.muted]}>{voters > 1 ? `${voters} candidats ont voté` : 'Un candidat a voté'}</Text>
+        <Text style={[Type.label, Numeric, styles.muted]}>
+          {voters > 1 ? `${voters} candidats ont voté` : 'Un candidat a voté'}
+        </Text>
       )}
       <View style={styles.line}>
         <Text style={[Type.label, Numeric, styles.muted, styles.grow]}>
-          {loi.ref} · <Text style={[Type.labelStrong, styles.ink]}>{STATUT_LABELS[loi.statut]}</Text> · {formatDate(loi.dateVote)}
+          {loi.ref} · <Text style={[Type.labelStrong, styles.ink]}>{STATUT_LABELS[loi.statut]}</Text> ·{' '}
+          {formatDate(loi.dateVote)}
         </Text>
         <Ionicons name="chevron-forward" size={16} color={Colors.graphite} />
       </View>

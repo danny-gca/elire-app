@@ -1,4 +1,13 @@
-import { frameSides, polyline, LOOP_PAD, loopPath, SCRIBBLE_WIDTH, scribblePath, strokePath, strokeShape } from '@/lib/stroke';
+import {
+  frameSides,
+  polyline,
+  LOOP_PAD,
+  loopPath,
+  SCRIBBLE_WIDTH,
+  scribblePath,
+  strokePath,
+  strokeShape,
+} from '@/lib/stroke';
 
 describe('strokeShape', () => {
   it('trace toujours de gauche à droite, à travers tout le bouton, sans sortir loin en hauteur', () => {
@@ -61,7 +70,10 @@ describe('scribblePath', () => {
   });
 
   it('penche ses montées : des diagonales, pas des verticales', () => {
-    const tips = [...scribblePath(320, 90, seeded(2027)).d.matchAll(/Q(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    const tips = [...scribblePath(320, 90, seeded(2027)).d.matchAll(/Q(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [
+      Number(m[1]),
+      Number(m[2]),
+    ]);
     for (let i = 0; i + 1 < tips.length; i += 2) {
       // Une pointe haute, puis la pointe basse suivante, nettement à gauche : la montée penchait.
       expect(tips[i][0] - tips[i + 1][0]).toBeGreaterThan(90 * 0.3 - 11 - 1);
@@ -70,9 +82,13 @@ describe('scribblePath', () => {
 });
 
 describe('loopPath', () => {
-  const points = (d: string) => d.split(/[ML]/).filter(Boolean).map((p) => p.trim().split(' ').map(Number));
+  const points = (d: string) =>
+    d
+      .split(/[ML]/)
+      .filter(Boolean)
+      .map((p) => p.trim().split(' ').map(Number));
 
-  it('part du message et entoure l\'élément sans toucher ses coins, en restant dans l\'écran', () => {
+  it("part du message et entoure l'élément sans toucher ses coins, en restant dans l'écran", () => {
     const box = { x: 16, y: 600, width: 358, height: 120 };
     for (let run = 0; run < 200; run++) {
       const { d, length } = loopPath([300, 180], box, { width: 390, height: 844 });
@@ -92,7 +108,7 @@ describe('loopPath', () => {
     }
   });
 
-  it('garde une marge autour d\'un petit élément', () => {
+  it("garde une marge autour d'un petit élément", () => {
     const box = { x: 180, y: 400, width: 40, height: 40 };
     const pts = points(loopPath([200, 100], box, { width: 390, height: 844 }).d).slice(17);
     const near = Math.min(...pts.map(([x, y]) => Math.hypot(x - 200, y - 420)));
@@ -115,13 +131,19 @@ describe('frameSides', () => {
 
   it('reste dans la marge de dessin (16 px) même sur une feuille très haute', () => {
     for (const random of [() => 0, () => 0.999, Math.random]) {
-      for (const [width, height] of [[343, 1400], [720, 2400], [80, 40]]) {
-        frameSides(width, height, random).flat().forEach(([x, y]) => {
-          expect(x).toBeGreaterThanOrEqual(-16);
-          expect(x).toBeLessThanOrEqual(width + 16);
-          expect(y).toBeGreaterThanOrEqual(-16);
-          expect(y).toBeLessThanOrEqual(height + 16);
-        });
+      for (const [width, height] of [
+        [343, 1400],
+        [720, 2400],
+        [80, 40],
+      ]) {
+        frameSides(width, height, random)
+          .flat()
+          .forEach(([x, y]) => {
+            expect(x).toBeGreaterThanOrEqual(-16);
+            expect(x).toBeLessThanOrEqual(width + 16);
+            expect(y).toBeGreaterThanOrEqual(-16);
+            expect(y).toBeLessThanOrEqual(height + 16);
+          });
       }
     }
   });
@@ -129,6 +151,12 @@ describe('frameSides', () => {
 
 describe('polyline', () => {
   it('écrit le tracé et mesure sa longueur', () => {
-    expect(polyline([[0, 0], [3, 4], [3, 10]])).toEqual({ d: 'M0.0 0.0L3.0 4.0L3.0 10.0', length: 11 });
+    expect(
+      polyline([
+        [0, 0],
+        [3, 4],
+        [3, 10],
+      ]),
+    ).toEqual({ d: 'M0.0 0.0L3.0 4.0L3.0 10.0', length: 11 });
   });
 });

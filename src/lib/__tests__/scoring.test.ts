@@ -1,4 +1,14 @@
-import { denseRanks, computeScores, loiPoints, reliabilityOf, scoreCandidat, scoreDetail, type CandidateScore, type LoiBallot, type VoteValue } from '@/lib/scoring';
+import {
+  denseRanks,
+  computeScores,
+  loiPoints,
+  reliabilityOf,
+  scoreCandidat,
+  scoreDetail,
+  type CandidateScore,
+  type LoiBallot,
+  type VoteValue,
+} from '@/lib/scoring';
 import { effectiveVotes } from '@/lib/enjeux';
 import type { Candidat, Loi, Proposition, VoteCandidatLoi } from '@/schemas/dataset';
 
@@ -58,7 +68,11 @@ describe('scoreCandidat', () => {
   });
 
   it('ne compte pas « Je ne sais pas », ni dans le score ni pour être classé', () => {
-    expect(scoreCandidat(candidat('a'), props, { a1: 0, a2: 0 })).toMatchObject({ score: null, totalVotes: 0, ranked: false });
+    expect(scoreCandidat(candidat('a'), props, { a1: 0, a2: 0 })).toMatchObject({
+      score: null,
+      totalVotes: 0,
+      ranked: false,
+    });
     expect(scoreCandidat(candidat('a'), props, { a1: 2, a2: 0 })).toMatchObject({ score: 100, ranked: false });
   });
 
@@ -70,27 +84,46 @@ describe('scoreCandidat', () => {
 
 describe('computeScores', () => {
   it('place les non évalués après les candidats notés, même négatifs', () => {
-    const result = computeScores([candidat('c'), candidat('a'), candidat('b')], props, { a1: -2, a2: -2, b1: 2, b2: 1 });
+    const result = computeScores([candidat('c'), candidat('a'), candidat('b')], props, {
+      a1: -2,
+      a2: -2,
+      b1: 2,
+      b2: 1,
+    });
     expect(result.map((s) => s.candidat.id)).toEqual(['b', 'a', 'c']);
   });
 
   it("départage les égalités par l'ordre fourni, pas par le nom", () => {
     const votes = { a1: 1, a2: 1, b1: 1, b2: 1 } as const;
-    const tie = new Map([['b', 0], ['a', 1]]);
-    expect(computeScores([candidat('a', 'Alpha'), candidat('b', 'Beta')], props, votes, tie).map((s) => s.candidat.id)).toEqual(['b', 'a']);
+    const tie = new Map([
+      ['b', 0],
+      ['a', 1],
+    ]);
+    expect(
+      computeScores([candidat('a', 'Alpha'), candidat('b', 'Beta')], props, votes, tie).map((s) => s.candidat.id),
+    ).toEqual(['b', 'a']);
   });
 
   it('à score égal, laisse le hasard décider, même face à un score plus fiable', () => {
     const more = [...props, prop('b3', 'b')];
     const votes = { a1: 2, a2: 2, b1: 2, b2: 2, b3: 2 } as const;
-    const tie = new Map([['a', 0], ['b', 1]]);
+    const tie = new Map([
+      ['a', 0],
+      ['b', 1],
+    ]);
     const scores = computeScores([candidat('a'), candidat('b')], more, votes, tie);
     expect(scores.map((s) => s.candidat.id)).toEqual(['a', 'b']);
     expect(denseRanks(scores)).toEqual([1, 1]);
   });
 
   it('donne le même rang aux scores égaux', () => {
-    const scores = computeScores([candidat('a'), candidat('b'), candidat('c')], props, { a1: 2, a2: 2, b1: 2, b2: 2, c1: -2 });
+    const scores = computeScores([candidat('a'), candidat('b'), candidat('c')], props, {
+      a1: 2,
+      a2: 2,
+      b1: 2,
+      b2: 2,
+      c1: -2,
+    });
     expect(denseRanks(scores)).toEqual([1, 1, 2]);
   });
 
@@ -113,7 +146,9 @@ const loi = (id: string, votes: Record<string, Pick<VoteCandidatLoi, 'position' 
   dateVote: '2024-01-01',
   statut: 'adoptee',
   sourceOfficielleUrl: 'https://exemple.fr/scrutin',
-  votes: Object.fromEntries(Object.entries(votes).map(([k, v]) => [k, { ...v, sourceUrl: 'https://exemple.fr/scrutin' }])),
+  votes: Object.fromEntries(
+    Object.entries(votes).map(([k, v]) => [k, { ...v, sourceUrl: 'https://exemple.fr/scrutin' }]),
+  ),
 });
 
 const lois = [
@@ -122,7 +157,7 @@ const lois = [
 ];
 
 describe('votes sur les lois', () => {
-  it('donne +2 à la même position, -2 à l\'inverse, 0 avec une abstention', () => {
+  it("donne +2 à la même position, -2 à l'inverse, 0 avec une abstention", () => {
     expect(loiPoints('pour', 'pour')).toBe(2);
     expect(loiPoints('contre', 'pour')).toBe(-2);
     expect(loiPoints('abstention', 'pour')).toBe(0);
@@ -182,14 +217,23 @@ describe('scoreDetail', () => {
       { c: 'c', votes: { c1: 2 } },
     ];
     for (const { c, votes, ballot } of cases) {
-      expect(scoreDetail(candidat(c), props, votes, ballot).score).toBe(scoreCandidat(candidat(c), props, votes, ballot).score);
+      expect(scoreDetail(candidat(c), props, votes, ballot).score).toBe(
+        scoreCandidat(candidat(c), props, votes, ballot).score,
+      );
     }
   });
 
   it('regroupe les notes et les scrutins par points', () => {
     const d = scoreDetail(candidat('a'), props, { a1: 2, a2: 2 }, { lois, votes: { l1: 'pour', l2: 'pour' } });
     expect(d.programme).toEqual({ rows: [{ value: 2, count: 2 }], sum: 4, max: 4 });
-    expect(d.parlement).toEqual({ rows: [{ points: 2, weight: 1, count: 1 }, { points: 0, weight: 1, count: 1 }], sum: 2, max: 4 });
+    expect(d.parlement).toEqual({
+      rows: [
+        { points: 2, weight: 1, count: 1 },
+        { points: 0, weight: 1, count: 1 },
+      ],
+      sum: 2,
+      max: 4,
+    });
     expect(d.share).toBe(0.5);
   });
 

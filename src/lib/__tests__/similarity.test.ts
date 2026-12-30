@@ -9,7 +9,11 @@ describe('similarité des propositions', () => {
   });
 
   it('vaut 1 pour deux textes identiques et 0 sans mot commun', () => {
-    const idf = new Map([['reacte', 1], ['nuclea', 1], ['eolien', 1]]);
+    const idf = new Map([
+      ['reacte', 1],
+      ['nuclea', 1],
+      ['eolien', 1],
+    ]);
     expect(cosine(['reacte', 'nuclea'], ['reacte', 'nuclea'], idf)).toBeCloseTo(1);
     expect(cosine(['reacte', 'nuclea'], ['eolien'], idf)).toBe(0);
   });

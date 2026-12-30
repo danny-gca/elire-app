@@ -118,7 +118,12 @@ export function ShareSheet({
     setStatus('shared');
     try {
       // Seule l'image affichée part.
-      const uri = await captureRef(Platform.OS === 'web' ? webCard.current! : cards.current[page]!, { format: 'png', width: SHARE_CARD.exportWidth, height: SHARE_CARD.exportHeight, result: 'tmpfile' });
+      const uri = await captureRef(Platform.OS === 'web' ? webCard.current! : cards.current[page]!, {
+        format: 'png',
+        width: SHARE_CARD.exportWidth,
+        height: SHARE_CARD.exportHeight,
+        result: 'tmpfile',
+      });
       const result = await shareImage(uri, shareText(mode, { answered, complete, scrutins, enjeux }, SITE_URL));
       setStatus(result);
       if (result === 'shared' || result === 'downloaded') {
@@ -140,7 +145,17 @@ export function ShareSheet({
         {/* html2canvas rogne une carte réduite par ses parents : sur le web, on capture cette copie en taille réelle, dans une boîte vide qui la cache. */}
         {Platform.OS === 'web' && (
           <View style={styles.webCapture} aria-hidden pointerEvents="none">
-            <ShareCard ref={webCard} mode={mode} scores={scores} answered={answered} marker={marker} complete={complete} themes={themes} scrutins={scrutins} enjeux={enjeux} />
+            <ShareCard
+              ref={webCard}
+              mode={mode}
+              scores={scores}
+              answered={answered}
+              marker={marker}
+              complete={complete}
+              themes={themes}
+              scrutins={scrutins}
+              enjeux={enjeux}
+            />
           </View>
         )}
         {tableWidth > 0 && (
@@ -157,14 +172,27 @@ export function ShareSheet({
             contentOffset={{ x: page * step, y: 0 }}
             style={[styles.pager, WEB_SNAP]}
             // La première et la dernière image se centrent aussi ; les voisines dépassent sur les côtés.
-            contentContainerStyle={[styles.pagerContent, { paddingHorizontal: (tableWidth - SHARE_CARD.width * fit) / 2 }]}>
+            contentContainerStyle={[
+              styles.pagerContent,
+              { paddingHorizontal: (tableWidth - SHARE_CARD.width * fit) / 2 },
+            ]}
+          >
             {MODES.map((m, i) => (
-              <Page key={m.mode} index={i} step={step} fit={fit} scrollX={scrollX} active={i === page} onPress={() => goTo(i)}>
+              <Page
+                key={m.mode}
+                index={i}
+                step={step}
+                fit={fit}
+                scrollX={scrollX}
+                active={i === page}
+                onPress={() => goTo(i)}
+              >
                 <View
                   style={styles.preview}
                   accessible
                   accessibilityLabel={`Aperçu de l'image ${i + 1} sur ${MODES.length} : ${m.label}`}
-                  aria-hidden={i !== page}>
+                  aria-hidden={i !== page}
+                >
                   <ShareCard
                     ref={(v) => {
                       cards.current[i] = v;
@@ -193,18 +221,29 @@ export function ShareSheet({
               accessibilityLabel={`Image ${i + 1} sur ${MODES.length} : ${m.label}`}
               accessibilityState={{ selected: i === page }}
               hitSlop={4}
-              style={styles.dotTarget}>
+              style={styles.dotTarget}
+            >
               <View style={[styles.dot, i === page && styles.dotActive]} />
             </Pressable>
           ))}
-          <Arrow icon="chevron-forward" label="Image suivante" disabled={page === MODES.length - 1} onPress={() => goTo(page + 1)} />
+          <Arrow
+            icon="chevron-forward"
+            label="Image suivante"
+            disabled={page === MODES.length - 1}
+            onPress={() => goTo(page + 1)}
+          />
         </View>
       </View>
       <View style={styles.caption}>
         <Text style={[Type.labelStrong, styles.ink]}>{MODES[page].label}</Text>
         <Text style={[Type.label, styles.muted]}>{captions[mode]}</Text>
       </View>
-      <Button label={busy ? 'Préparation…' : 'Partager l’image'} variant="primary" onPress={(e) => share(pointOf(e))} disabled={busy || empty} />
+      <Button
+        label={busy ? 'Préparation…' : 'Partager l’image'}
+        variant="primary"
+        onPress={(e) => share(pointOf(e))}
+        disabled={busy || empty}
+      />
       {STATUS[status] !== '' && (
         <Text style={[Type.label, styles.muted]} accessibilityLiveRegion="polite">
           {STATUS[status]}
@@ -250,14 +289,25 @@ function Page({
         style={[
           styles.fitted,
           { left: (width - SHARE_CARD.width) / 2, top: (height - SHARE_CARD.height) / 2, transform: [{ scale: fit }] },
-        ]}>
+        ]}
+      >
         {children}
       </Pressable>
     </Animated.View>
   );
 }
 
-function Arrow({ icon, label, disabled, onPress }: { icon: 'chevron-back' | 'chevron-forward'; label: string; disabled: boolean; onPress: () => void }) {
+function Arrow({
+  icon,
+  label,
+  disabled,
+  onPress,
+}: {
+  icon: 'chevron-back' | 'chevron-forward';
+  label: string;
+  disabled: boolean;
+  onPress: () => void;
+}) {
   return (
     <Pressable
       onPress={onPress}
@@ -265,7 +315,8 @@ function Arrow({ icon, label, disabled, onPress }: { icon: 'chevron-back' | 'che
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
-      style={({ pressed }) => [styles.arrow, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.arrow, pressed && { backgroundColor: Colors.pressed }]}
+    >
       <Ionicons name={icon} size={20} color={disabled ? Colors.rule : Colors.ink} />
     </Pressable>
   );

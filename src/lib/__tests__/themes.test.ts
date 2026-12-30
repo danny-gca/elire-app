@@ -22,7 +22,7 @@ describe('thèmes', () => {
     expect([1.44, -0.5, 0, 2].map(signedAverage)).toEqual(['+1,4', '-0,5', '0', '+2']);
   });
 
-  it("départage les égalités par le nom du thème", () => {
+  it('départage les égalités par le nom du thème', () => {
     const result = themeAverages(thematiques, propositions, { c1: 1, b1: 1 });
     expect(result.map((t) => t.thematique.id)).toEqual(['b', 'c', 'a', 'd']);
   });

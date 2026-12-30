@@ -1,14 +1,8 @@
-import { Ionicons } from "@expo/vector-icons";
-import { Image } from "expo-image";
-import { useRouter } from "expo-router";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  AccessibilityInfo,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
@@ -17,42 +11,29 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withTiming,
-} from "react-native-reanimated";
-import {
-  Gesture,
-  GestureDetector,
-  GestureHandlerRootView,
-} from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
+} from 'react-native-reanimated';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CandidateAvatar } from "@/components/candidate-avatar";
-import { EditChip } from "@/components/edit-chip";
-import { EnjeuFrame, FRAME_DRAW_MS } from "@/components/enjeu-frame";
-import { EditVoteSheet } from "@/components/edit-vote-sheet";
-import { Marked } from "@/components/marked";
-import { MarkerPicker } from "@/components/marker-picker";
-import { PropositionRow } from "@/components/proposition-row";
-import { SweepText } from "@/components/sweep-text";
-import { ButtonStroke } from "@/components/button-stroke";
-import { Button } from "@/components/ui/button";
-import { VoteScale } from "@/components/vote-scale";
-import { VoteTag } from "@/components/vote-tag";
-import { PositionMark, YourVoteMark } from "@/components/your-vote-mark";
-import {
-  Colors,
-  Markers,
-  MaxContentWidth,
-  MinTarget,
-  Radius,
-  Spacing,
-  Type,
-  type MarkerId,
-} from "@/constants/theme";
-import type { VoteValue } from "@/lib/scoring";
-import { buzz, playSound } from "@/lib/sound";
-import type { Proposition } from "@/schemas/dataset";
-import { celebrate } from "@/store/celebration-store";
-import { useVotesStore } from "@/store/votes-store";
+import { CandidateAvatar } from '@/components/candidate-avatar';
+import { EditChip } from '@/components/edit-chip';
+import { EnjeuFrame, FRAME_DRAW_MS } from '@/components/enjeu-frame';
+import { EditVoteSheet } from '@/components/edit-vote-sheet';
+import { Marked } from '@/components/marked';
+import { MarkerPicker } from '@/components/marker-picker';
+import { PropositionRow } from '@/components/proposition-row';
+import { SweepText } from '@/components/sweep-text';
+import { ButtonStroke } from '@/components/button-stroke';
+import { Button } from '@/components/ui/button';
+import { VoteScale } from '@/components/vote-scale';
+import { VoteTag } from '@/components/vote-tag';
+import { PositionMark, YourVoteMark } from '@/components/your-vote-mark';
+import { Colors, Markers, MaxContentWidth, MinTarget, Radius, Spacing, Type, type MarkerId } from '@/constants/theme';
+import type { VoteValue } from '@/lib/scoring';
+import { buzz, playSound } from '@/lib/sound';
+import type { Proposition } from '@/schemas/dataset';
+import { celebrate } from '@/store/celebration-store';
+import { useVotesStore } from '@/store/votes-store';
 
 // Le temps de lire une page avant la suivante, montré par le trait du haut.
 const STORY_MS = 15000;
@@ -65,7 +46,7 @@ const SHEET_NEXT_MS = 600;
 // Le trait sur « Commencer à voter » attend que l'étiquette soit tracée.
 const START_STROKE_DELAY = 260 + FRAME_DRAW_MS;
 
-type Demo = "picker" | "vote" | "eraser" | "source" | "groupe" | "start";
+type Demo = 'picker' | 'vote' | 'eraser' | 'source' | 'groupe' | 'start';
 
 interface Story {
   /** Début du titre, en encre. */
@@ -77,52 +58,52 @@ interface Story {
 }
 
 // Les démonstrations à essayer vont en bas, hors des zones de toucher de la page.
-const INTERACTIVE: Demo[] = ["picker", "vote", "eraser", "source"];
+const INTERACTIVE: Demo[] = ['picker', 'vote', 'eraser', 'source'];
 
 const STORIES: Story[] = [
   {
-    lead: "élire",
-    body: "Présidentielle 2027. Un cahier pour se faire son avis sur les propositions des candidats, seul et au calme. Environ 20 secondes par question : un premier classement en 3 à 5 minutes, et vous arrêtez quand vous voulez.",
+    lead: 'élire',
+    body: 'Présidentielle 2027. Un cahier pour se faire son avis sur les propositions des candidats, seul et au calme. Environ 20 secondes par question : un premier classement en 3 à 5 minutes, et vous arrêtez quand vous voulez.',
   },
   {
-    lead: "Votre surligneur :",
-    mark: "vos avis, votre couleur.",
-    body: "Choisissez la couleur de vos avis. Vous pourrez la changer plus tard : ce que vous avez déjà surligné garde sa couleur.",
-    demo: "picker",
+    lead: 'Votre surligneur :',
+    mark: 'vos avis, votre couleur.',
+    body: 'Choisissez la couleur de vos avis. Vous pourrez la changer plus tard : ce que vous avez déjà surligné garde sa couleur.',
+    demo: 'picker',
   },
   {
-    lead: "Neutralité :",
-    mark: "vous jugez la mesure, pas la personne.",
-    body: "Les propositions arrivent sans nom ni parti, dans un ordre mélangé. Notez-les ! Essayez ci-dessous.",
-    demo: "vote",
+    lead: 'Neutralité :',
+    mark: 'vous jugez la mesure, pas la personne.',
+    body: 'Les propositions arrivent sans nom ni parti, dans un ordre mélangé. Notez-les ! Essayez ci-dessous.',
+    demo: 'vote',
   },
   {
-    lead: "Changer d’avis :",
-    mark: "la gomme.",
-    body: "Juste après un vote, touchez « A voté ! » pour le corriger. Vous pourrez aussi modifier vos votes après coup, si vous n’avez pas eu le temps de le faire. Essayez ci-dessous.",
-    demo: "eraser",
+    lead: 'Changer d’avis :',
+    mark: 'la gomme.',
+    body: 'Juste après un vote, touchez « A voté ! » pour le corriger. Vous pourrez aussi modifier vos votes après coup, si vous n’avez pas eu le temps de le faire. Essayez ci-dessous.',
+    demo: 'eraser',
   },
   {
-    lead: "Transparence :",
-    mark: "chaque fait a sa source.",
-    body: "Chaque proposition montre son auteur, sa date et sa source, et chaque scrutin renvoie à sa source. Essayez l’exemple ci-dessous.",
-    demo: "source",
+    lead: 'Transparence :',
+    mark: 'chaque fait a sa source.',
+    body: 'Chaque proposition montre son auteur, sa date et sa source, et chaque scrutin renvoie à sa source. Essayez l’exemple ci-dessous.',
+    demo: 'source',
   },
   {
-    lead: "Responsabilité :",
-    mark: "une promesse n’est pas un vote.",
-    body: "Ce qu’un candidat promet et ce qu’il a vraiment voté sont montrés séparément. S’il n’était pas élu au moment d’un vote, on montre comment ont voté les élus de son parti : on appelle ça son « groupe ».",
-    demo: "groupe",
+    lead: 'Responsabilité :',
+    mark: 'une promesse n’est pas un vote.',
+    body: 'Ce qu’un candidat promet et ce qu’il a vraiment voté sont montrés séparément. S’il n’était pas élu au moment d’un vote, on montre comment ont voté les élus de son parti : on appelle ça son « groupe ».',
+    demo: 'groupe',
   },
   {
-    lead: "Confidentialité :",
-    mark: "vos avis restent chez vous.",
-    body: "Aucun compte, aucune statistique envoyée. Vos votes restent sur cet appareil, et vous pouvez les effacer à tout moment.",
+    lead: 'Confidentialité :',
+    mark: 'vos avis restent chez vous.',
+    body: 'Aucun compte, aucune statistique envoyée. Vos votes restent sur cet appareil, et vous pouvez les effacer à tout moment.',
   },
   {
-    lead: "élire",
-    body: "",
-    demo: "start",
+    lead: 'élire',
+    body: '',
+    demo: 'start',
   },
 ];
 
@@ -140,7 +121,7 @@ export default function OnboardingScreen() {
   // Un seul vote fictif suit toute la présentation : posé en Neutralité, corrigé à la gomme, retrouvé ensuite.
   const [example, setExample] = useState<ExampleState>({});
   const voteExample = (vote: VoteValue) => {
-    playSound("trait");
+    playSound('trait');
     setExample({ vote });
   };
   const progress = useSharedValue(0);
@@ -153,12 +134,12 @@ export default function OnboardingScreen() {
 
   const finish = () => {
     completeOnboarding();
-    celebrate("big");
-    buzz("success");
+    celebrate('big');
+    buzz('success');
     if (router.canGoBack()) {
       router.back();
     } else {
-      router.replace("/");
+      router.replace('/');
     }
   };
 
@@ -229,7 +210,7 @@ export default function OnboardingScreen() {
 
   const story = STORIES[index];
   // Avant le choix, la page du surligneur ne surligne rien ; ensuite, chaque titre porte la couleur choisie.
-  const sweep = story.demo === "picker" ? picked : marker;
+  const sweep = story.demo === 'picker' ? picked : marker;
   const interactive = story.demo && INTERACTIVE.includes(story.demo);
 
   return (
@@ -247,10 +228,7 @@ export default function OnboardingScreen() {
               accessibilityState={{ selected: i === index }}
               style={styles.barTarget}
             >
-              <Bar
-                state={i < index ? "done" : i === index ? "current" : "todo"}
-                progress={progress}
-              />
+              <Bar state={i < index ? 'done' : i === index ? 'current' : 'todo'} progress={progress} />
             </Pressable>
           ))}
         </View>
@@ -271,43 +249,29 @@ export default function OnboardingScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Page suivante"
               />
-              {story.demo === "start" ? (
-                <Animated.View
-                  key={index}
-                  entering={FadeIn.duration(260)}
-                  style={styles.start}
-                >
+              {story.demo === 'start' ? (
+                <Animated.View key={index} entering={FadeIn.duration(260)} style={styles.start}>
                   {/* La couverture du cahier : une étiquette tracée au stylo. */}
                   <EnjeuFrame animate={!reducedMotion} pen={Colors.ink}>
                     <View style={styles.label}>
                       <Image
-                        source={require("@/assets/images/splash-icon.png")}
+                        source={require('@/assets/images/splash-icon.png')}
                         style={styles.startLogo}
                         accessibilityIgnoresInvertColors
                       />
-                      <Text
-                        style={[Type.screenTitle, styles.ink]}
-                        accessibilityRole="header"
-                      >
+                      <Text style={[Type.screenTitle, styles.ink]} accessibilityRole="header">
                         élire
                       </Text>
                       <View style={styles.labelRule} />
-                      <Text style={[Type.caps, styles.muted]}>
-                        Présidentielle 2027
-                      </Text>
+                      <Text style={[Type.caps, styles.muted]}>Présidentielle 2027</Text>
                     </View>
                   </EnjeuFrame>
                 </Animated.View>
               ) : (
-                <Animated.View
-                  key={index}
-                  entering={FadeIn.duration(260)}
-                  style={styles.content}
-                  pointerEvents="none"
-                >
+                <Animated.View key={index} entering={FadeIn.duration(260)} style={styles.content} pointerEvents="none">
                   {index === 0 && (
                     <Image
-                      source={require("@/assets/images/splash-icon.png")}
+                      source={require('@/assets/images/splash-icon.png')}
                       style={styles.logo}
                       accessibilityIgnoresInvertColors
                     />
@@ -315,16 +279,12 @@ export default function OnboardingScreen() {
                   <View
                     accessible
                     accessibilityRole="header"
-                    accessibilityLabel={[story.lead, story.mark]
-                      .filter(Boolean)
-                      .join(" ")}
+                    accessibilityLabel={[story.lead, story.mark].filter(Boolean).join(' ')}
                   >
-                    <Text style={[Type.screenTitle, styles.ink]}>
-                      {story.lead}
-                    </Text>
+                    <Text style={[Type.screenTitle, styles.ink]}>{story.lead}</Text>
                     {story.mark && (
                       <SweepText
-                        key={sweep ?? "none"}
+                        key={sweep ?? 'none'}
                         marker={sweep ?? undefined}
                         header={false}
                         style={[Type.screenTitle, styles.ink]}
@@ -334,9 +294,7 @@ export default function OnboardingScreen() {
                     )}
                   </View>
                   <Text style={[Type.body, styles.soft]}>{story.body}</Text>
-                  {story.demo === "groupe" && (
-                    <GroupeDemo vote={example.vote} />
-                  )}
+                  {story.demo === 'groupe' && <GroupeDemo vote={example.vote} />}
                 </Animated.View>
               )}
             </View>
@@ -344,17 +302,14 @@ export default function OnboardingScreen() {
         </GestureHandlerRootView>
 
         <View style={styles.bottom}>
-          {story.demo === "start" && (
+          {story.demo === 'start' && (
             <View style={styles.start}>
               <StartCta onPress={finish} />
             </View>
           )}
           {interactive && (
-            <View
-              onTouchStart={() => setHeld(true)}
-              {...({ onPointerDown: () => setHeld(true) } as object)}
-            >
-              {story.demo === "picker" && (
+            <View onTouchStart={() => setHeld(true)} {...({ onPointerDown: () => setHeld(true) } as object)}>
+              {story.demo === 'picker' && (
                 <MarkerPicker
                   selected={picked}
                   onSelect={(m) => {
@@ -363,7 +318,7 @@ export default function OnboardingScreen() {
                   }}
                 />
               )}
-              {story.demo === "vote" && (
+              {story.demo === 'vote' && (
                 <VoteDemo
                   vote={example.vote}
                   onVote={(v) => {
@@ -372,25 +327,13 @@ export default function OnboardingScreen() {
                   }}
                 />
               )}
-              {story.demo === "eraser" && (
-                <EraserDemo
-                  vote={example.vote}
-                  onVote={voteExample}
-                  onDone={() => nextSoon(SHEET_NEXT_MS)}
-                />
+              {story.demo === 'eraser' && (
+                <EraserDemo vote={example.vote} onVote={voteExample} onDone={() => nextSoon(SHEET_NEXT_MS)} />
               )}
-              {story.demo === "source" && (
-                <SourceDemo
-                  vote={example.vote}
-                  onDone={() => nextSoon(SOURCE_NEXT_MS)}
-                />
-              )}
+              {story.demo === 'source' && <SourceDemo vote={example.vote} onDone={() => nextSoon(SOURCE_NEXT_MS)} />}
             </View>
           )}
-          <Text
-            style={[Type.label, styles.muted]}
-            accessibilityLiveRegion="polite"
-          >
+          <Text style={[Type.label, styles.muted]} accessibilityLiveRegion="polite">
             {index + 1} / {STORIES.length}
           </Text>
         </View>
@@ -404,17 +347,17 @@ interface ExampleState {
 }
 
 const EXAMPLE: Proposition = {
-  id: "exemple",
-  ref: "P-000",
-  candidatId: "exemple",
-  thematiqueId: "education",
-  titre: "Ouvrir les bibliothèques publiques le dimanche",
+  id: 'exemple',
+  ref: 'P-000',
+  candidatId: 'exemple',
+  thematiqueId: 'education',
+  titre: 'Ouvrir les bibliothèques publiques le dimanche',
   description:
-    "« Les bibliothèques ouvriront le dimanche et plus tard le soir, pour que chacun puisse y lire, y travailler ou y réviser quand il est libre. »",
-  sourceUrl: "https://exemple.fr/programme.pdf",
-  dateDeclaration: "2026-03-03",
-  typeSource: "programme_2027",
-  contexte: "Exemple fictif.",
+    '« Les bibliothèques ouvriront le dimanche et plus tard le soir, pour que chacun puisse y lire, y travailler ou y réviser quand il est libre. »',
+  sourceUrl: 'https://exemple.fr/programme.pdf',
+  dateDeclaration: '2026-03-03',
+  typeSource: 'programme_2027',
+  contexte: 'Exemple fictif.',
 };
 
 // La proposition fictive et les vrais boutons de Voter : le choix prend le trait du surligneur choisi juste avant.
@@ -422,7 +365,7 @@ const EXAMPLE: Proposition = {
 function StartCta({ onPress }: { onPress: () => void }) {
   const marker = useVotesStore((s) => s.marker);
   useEffect(() => {
-    const timer = setTimeout(() => playSound("trait"), START_STROKE_DELAY);
+    const timer = setTimeout(() => playSound('trait'), START_STROKE_DELAY);
     return () => clearTimeout(timer);
   }, []);
   return (
@@ -441,31 +384,17 @@ function StartCta({ onPress }: { onPress: () => void }) {
   );
 }
 
-function VoteDemo({
-  vote,
-  onVote,
-}: {
-  vote?: VoteValue;
-  onVote: (vote: VoteValue) => void;
-}) {
+function VoteDemo({ vote, onVote }: { vote?: VoteValue; onVote: (vote: VoteValue) => void }) {
   const marker = useVotesStore((s) => s.marker);
   return (
     <View style={styles.voteDemo}>
-      <Marked
-        active={vote !== undefined}
-        marker={marker}
-        style={[Type.bodyStrong, styles.ink]}
-      >
+      <Marked active={vote !== undefined} marker={marker} style={[Type.bodyStrong, styles.ink]}>
         {EXAMPLE.titre}
       </Marked>
       <VoteScale
         value={vote}
         onVote={onVote}
-        stroke={
-          vote !== undefined
-            ? { value: vote, color: Markers[marker].soft }
-            : undefined
-        }
+        stroke={vote !== undefined ? { value: vote, color: Markers[marker].soft } : undefined}
       />
     </View>
   );
@@ -499,7 +428,7 @@ function EraserDemo({
         ]}
       >
         <Text style={[Type.note, styles.ink, styles.noShrink]} numberOfLines={1}>
-          A voté{"\u00A0"}!{"\u00A0"}
+          A voté{'\u00A0'}!{'\u00A0'}
         </Text>
         <Text style={[Type.label, styles.ink, styles.flex]} numberOfLines={1}>
           {EXAMPLE.titre}
@@ -553,9 +482,7 @@ function SourceDemo({ vote, onDone }: { vote?: VoteValue; onDone: () => void }) 
       />
       {open && (
         <Animated.View entering={FadeIn.duration(180)} style={styles.cardBody}>
-          <Text style={[Type.label, styles.muted]}>
-            Déclaré le 3 mars 2026 · Programme 2027, page 12
-          </Text>
+          <Text style={[Type.label, styles.muted]}>Déclaré le 3 mars 2026 · Programme 2027, page 12</Text>
           <Button
             label="Ouvrir la source · exemple.fr"
             icon="open-outline"
@@ -565,10 +492,7 @@ function SourceDemo({ vote, onDone }: { vote?: VoteValue; onDone: () => void }) 
             }}
           />
           {tried && (
-            <Animated.Text
-              entering={FadeIn.duration(180)}
-              style={[Type.label, styles.soft]}
-            >
+            <Animated.Text entering={FadeIn.duration(180)} style={[Type.label, styles.soft]}>
               La page s’ouvrira dans votre navigateur.
             </Animated.Text>
           )}
@@ -581,20 +505,20 @@ function SourceDemo({ vote, onDone }: { vote?: VoteValue; onDone: () => void }) 
 // Votre vote face à deux candidats fictifs, comme sur la fiche d'un scrutin : photo, nom, puis le type de vote.
 const GROUPE_ROWS = [
   {
-    id: "exemple-a",
-    avatar: "A",
-    nom: "Candidat A",
-    icon: "person",
-    type: "Vote personnel",
-    position: "Pour",
+    id: 'exemple-a',
+    avatar: 'A',
+    nom: 'Candidat A',
+    icon: 'person',
+    type: 'Vote personnel',
+    position: 'Pour',
   },
   {
-    id: "exemple-b",
-    avatar: "B",
-    nom: "Candidat B",
-    icon: "people",
-    type: "Vote de son groupe",
-    position: "Contre",
+    id: 'exemple-b',
+    avatar: 'B',
+    nom: 'Candidat B',
+    icon: 'people',
+    type: 'Vote de son groupe',
+    position: 'Contre',
   },
 ] as const;
 
@@ -631,15 +555,9 @@ function GroupeDemo({ vote }: { vote?: VoteValue }) {
   );
 }
 
-function Bar({
-  state,
-  progress,
-}: {
-  state: "done" | "current" | "todo";
-  progress: { value: number };
-}) {
+function Bar({ state, progress }: { state: 'done' | 'current' | 'todo'; progress: { value: number } }) {
   const fill = useAnimatedStyle(() => ({
-    width: `${(state === "done" ? 1 : state === "current" ? progress.value : 0) * 100}%`,
+    width: `${(state === 'done' ? 1 : state === 'current' ? progress.value : 0) * 100}%`,
   }));
   return (
     <View style={styles.bar}>
@@ -654,7 +572,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.paper,
   },
   rule: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     bottom: 0,
     left: 40,
@@ -664,27 +582,27 @@ const styles = StyleSheet.create({
   },
   column: {
     flex: 1,
-    width: "100%",
+    width: '100%',
     maxWidth: MaxContentWidth,
-    alignSelf: "center",
+    alignSelf: 'center',
     paddingLeft: 56,
     paddingRight: Spacing.two,
   },
   bars: {
-    flexDirection: "row",
+    flexDirection: 'row',
     gap: 4,
   },
   // Trait de 4 pt dans une cible de 44 pt de haut.
   barTarget: {
     flex: 1,
     minHeight: MinTarget,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   bar: {
     height: 4,
     borderRadius: 2,
     backgroundColor: Colors.rule,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   barFill: {
     height: 4,
@@ -692,21 +610,21 @@ const styles = StyleSheet.create({
   },
   stage: {
     flex: 1,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
   zoneLeft: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     bottom: 0,
     left: -56,
-    width: "33%",
+    width: '33%',
   },
   zoneRight: {
-    position: "absolute",
+    position: 'absolute',
     top: 0,
     bottom: 0,
     right: 0,
-    width: "67%",
+    width: '67%',
   },
   content: {
     gap: Spacing.three,
@@ -715,8 +633,8 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   demo: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
     minHeight: MinTarget,
     paddingHorizontal: Spacing.one,
@@ -733,7 +651,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.sheet,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
-    overflow: "hidden",
+    overflow: 'hidden',
   },
   cardBody: {
     gap: Spacing.one,
@@ -743,48 +661,48 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   groupeRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
     minHeight: 44,
     paddingVertical: 6,
   },
   type: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
   },
   // Centré sur l'écran, pas sur la colonne que la marge décale de 40 pt.
   start: {
-    alignItems: "center",
+    alignItems: 'center',
     gap: Spacing.four,
     marginLeft: -40,
   },
   label: {
-    alignItems: "center",
+    alignItems: 'center',
     gap: Spacing.one,
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.five,
     backgroundColor: Colors.sheet,
   },
   labelRule: {
-    alignSelf: "stretch",
+    alignSelf: 'stretch',
     height: StyleSheet.hairlineWidth,
     backgroundColor: Colors.rule,
   },
   startCta: {
     minHeight: 56,
-    justifyContent: "center",
+    justifyContent: 'center',
     paddingHorizontal: Spacing.two,
     borderRadius: Radius.medium,
   },
   // Le trait suit les mots, pas le bouton : il ne touche pas la marge.
   startCtaInk: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
     paddingVertical: Spacing.one,
-    overflow: "visible",
+    overflow: 'visible',
     zIndex: 1,
   },
   startCtaPressed: {

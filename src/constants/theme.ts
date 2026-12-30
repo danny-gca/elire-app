@@ -85,7 +85,11 @@ export function themeAccent(thematiqueId: string | undefined): ThemeAccent {
 
 // Une famille par graisse (fichiers statiques, SDK 57) ; sur le web, une police de secours le temps du chargement.
 function font(name: FontName, fallback: 'serif' | 'sans' | 'hand'): string {
-  const web = { serif: 'Georgia, serif', sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif', hand: 'cursive' };
+  const web = {
+    serif: 'Georgia, serif',
+    sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif',
+    hand: 'cursive',
+  };
   return Platform.OS === 'web' ? `"${name}", ${web[fallback]}` : name;
 }
 
@@ -93,13 +97,29 @@ function font(name: FontName, fallback: 'serif' | 'sans' | 'hand'): string {
 // Deux tailles de lecture (17 et 13) ; 34 et 24 seulement pour le titre d'écran et le titre de proposition.
 // iOS et Android : sous la hauteur naturelle de Literata (1,49 em), les jambages (g, p) sont rognés ; le web ne rogne pas.
 export const Type = {
-  screenTitle: { fontFamily: font('Literata-Bold', 'serif'), fontSize: 34, lineHeight: Platform.OS === 'web' ? 40 : 51, letterSpacing: -0.3 },
-  display: { fontFamily: font('Literata-SemiBold', 'serif'), fontSize: 24, lineHeight: Platform.OS === 'web' ? 32 : 36, letterSpacing: -0.2 },
+  screenTitle: {
+    fontFamily: font('Literata-Bold', 'serif'),
+    fontSize: 34,
+    lineHeight: Platform.OS === 'web' ? 40 : 51,
+    letterSpacing: -0.3,
+  },
+  display: {
+    fontFamily: font('Literata-SemiBold', 'serif'),
+    fontSize: 24,
+    lineHeight: Platform.OS === 'web' ? 32 : 36,
+    letterSpacing: -0.2,
+  },
   body: { fontFamily: font('AtkinsonHyperlegibleNext-Regular', 'sans'), fontSize: 17, lineHeight: 24 },
   bodyStrong: { fontFamily: font('AtkinsonHyperlegibleNext-SemiBold', 'sans'), fontSize: 17, lineHeight: 24 },
   label: { fontFamily: font('AtkinsonHyperlegibleNext-Medium', 'sans'), fontSize: 13, lineHeight: 18 },
   labelStrong: { fontFamily: font('AtkinsonHyperlegibleNext-SemiBold', 'sans'), fontSize: 13, lineHeight: 18 },
-  caps: { fontFamily: font('AtkinsonHyperlegibleNext-SemiBold', 'sans'), fontSize: 13, lineHeight: 18, letterSpacing: 0.4, textTransform: 'uppercase' },
+  caps: {
+    fontFamily: font('AtkinsonHyperlegibleNext-SemiBold', 'sans'),
+    fontSize: 13,
+    lineHeight: 18,
+    letterSpacing: 0.4,
+    textTransform: 'uppercase',
+  },
   /** Écriture du lecteur (« Votre avis », « A voté ! ») : jamais sous 20, en peu de mots. */
   // Caveat penche au-delà de sa boîte : sans cette marge, Android coupe le « ! » final.
   note: { fontFamily: font('Caveat-Bold', 'hand'), fontSize: 22, lineHeight: 26, paddingRight: 4 },

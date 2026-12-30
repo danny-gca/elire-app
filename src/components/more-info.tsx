@@ -1,12 +1,6 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useEffect, useRef } from "react";
-import {
-  Linking,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useRef } from 'react';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   Easing,
   FadeIn,
@@ -14,42 +8,25 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withTiming,
-} from "react-native-reanimated";
+} from 'react-native-reanimated';
 
-import { GlossaryText } from "@/components/glossary-text";
-import {
-  Colors,
-  Markers,
-  MinTarget,
-  Spacing,
-  Type,
-  type MarkerId,
-} from "@/constants/theme";
-import {
-  formatDate,
-  NATURE_EXPLAINED,
-  NATURE_LABELS,
-  TYPE_SOURCE_LABELS,
-} from "@/lib/format";
-import { acronymsIn, wordsIn } from "@/lib/glossary";
-import type { Lien, NatureLoi } from "@/schemas/dataset";
-import {
-  getSujet,
-  glossaire,
-  mots,
-  propositions,
-} from "@/services/dataset";
-import { useVotesStore } from "@/store/votes-store";
+import { GlossaryText } from '@/components/glossary-text';
+import { Colors, Markers, MinTarget, Spacing, Type, type MarkerId } from '@/constants/theme';
+import { formatDate, NATURE_EXPLAINED, NATURE_LABELS, TYPE_SOURCE_LABELS } from '@/lib/format';
+import { acronymsIn, wordsIn } from '@/lib/glossary';
+import type { Lien, NatureLoi } from '@/schemas/dataset';
+import { getSujet, glossaire, mots, propositions } from '@/services/dataset';
+import { useVotesStore } from '@/store/votes-store';
 
 const bySigle = new Map(glossaire.map((g) => [g.sigle, g]));
 const byMot = new Map(mots.map((m) => [m.mot, m]));
 
-export type InfoTab = "clair" | "mesure" | "mots" | "liens";
+export type InfoTab = 'clair' | 'mesure' | 'mots' | 'liens';
 
-const MEDIA_LABELS: Record<Lien["media"], string> = {
-  article: "article",
-  video: "vidéo",
-  audio: "son",
+const MEDIA_LABELS: Record<Lien['media'], string> = {
+  article: 'article',
+  video: 'vidéo',
+  audio: 'son',
 };
 const DRAWER_MS = 220;
 
@@ -108,7 +85,7 @@ export function MoreInfo({
     ...liens.map((l) => ({
       titre: l.titre,
       url: l.url,
-      meta: `${l.editeur} · ${MEDIA_LABELS[l.media]}${l.duree ? ` · ${l.duree} min` : ""}`,
+      meta: `${l.editeur} · ${MEDIA_LABELS[l.media]}${l.duree ? ` · ${l.duree} min` : ''}`,
     })),
   ];
   const texts = [
@@ -125,17 +102,13 @@ export function MoreInfo({
 
   const origin = nature ? NATURE_LABELS[nature] : source;
   const allTabs: { id: InfoTab; label: string }[] = [
-    ...(sujet ? [{ id: "clair" as const, label: "Contexte" }] : []),
-    { id: "mesure", label: "Précisions" },
-    ...(sigles.length + words.length > 0
-      ? [{ id: "mots" as const, label: "Glossaire" }]
-      : []),
-    ...(links.length > 0
-      ? [{ id: "liens" as const, label: "Liens et sources" }]
-      : []),
+    ...(sujet ? [{ id: 'clair' as const, label: 'Contexte' }] : []),
+    { id: 'mesure', label: 'Précisions' },
+    ...(sigles.length + words.length > 0 ? [{ id: 'mots' as const, label: 'Glossaire' }] : []),
+    ...(links.length > 0 ? [{ id: 'liens' as const, label: 'Liens et sources' }] : []),
   ];
   const tabs = allTabs.filter((t) => !omit.includes(t.id));
-  const onWord = () => onTab("mots");
+  const onWord = () => onTab('mots');
   const open = tabs.some((t) => t.id === tab) ? tab : null;
 
   return (
@@ -143,11 +116,7 @@ export function MoreInfo({
       {tabs.map((t, i) => {
         const expanded = open === t.id;
         return (
-          <View
-            key={t.id}
-            ref={expanded ? openRef : undefined}
-            style={i > 0 && styles.divider}
-          >
+          <View key={t.id} ref={expanded ? openRef : undefined} style={i > 0 && styles.divider}>
             <DrawerRow
               label={t.label}
               expanded={expanded}
@@ -165,85 +134,45 @@ export function MoreInfo({
                 style={styles.body}
                 onLayout={() => onOpen?.(openRef.current)}
               >
-                {t.id === "clair" && sujet && (
+                {t.id === 'clair' && sujet && (
                   <>
                     <View style={styles.block}>
-                      <Text style={[Type.labelStrong, styles.ink]}>
-                        Aujourd’hui
-                      </Text>
-                      <GlossaryText
-                        style={[Type.body, styles.soft]}
-                        onWord={onWord}
-                        selectable={selectable}
-                      >
+                      <Text style={[Type.labelStrong, styles.ink]}>Aujourd’hui</Text>
+                      <GlossaryText style={[Type.body, styles.soft]} onWord={onWord} selectable={selectable}>
                         {sujet.aujourdhui}
                       </GlossaryText>
                     </View>
                     <View style={styles.block}>
-                      <Text style={[Type.labelStrong, styles.ink]}>
-                        En débat
-                      </Text>
-                      <GlossaryText
-                        style={[Type.body, styles.soft]}
-                        onWord={onWord}
-                        selectable={selectable}
-                      >
+                      <Text style={[Type.labelStrong, styles.ink]}>En débat</Text>
+                      <GlossaryText style={[Type.body, styles.soft]} onWord={onWord} selectable={selectable}>
                         {sujet.enDebat}
                       </GlossaryText>
                     </View>
-                    <Text style={[Type.label, styles.muted]}>
-                      À jour au {formatDate(sujet.aJour)}
-                    </Text>
+                    <Text style={[Type.label, styles.muted]}>À jour au {formatDate(sujet.aJour)}</Text>
                   </>
                 )}
 
-                {t.id === "mesure" && (
+                {t.id === 'mesure' && (
                   <>
-                    {origin && (
-                      <Text style={[Type.labelStrong, styles.muted]}>
-                        {origin}
-                      </Text>
-                    )}
+                    {origin && <Text style={[Type.labelStrong, styles.muted]}>{origin}</Text>}
                     {explained && (
-                      <GlossaryText
-                        style={[Type.bodyStrong, styles.ink]}
-                        onWord={onWord}
-                        selectable={selectable}
-                      >
+                      <GlossaryText style={[Type.bodyStrong, styles.ink]} onWord={onWord} selectable={selectable}>
                         {explained}
                       </GlossaryText>
                     )}
-                    <GlossaryText
-                      style={[Type.body, styles.soft]}
-                      onWord={onWord}
-                      selectable={selectable}
-                    >
+                    <GlossaryText style={[Type.body, styles.soft]} onWord={onWord} selectable={selectable}>
                       {text}
                     </GlossaryText>
                     {proposals.length > 0 && (
-                      <Text style={[Type.labelStrong, styles.ink]}>
-                        Ce que proposent les candidats
-                      </Text>
+                      <Text style={[Type.labelStrong, styles.ink]}>Ce que proposent les candidats</Text>
                     )}
                     {proposals.map((p) => (
                       <View key={p.id} style={styles.block}>
-                        {p.sens === "contre" && (
-                          <Text style={[Type.labelStrong, styles.muted]}>
-                            Contre la mesure
-                          </Text>
-                        )}
-                        <GlossaryText
-                          style={[Type.bodyStrong, styles.ink]}
-                          onWord={onWord}
-                          selectable={selectable}
-                        >
+                        {p.sens === 'contre' && <Text style={[Type.labelStrong, styles.muted]}>Contre la mesure</Text>}
+                        <GlossaryText style={[Type.bodyStrong, styles.ink]} onWord={onWord} selectable={selectable}>
                           {p.titre}
                         </GlossaryText>
-                        <GlossaryText
-                          style={[Type.body, styles.soft]}
-                          onWord={onWord}
-                          selectable={selectable}
-                        >
+                        <GlossaryText style={[Type.body, styles.soft]} onWord={onWord} selectable={selectable}>
                           {p.contexte}
                         </GlossaryText>
                       </View>
@@ -251,61 +180,39 @@ export function MoreInfo({
                   </>
                 )}
 
-                {t.id === "mots" && (
+                {t.id === 'mots' && (
                   <>
                     {words.map((m) => (
-                      <Text
-                        key={m.mot}
-                        style={[Type.body, styles.soft]}
-                        selectable={selectable}
-                      >
+                      <Text key={m.mot} style={[Type.body, styles.soft]} selectable={selectable}>
                         <Text style={[Type.bodyStrong, styles.ink]}>
                           {m.mot.charAt(0).toUpperCase() + m.mot.slice(1)}
-                        </Text>
-                        {" "}: {m.definition}
+                        </Text>{' '}
+                        : {m.definition}
                       </Text>
                     ))}
                     {sigles.map((g) => (
-                      <Text
-                        key={g.sigle}
-                        style={[Type.body, styles.soft]}
-                        selectable={selectable}
-                      >
-                        <Text style={[Type.bodyStrong, styles.ink]}>
-                          {g.sigle}
-                        </Text>
-                        {" "}: {g.forme}
-                        {g.definition ? `. ${g.definition}` : "."}
+                      <Text key={g.sigle} style={[Type.body, styles.soft]} selectable={selectable}>
+                        <Text style={[Type.bodyStrong, styles.ink]}>{g.sigle}</Text> : {g.forme}
+                        {g.definition ? `. ${g.definition}` : '.'}
                       </Text>
                     ))}
                   </>
                 )}
 
-                {t.id === "liens" &&
+                {t.id === 'liens' &&
                   links.map((l) => (
                     <Pressable
                       key={l.url}
                       onPress={() => Linking.openURL(l.url)}
                       accessibilityRole="link"
                       accessibilityHint="Ouvre le navigateur"
-                      style={({ pressed }) => [
-                        styles.link,
-                        pressed && styles.pressed,
-                      ]}
+                      style={({ pressed }) => [styles.link, pressed && styles.pressed]}
                     >
                       <View style={styles.flex}>
-                        <Text style={[Type.bodyStrong, styles.ink]}>
-                          {l.titre}
-                        </Text>
-                        <Text style={[Type.label, styles.muted]}>
-                          {l.meta}
-                        </Text>
+                        <Text style={[Type.bodyStrong, styles.ink]}>{l.titre}</Text>
+                        <Text style={[Type.label, styles.muted]}>{l.meta}</Text>
                       </View>
-                      <Ionicons
-                        name="open-outline"
-                        size={16}
-                        color={Colors.graphite}
-                      />
+                      <Ionicons name="open-outline" size={16} color={Colors.graphite} />
                     </Pressable>
                   ))}
               </Animated.View>
@@ -354,22 +261,10 @@ function DrawerRow({
       accessibilityState={{ expanded }}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
-      <Animated.View
-        style={[
-          styles.mark,
-          { backgroundColor: Markers[marker].soft },
-          markStyle,
-        ]}
-      />
-      <Text style={[Type.labelStrong, expanded ? styles.ink : styles.muted]}>
-        {label}
-      </Text>
+      <Animated.View style={[styles.mark, { backgroundColor: Markers[marker].soft }, markStyle]} />
+      <Text style={[Type.labelStrong, expanded ? styles.ink : styles.muted]}>{label}</Text>
       <Animated.View style={[styles.chevron, chevronStyle]}>
-        <Ionicons
-          name="chevron-down"
-          size={16}
-          color={expanded ? Colors.ink : Colors.graphite}
-        />
+        <Ionicons name="chevron-down" size={16} color={expanded ? Colors.ink : Colors.graphite} />
       </Animated.View>
     </Pressable>
   );
@@ -386,24 +281,24 @@ const styles = StyleSheet.create({
   },
   row: {
     minHeight: MinTarget + Spacing.one,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
     paddingHorizontal: Spacing.two,
   },
   // Trait de feutre légèrement de biais, comme les onglets de la barre du bas.
   mark: {
-    position: "absolute",
+    position: 'absolute',
     top: Spacing.one,
     bottom: Spacing.one,
     left: Spacing.one,
     right: Spacing.one,
     borderRadius: 3,
-    transformOrigin: "left center",
-    transform: [{ rotate: "-0.6deg" }],
+    transformOrigin: 'left center',
+    transform: [{ rotate: '-0.6deg' }],
   },
   chevron: {
-    marginLeft: "auto",
+    marginLeft: 'auto',
   },
   pressed: {
     backgroundColor: Colors.pressed,
@@ -419,8 +314,8 @@ const styles = StyleSheet.create({
   },
   link: {
     minHeight: MinTarget,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
   },
   flex: {

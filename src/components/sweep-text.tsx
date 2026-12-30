@@ -1,6 +1,21 @@
 import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, Text, View, type AccessibilityProps, type StyleProp, type TextLayoutLine, type TextStyle } from 'react-native';
-import Animated, { Easing, type SharedValue, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import {
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+  type AccessibilityProps,
+  type StyleProp,
+  type TextLayoutLine,
+  type TextStyle,
+} from 'react-native';
+import Animated, {
+  Easing,
+  type SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { Markers, type MarkerId } from '@/constants/theme';
 
@@ -36,10 +51,29 @@ export function SweepText({ children, marker, style, header = true, selectable, 
       </Text>
     );
   }
-  return <NativeSweep marker={marker} style={style} header={header} selectable={selectable} actions={actions} textRef={textRef}>{children}</NativeSweep>;
+  return (
+    <NativeSweep
+      marker={marker}
+      style={style}
+      header={header}
+      selectable={selectable}
+      actions={actions}
+      textRef={textRef}
+    >
+      {children}
+    </NativeSweep>
+  );
 }
 
-function NativeSweep({ children, marker, style, header, selectable, actions, textRef }: Required<Pick<SweepTextProps, 'marker'>> & SweepTextProps) {
+function NativeSweep({
+  children,
+  marker,
+  style,
+  header,
+  selectable,
+  actions,
+  textRef,
+}: Required<Pick<SweepTextProps, 'marker'>> & SweepTextProps) {
   const role = header ? 'header' : undefined;
   const [lines, setLines] = useState<TextLayoutLine[]>([]);
   const progress = useSharedValue(0);
@@ -65,14 +99,33 @@ function NativeSweep({ children, marker, style, header, selectable, actions, tex
           color={Markers[marker].soft}
         />
       ))}
-      <Text ref={textRef} style={[style, styles.wrap]} accessibilityRole={role} selectable={selectable} onTextLayout={(e) => setLines(e.nativeEvent.lines)} {...actions}>
+      <Text
+        ref={textRef}
+        style={[style, styles.wrap]}
+        accessibilityRole={role}
+        selectable={selectable}
+        onTextLayout={(e) => setLines(e.nativeEvent.lines)}
+        {...actions}
+      >
         {children}
       </Text>
     </View>
   );
 }
 
-function Band({ line, from, to, progress, color }: { line: TextLayoutLine; from: number; to: number; progress: SharedValue<number>; color: string }) {
+function Band({
+  line,
+  from,
+  to,
+  progress,
+  color,
+}: {
+  line: TextLayoutLine;
+  from: number;
+  to: number;
+  progress: SharedValue<number>;
+  color: string;
+}) {
   const style = useAnimatedStyle(() => {
     const local = to > from ? (progress.value - from) / (to - from) : 1;
     return { transform: [{ scaleX: Math.min(1, Math.max(0, local)) }] };
@@ -80,7 +133,11 @@ function Band({ line, from, to, progress, color }: { line: TextLayoutLine; from:
   return (
     <Animated.View
       pointerEvents="none"
-      style={[styles.band, { left: line.x - 2, top: line.y + 2, width: line.width + 4, height: line.height - 3, backgroundColor: color }, style]}
+      style={[
+        styles.band,
+        { left: line.x - 2, top: line.y + 2, width: line.width + 4, height: line.height - 3, backgroundColor: color },
+        style,
+      ]}
     />
   );
 }

@@ -36,9 +36,13 @@ export function LoiVoteScale({ value, onVote, disabled, stroke }: LoiVoteScalePr
           selected && { borderColor: choice.color, borderWidth: 2 },
           pressed && { backgroundColor: Colors.pressed },
           stroke?.value === choice.value && styles.stroked,
-        ]}>
+        ]}
+      >
         {stroke?.value === choice.value && <ButtonStroke color={stroke.color} />}
-        <Text style={[Type.bodyStrong, { color: choice.color }, disabled && !selected && styles.dimmed]} numberOfLines={1}>
+        <Text
+          style={[Type.bodyStrong, { color: choice.color }, disabled && !selected && styles.dimmed]}
+          numberOfLines={1}
+        >
           {choice.label}
         </Text>
       </Pressable>

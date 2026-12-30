@@ -58,10 +58,13 @@ export function statutValidation({ validation, empreinte: actuelle, today, delai
   motif: string;
 } {
   if (!validation) return { statut: 'jamais', motif: 'jamais validé' };
-  if (validation.empreinte !== actuelle) return { statut: 'modifie', motif: `modifié depuis la validation du ${validation.le}` };
-  if (faitNouveau && faitNouveau.date > validation.le) return { statut: 'perime', motif: `${faitNouveau.motif} le ${faitNouveau.date}` };
+  if (validation.empreinte !== actuelle)
+    return { statut: 'modifie', motif: `modifié depuis la validation du ${validation.le}` };
+  if (faitNouveau && faitNouveau.date > validation.le)
+    return { statut: 'perime', motif: `${faitNouveau.motif} le ${faitNouveau.date}` };
   const jours = (Date.parse(today) - Date.parse(validation.le)) / 86_400_000;
-  if (delaiJours !== null && jours > delaiJours) return { statut: 'perime', motif: `validé le ${validation.le}, plus de ${delaiJours} jours` };
+  if (delaiJours !== null && jours > delaiJours)
+    return { statut: 'perime', motif: `validé le ${validation.le}, plus de ${delaiJours} jours` };
   return { statut: 'valide', motif: `validé le ${validation.le} par ${validation.par}` };
 }
 

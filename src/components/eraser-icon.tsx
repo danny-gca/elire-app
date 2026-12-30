@@ -4,7 +4,13 @@ import { Colors } from '@/constants/theme';
 
 // Gomme au trait, même dessin que les icônes d'onglets (grille 512, trait 32), le petit côté grisé comme une gomme à deux faces : modifier un vote.
 export function EraserIcon({ size = 20, color }: { size?: number; color: string }) {
-  const line = { stroke: color, strokeWidth: 32, strokeLinecap: 'round', strokeLinejoin: 'round', fill: 'none' } as const;
+  const line = {
+    stroke: color,
+    strokeWidth: 32,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    fill: 'none',
+  } as const;
   return (
     <Svg width={size} height={size} viewBox="0 0 512 512">
       <G transform="translate(-16 32) rotate(-40 272 224)">
