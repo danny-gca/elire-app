@@ -27,7 +27,12 @@ function domainOf(url: string) {
 }
 
 // Contenu de la feuille « source et contexte ».
-export function PropositionDetail({ proposition, anonymous = false, underVote = false, onOpenCandidate }: PropositionDetailProps) {
+export function PropositionDetail({
+  proposition,
+  anonymous = false,
+  underVote = false,
+  onOpenCandidate,
+}: PropositionDetailProps) {
   const auteur = anonymous ? undefined : getCandidat(proposition.candidatId);
   const enjeu = proposition.enjeuId ? getEnjeu(proposition.enjeuId) : undefined;
   // Un seul signalement : il cite aussi la question commune, qui peut être la source de l'erreur.
@@ -70,12 +75,12 @@ export function PropositionDetail({ proposition, anonymous = false, underVote = 
         </Link>
       )}
 
-      {!anonymous && !underVote && <MyVoteRow id={proposition.id} kind="proposition" pendingNote="Pas encore voté : elle arrivera dans Voter" />}
+      {!anonymous && !underVote && (
+        <MyVoteRow id={proposition.id} kind="proposition" pendingNote="Pas encore voté : elle arrivera dans Voter" />
+      )}
       {!anonymous && <SharedQuestion enjeu={enjeu} />}
 
-      {anonymous && (
-        <Text style={[Type.label, styles.muted]}>L’auteur reste masqué tant que vous votez.</Text>
-      )}
+      {anonymous && <Text style={[Type.label, styles.muted]}>L’auteur reste masqué tant que vous votez.</Text>}
 
       {/* À l'aveugle, le site de la source (souvent celui du parti) n'est pas écrit. */}
       <Button
@@ -122,7 +127,9 @@ export function SharedQuestion({ enjeu, withQuestion = true }: { enjeu?: Enjeu; 
           )
         );
       })}
-      <Text style={[Type.label, styles.muted]}>Votre note sur la question compte pour chacun : à l’inverse pour qui est contre.</Text>
+      <Text style={[Type.label, styles.muted]}>
+        Votre note sur la question compte pour chacun : à l’inverse pour qui est contre.
+      </Text>
     </View>
   );
 }

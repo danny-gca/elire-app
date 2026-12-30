@@ -21,6 +21,6 @@ export const useSettingsStore = create<SettingsState>()(
       version: 1,
       storage: createJSONStorage(() => appStorage),
       partialize: ({ sons }) => ({ sons }),
-    }
-  )
+    },
+  ),
 );

@@ -92,7 +92,7 @@ export const PropositionCsvSchema = z.object({
   contexte: z.string().min(1),
 });
 
-const ref = z.string().regex(/^[PLE]-\d{2,3}$/, 'référence P-123 / L-12 / E-04 attendue');
+const ref = z.string().regex(/^[PLE]-\d{2,4}$/, 'référence P-1234 / L-12 / E-04 attendue');
 export const SensSchema = z.enum(['pour', 'contre']);
 
 export const PropositionSchema = z.object({

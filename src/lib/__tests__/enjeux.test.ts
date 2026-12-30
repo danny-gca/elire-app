@@ -2,7 +2,11 @@ import { effectiveVotes, enjeuTally, tallyText, voteTarget } from '@/lib/enjeux'
 import type { Enjeu, Proposition } from '@/schemas/dataset';
 
 const prop = (id: string, link?: { enjeuId: string; sens: 'pour' | 'contre' }) => ({ id, ...link }) as Proposition;
-const props = [prop('p1', { enjeuId: 'e1', sens: 'pour' }), prop('p2', { enjeuId: 'e1', sens: 'contre' }), prop('seule')];
+const props = [
+  prop('p1', { enjeuId: 'e1', sens: 'pour' }),
+  prop('p2', { enjeuId: 'e1', sens: 'contre' }),
+  prop('seule'),
+];
 const e1 = {
   id: 'e1',
   positions: [

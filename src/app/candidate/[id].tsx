@@ -22,7 +22,15 @@ import { candidatureText, plural, programmeText, retraitText } from '@/lib/forma
 import { manquePropositions } from '@/lib/propositions-count';
 import { MIN_VOTES_PER_CANDIDAT, scoreCandidat, scoreDetail } from '@/lib/scoring';
 import type { Loi, Proposition } from '@/schemas/dataset';
-import { getCandidat, getLoisByCandidat, getPropositionsByCandidat, lois, partis, propositions, thematiques } from '@/services/dataset';
+import {
+  getCandidat,
+  getLoisByCandidat,
+  getPropositionsByCandidat,
+  lois,
+  partis,
+  propositions,
+  thematiques,
+} from '@/services/dataset';
 import { useTuto, useTutoTarget } from '@/store/tuto-store';
 import { usePropositionVotes, useVotesStore } from '@/store/votes-store';
 
@@ -44,8 +52,11 @@ export default function CandidateScreen() {
   const props = useMemo(() => getPropositionsByCandidat(id), [id]);
   const loisVotes = useMemo(() => getLoisByCandidat(id), [id]);
   const groups = useMemo(
-    () => thematiques.map((t) => ({ theme: t, items: props.filter((p) => p.thematiqueId === t.id) })).filter((g) => g.items.length > 0),
-    [props]
+    () =>
+      thematiques
+        .map((t) => ({ theme: t, items: props.filter((p) => p.thematiqueId === t.id) }))
+        .filter((g) => g.items.length > 0),
+    [props],
   );
 
   const back = (
@@ -54,7 +65,8 @@ export default function CandidateScreen() {
       accessibilityRole="button"
       accessibilityLabel="Retour"
       hitSlop={8}
-      style={styles.back}>
+      style={styles.back}
+    >
       <Ionicons name="chevron-back" size={26} color={Colors.ink} />
     </Pressable>
   );
@@ -90,14 +102,20 @@ export default function CandidateScreen() {
           </Text>
           {/* Le classement du ministère, sourcé ; jamais le nôtre. */}
           {parti?.nuanceOfficielle ? (
-            <Pressable onPress={() => Linking.openURL(parti.nuanceOfficielle!.sourceUrl)} accessibilityRole="link" hitSlop={4}>
+            <Pressable
+              onPress={() => Linking.openURL(parti.nuanceOfficielle!.sourceUrl)}
+              accessibilityRole="link"
+              hitSlop={4}
+            >
               <Text style={[Type.label, styles.muted]}>
                 Nuance du ministère de l’Intérieur ({parti.nuanceOfficielle.election}) :{' '}
                 <Text style={[Type.labelStrong, styles.ink, styles.underline]}>{parti.nuanceOfficielle.libelle}</Text>
               </Text>
             </Pressable>
           ) : (
-            <Text style={[Type.label, styles.muted]}>Pas de nuance du ministère de l’Intérieur : le parti n’a pas été classé.</Text>
+            <Text style={[Type.label, styles.muted]}>
+              Pas de nuance du ministère de l’Intérieur : le parti n’a pas été classé.
+            </Text>
           )}
         </View>
       </View>
@@ -110,7 +128,8 @@ export default function CandidateScreen() {
         accessibilityRole="link"
         accessibilityHint="Ouvre la source de la candidature"
         hitSlop={8}
-        style={styles.link}>
+        style={styles.link}
+      >
         <Text style={[Type.labelStrong, styles.underline]}>{candidatureText(candidat.candidature)}</Text>
       </Pressable>
       {candidat.programme.url ? (
@@ -119,15 +138,23 @@ export default function CandidateScreen() {
           accessibilityRole="link"
           accessibilityHint="Ouvre le programme"
           hitSlop={8}
-          style={styles.link}>
+          style={styles.link}
+        >
           <Text style={[Type.labelStrong, styles.underline]}>{programmeText(candidat.programme)}</Text>
         </Pressable>
       ) : (
         <Text style={[Type.label, styles.muted]}>{programmeText(candidat.programme)}</Text>
       )}
       {parti?.siteWeb && (
-        <Pressable onPress={() => Linking.openURL(parti.siteWeb!)} accessibilityRole="link" hitSlop={8} style={styles.link}>
-          <Text style={[Type.labelStrong, styles.underline]}>Site du parti · {new URL(parti.siteWeb).hostname.replace(/^www\./, '')}</Text>
+        <Pressable
+          onPress={() => Linking.openURL(parti.siteWeb!)}
+          accessibilityRole="link"
+          hitSlop={8}
+          style={styles.link}
+        >
+          <Text style={[Type.labelStrong, styles.underline]}>
+            Site du parti · {new URL(parti.siteWeb).hostname.replace(/^www\./, '')}
+          </Text>
         </Pressable>
       )}
 
@@ -138,7 +165,8 @@ export default function CandidateScreen() {
             onPress={() => Linking.openURL(candidat.retrait!.sourceUrl)}
             accessibilityRole="link"
             accessibilityHint="Ouvre la source du retrait"
-            hitSlop={8}>
+            hitSlop={8}
+          >
             <Text style={[Type.bodyStrong, styles.underline]}>{retraitText(candidat.retrait.date)}</Text>
           </Pressable>
           {soutien && (
@@ -149,7 +177,8 @@ export default function CandidateScreen() {
             </Pressable>
           )}
           <Text style={[Type.label, styles.muted]}>
-            Ses propositions et ses votes restent ici en archive : ils ne sont plus posés dans Voter ni comptés dans le Classement.
+            Ses propositions et ses votes restent ici en archive : ils ne sont plus posés dans Voter ni comptés dans le
+            Classement.
           </Text>
         </View>
       ) : (
@@ -160,14 +189,21 @@ export default function CandidateScreen() {
           onPress={() => setCalcul(true)}
           accessibilityRole={score.score === null ? undefined : 'button'}
           accessibilityHint="Montre le détail du calcul"
-          accessibilityLabel={score.score === null ? 'Accord : pas encore évalué' : `Accord avec vos votes : ${score.score} %, sur ${plural(score.totalVotes, 'vote')}`}
-          style={({ pressed }) => [styles.accord, pressed && { backgroundColor: Colors.pressed }]}>
+          accessibilityLabel={
+            score.score === null
+              ? 'Accord : pas encore évalué'
+              : `Accord avec vos votes : ${score.score} %, sur ${plural(score.totalVotes, 'vote')}`
+          }
+          style={({ pressed }) => [styles.accord, pressed && { backgroundColor: Colors.pressed }]}
+        >
           {/* En-tête : le score en grand à gauche, sa fiabilité dans l'angle. */}
           <View style={styles.accordHead}>
             <View style={styles.accordScore}>
               <Text style={[Type.label, styles.muted]}>Accord avec vos votes</Text>
               {score.score === null ? (
-                <Text style={[Type.bodyStrong, styles.ink]}>Pas encore évalué : votez sur ses propositions à l’aveugle.</Text>
+                <Text style={[Type.bodyStrong, styles.ink]}>
+                  Pas encore évalué : votez sur ses propositions à l’aveugle.
+                </Text>
               ) : (
                 <Text style={[Type.screenTitle, Numeric, styles.ink]}>{score.score} %</Text>
               )}
@@ -180,9 +216,13 @@ export default function CandidateScreen() {
               <View style={styles.accordCols}>
                 <View style={styles.accordCol}>
                   <Text style={[Type.label, styles.muted]}>Programme</Text>
-                  <Text style={[Type.bodyStrong, Numeric, styles.ink]}>{score.programme.score === null ? '-' : `${score.programme.score} %`}</Text>
+                  <Text style={[Type.bodyStrong, Numeric, styles.ink]}>
+                    {score.programme.score === null ? '-' : `${score.programme.score} %`}
+                  </Text>
                   <Text style={[Type.label, Numeric, styles.muted]}>
-                    {score.programme.score === null ? 'aucune proposition votée' : `${score.programme.count} sur ${plural(props.length, 'proposition')}`}
+                    {score.programme.score === null
+                      ? 'aucune proposition votée'
+                      : `${score.programme.count} sur ${plural(props.length, 'proposition')}`}
                   </Text>
                 </View>
                 <View style={[styles.accordCol, styles.accordColRule]}>
@@ -218,14 +258,20 @@ export default function CandidateScreen() {
         value={onglet}
         onChange={setOnglet}
         segments={[
-          { value: 'programme', label: candidat.retrait ? 'Propositions (archive)' : 'Programme 2027', count: props.length },
+          {
+            value: 'programme',
+            label: candidat.retrait ? 'Propositions (archive)' : 'Programme 2027',
+            count: props.length,
+          },
           { value: 'lois', label: 'Votes au Parlement', count: loisVotes.length },
         ]}
       />
 
       {onglet === 'programme' ? (
         <View style={styles.section}>
-          {!candidat.retrait && manquePropositions(props.length) && <Text style={[Type.label, styles.muted]}>{manquePropositions(props.length)}</Text>}
+          {!candidat.retrait && manquePropositions(props.length) && (
+            <Text style={[Type.label, styles.muted]}>{manquePropositions(props.length)}</Text>
+          )}
           {groups.map((g) => (
             <View key={g.theme.id} style={styles.group}>
               <View style={styles.groupHeader}>
@@ -248,15 +294,21 @@ export default function CandidateScreen() {
         <View style={styles.empty}>
           <Text style={[Type.bodyStrong, styles.ink]}>N’a pas siégé sur ces scrutins.</Text>
           <Text style={[Type.body, styles.soft]}>
-            Aucun des {plural(lois.length, 'texte')} suivis n’a été voté par ce candidat ou son groupe : seuls les élus siégeant au
-            Parlement ont des votes.
+            Aucun des {plural(lois.length, 'texte')} suivis n’a été voté par ce candidat ou son groupe : seuls les élus
+            siégeant au Parlement ont des votes.
           </Text>
           <Button label="Voir tous les scrutins" onPress={() => router.navigate('/lois')} />
         </View>
       ) : (
         <View style={styles.section}>
           {loisVotes.map(({ loi }) => (
-            <LoiCard key={loi.id} loi={loi} candidatId={candidat.id} userVote={loiVotes[loi.id]} onPress={() => setSelectedLoi(loi)} />
+            <LoiCard
+              key={loi.id}
+              loi={loi}
+              candidatId={candidat.id}
+              userVote={loiVotes[loi.id]}
+              onPress={() => setSelectedLoi(loi)}
+            />
           ))}
         </View>
       )}

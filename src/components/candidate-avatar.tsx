@@ -6,7 +6,15 @@ import { Colors, Type } from '@/constants/theme';
 import type { Candidat } from '@/schemas/dataset';
 
 // Photo locale, sinon initiales : jamais de visage tiers en repli. `ring` : anneau à la couleur du parti.
-export function CandidateAvatar({ candidat, size = 40, ring }: { candidat: Pick<Candidat, 'id' | 'avatar'>; size?: number; ring?: string }) {
+export function CandidateAvatar({
+  candidat,
+  size = 40,
+  ring,
+}: {
+  candidat: Pick<Candidat, 'id' | 'avatar'>;
+  size?: number;
+  ring?: string;
+}) {
   const source = CandidateImages[candidat.id];
   const shape = { width: size, height: size, borderRadius: size / 2 };
 
@@ -14,7 +22,9 @@ export function CandidateAvatar({ candidat, size = 40, ring }: { candidat: Pick<
     <Image source={source} style={[shape, styles.photo]} contentFit="cover" accessibilityIgnoresInvertColors />
   ) : (
     <View style={[shape, styles.initials]}>
-      <Text style={{ color: Colors.graphite, fontFamily: Type.labelStrong.fontFamily, fontSize: size * 0.36 }}>{candidat.avatar}</Text>
+      <Text style={{ color: Colors.graphite, fontFamily: Type.labelStrong.fontFamily, fontSize: size * 0.36 }}>
+        {candidat.avatar}
+      </Text>
     </View>
   );
   if (!ring) {
@@ -22,7 +32,11 @@ export function CandidateAvatar({ candidat, size = 40, ring }: { candidat: Pick<
   }
   // Anneau de 2pt séparé du visage par 2pt de feuille.
   const outer = size + 8;
-  return <View style={[styles.ring, { width: outer, height: outer, borderRadius: outer / 2, borderColor: ring }]}>{face}</View>;
+  return (
+    <View style={[styles.ring, { width: outer, height: outer, borderRadius: outer / 2, borderColor: ring }]}>
+      {face}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({

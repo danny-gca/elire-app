@@ -1,7 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -43,7 +50,14 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
     target.measureLayout(inner.current, (_x, y, _w, h) => {
       // Le contenu commence après la marge du haut ; un peu d'air sous l'élément.
       const { offset, height: seen } = view.current;
-      const to = revealOffset({ top: Spacing.two + y, height: h, offset, seen, airBelow: Spacing.three, airAbove: Spacing.one });
+      const to = revealOffset({
+        top: Spacing.two + y,
+        height: h,
+        offset,
+        seen,
+        airBelow: Spacing.three,
+        airAbove: Spacing.one,
+      });
       if (to !== null) {
         scroll.current?.scrollTo({ y: to, animated: true });
       }
@@ -82,7 +96,9 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
   }, [visible, ios, reducedMotion, progress, drag]);
 
   const backdropStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
-  const panelStyle = useAnimatedStyle(() => ({ transform: [{ translateY: (1 - progress.value) * height + drag.value }] }));
+  const panelStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: (1 - progress.value) * height + drag.value }],
+  }));
 
   const header = (
     <View>
@@ -96,7 +112,13 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
         <Text style={[Type.bodyStrong, styles.title]} accessibilityRole="header" numberOfLines={1}>
           {title}
         </Text>
-        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Fermer" style={styles.close} hitSlop={8}>
+        <Pressable
+          onPress={onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Fermer"
+          style={styles.close}
+          hitSlop={8}
+        >
           <Text style={[Type.bodyStrong, { color: Colors.ink }]}>Fermer</Text>
         </Pressable>
       </View>
@@ -113,7 +135,8 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
       onLayout={(e) => {
         view.current.height = e.nativeEvent.layout.height;
       }}
-      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.three }]}>
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.three }]}
+    >
       <View ref={inner} style={styles.inner}>
         <RevealContext.Provider value={reveal}>{children}</RevealContext.Provider>
       </View>
@@ -139,7 +162,10 @@ export function Sheet({ visible, title, onClose, children }: SheetProps) {
         <Animated.View style={[StyleSheet.absoluteFill, styles.backdrop, backdropStyle]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Fermer" />
         </Animated.View>
-        <Animated.View style={[styles.panel, { maxHeight: '88%' }, panelStyle]} onLayout={(e) => setPanelHeight(e.nativeEvent.layout.height)}>
+        <Animated.View
+          style={[styles.panel, { maxHeight: '88%' }, panelStyle]}
+          onLayout={(e) => setPanelHeight(e.nativeEvent.layout.height)}
+        >
           <GestureDetector gesture={pan}>{header}</GestureDetector>
           {content}
         </Animated.View>

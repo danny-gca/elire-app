@@ -3,7 +3,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Papa from 'papaparse';
 
-import { DELAIS, empreinte, noteHistorique, statutValidation, type Genre, type StatutValidation, type Validateur, type Validation } from '../src/lib/validation.ts';
+import {
+  DELAIS,
+  empreinte,
+  noteHistorique,
+  statutValidation,
+  type Genre,
+  type StatutValidation,
+  type Validateur,
+  type Validation,
+} from '../src/lib/validation.ts';
 
 const DATA_DIR = path.resolve(import.meta.dirname, '..', 'data');
 const CSV_DIR = path.join(DATA_DIR, 'candidats');
@@ -50,7 +59,12 @@ function csvContenu(row: Record<string, string>): Record<string, string> {
 
 function csvValidation(row: Record<string, string>): Validation | undefined {
   if (!row.valide_le) return undefined;
-  return { le: row.valide_le, par: row.valide_par as Validateur, empreinte: row.valide_empreinte, note: row.valide_note || undefined };
+  return {
+    le: row.valide_le,
+    par: row.valide_par as Validateur,
+    empreinte: row.valide_empreinte,
+    note: row.valide_note || undefined,
+  };
 }
 
 /** Tous les éléments de data/ avec leur statut de validation au jour `today`. */
@@ -62,7 +76,10 @@ export function elements(today: string): Element[] {
   const partisEnLice = new Set(candidats.filter((c) => !c.retrait).map((c) => c.partiId));
   const out: Element[] = [];
 
-  for (const file of fs.readdirSync(CSV_DIR).filter((f) => f.endsWith('.csv')).sort()) {
+  for (const file of fs
+    .readdirSync(CSV_DIR)
+    .filter((f) => f.endsWith('.csv'))
+    .sort()) {
     const candidatId = file.replace(/\.csv$/, '');
     for (const row of csvRows(file)) {
       const emp = empreinte(csvContenu(row));
@@ -82,11 +99,25 @@ export function elements(today: string): Element[] {
   for (const [genre, file] of Object.entries(JSON_FILES) as [Exclude<Genre, 'proposition'>, string][]) {
     for (const item of readJson(file)) {
       const emp = empreinte(contenu(item));
-      const archive = (genre === 'candidat' && retires.has(item.id)) || (genre === 'parti' && !partisEnLice.has(item.id));
+      const archive =
+        (genre === 'candidat' && retires.has(item.id)) || (genre === 'parti' && !partisEnLice.has(item.id));
       const delaiJours =
-        genre === 'loi' ? (item.statut === 'en_cours' ? DELAIS.loiEnCours : null) : genre === 'enjeu' || archive ? null : DELAIS[genre];
+        genre === 'loi'
+          ? item.statut === 'en_cours'
+            ? DELAIS.loiEnCours
+            : null
+          : genre === 'enjeu' || archive
+            ? null
+            : DELAIS[genre];
       const s = statutValidation({ validation: item.validation, empreinte: emp, today, delaiJours });
-      out.push({ genre, id: item.id, candidatId: genre === 'candidat' ? item.id : undefined, empreinte: emp, validation: item.validation, ...s });
+      out.push({
+        genre,
+        id: item.id,
+        candidatId: genre === 'candidat' ? item.id : undefined,
+        empreinte: emp,
+        validation: item.validation,
+        ...s,
+      });
     }
   }
   return out;
@@ -113,7 +144,9 @@ function ensureCsvColumns(file: string): void {
   const p = path.join(CSV_DIR, file);
   const lines = fs.readFileSync(p, 'utf-8').split('\n');
   if (lines[0].includes('valide_le')) return;
-  const out = lines.map((line, i) => (line.trim() === '' ? line : i === 0 ? `${line},${CSV_VALIDATION.join(',')}` : `${line},,,,`));
+  const out = lines.map((line, i) =>
+    line.trim() === '' ? line : i === 0 ? `${line},${CSV_VALIDATION.join(',')}` : `${line},,,,`,
+  );
   fs.writeFileSync(p, out.join('\n'));
 }
 
@@ -141,7 +174,12 @@ export function ecrireValidations(cibles: Element[], par: Validateur, le: string
       const val = ids.get(fields[0]);
       if (!val) return line;
       const row = Object.fromEntries(header.map((h, j) => [h, fields[j] ?? '']));
-      Object.assign(row, { valide_le: val.le, valide_par: val.par, valide_empreinte: val.empreinte, valide_note: val.note ?? '' });
+      Object.assign(row, {
+        valide_le: val.le,
+        valide_par: val.par,
+        valide_empreinte: val.empreinte,
+        valide_note: val.note ?? '',
+      });
       return Papa.unparse([header.map((h) => row[h])], { newline: '' });
     });
     fs.writeFileSync(p, out.join('\n'));
@@ -155,7 +193,10 @@ export function ecrireValidations(cibles: Element[], par: Validateur, le: string
       const val = ids.get(item.id);
       if (val) item.validation = val;
     }
-    fs.writeFileSync(path.join(DATA_DIR, file), genre === 'enjeu' ? formatEnjeux(items) : `${JSON.stringify(items, null, 2)}\n`);
+    fs.writeFileSync(
+      path.join(DATA_DIR, file),
+      genre === 'enjeu' ? formatEnjeux(items) : `${JSON.stringify(items, null, 2)}\n`,
+    );
   }
 }
 

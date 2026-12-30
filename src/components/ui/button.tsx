@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, Text, type GestureResponderEvent, type StyleProp
 import type { DerivedValue, SharedValue } from 'react-native-reanimated';
 
 import { CountdownFill } from '@/components/countdown-fill';
-import { Colors, MinTarget, Radius, Spacing, Type } from '@/constants/theme';
+import { Colors, Markers, MinTarget, Radius, Spacing, Type, type Marker } from '@/constants/theme';
+import { useVotesStore } from '@/store/votes-store';
 
 type Variant = 'primary' | 'secondary' | 'quiet' | 'danger';
 
@@ -19,15 +20,61 @@ interface ButtonProps {
   countdown?: SharedValue<number> | DerivedValue<number>;
 }
 
-const VARIANTS: Record<Variant, { bg: string; pressedBg: string; fg: string; border: string; countdown: string }> = {
-  primary: { bg: Colors.ink, pressedBg: Colors.inkSoft, fg: Colors.sheet, border: Colors.ink, countdown: Colors.graphite },
-  secondary: { bg: Colors.sheet, pressedBg: Colors.pressed, fg: Colors.ink, border: Colors.rule, countdown: Colors.ruleSoft },
-  quiet: { bg: 'transparent', pressedBg: Colors.pressed, fg: Colors.ink, border: 'transparent', countdown: Colors.ruleSoft },
-  danger: { bg: Colors.negativeSoft, pressedBg: Colors.negativePressed, fg: Colors.negative, border: Colors.negative, countdown: Colors.negativePressed },
+interface VariantColors {
+  bg: string;
+  pressedBg: string;
+  fg: string;
+  border: string;
+  countdown: string;
+}
+
+const VARIANTS: Record<Exclude<Variant, 'primary'>, VariantColors> = {
+  secondary: {
+    bg: Colors.sheet,
+    pressedBg: Colors.pressed,
+    fg: Colors.ink,
+    border: Colors.graphite,
+    countdown: Colors.ruleSoft,
+  },
+  quiet: {
+    bg: 'transparent',
+    pressedBg: Colors.pressed,
+    fg: Colors.ink,
+    border: 'transparent',
+    countdown: Colors.ruleSoft,
+  },
+  danger: {
+    bg: Colors.negativeSoft,
+    pressedBg: Colors.negativePressed,
+    fg: Colors.negative,
+    border: Colors.negative,
+    countdown: Colors.negativePressed,
+  },
 };
 
-export function Button({ label, onPress, variant = 'secondary', icon, disabled, accessibilityHint, style, countdown }: ButtonProps) {
-  const v = VARIANTS[variant];
+// L'action principale prend le surligneur du lecteur ; sous un compte à rebours, la couleur se retire sur son fond clair.
+function primaryColors(marker: Marker, counting: boolean): VariantColors {
+  return {
+    bg: counting ? marker.pale : marker.solid,
+    pressedBg: marker.pressed,
+    fg: Colors.ink,
+    border: counting ? marker.solid : 'transparent',
+    countdown: marker.solid,
+  };
+}
+
+export function Button({
+  label,
+  onPress,
+  variant = 'secondary',
+  icon,
+  disabled,
+  accessibilityHint,
+  style,
+  countdown,
+}: ButtonProps) {
+  const marker = useVotesStore((s) => s.marker);
+  const v = variant === 'primary' ? primaryColors(Markers[marker], !!countdown) : VARIANTS[variant];
   return (
     <Pressable
       onPress={onPress}
@@ -41,7 +88,8 @@ export function Button({ label, onPress, variant = 'secondary', icon, disabled, 
         countdown && styles.clip,
         { backgroundColor: pressed ? v.pressedBg : v.bg, borderColor: v.border, opacity: disabled ? 0.45 : 1 },
         style,
-      ]}>
+      ]}
+    >
       {countdown && <CountdownFill remaining={countdown} color={v.countdown} />}
       {icon && <Ionicons name={icon} size={18} color={v.fg} />}
       <Text style={[Type.bodyStrong, { color: v.fg }]}>{label}</Text>

@@ -2,7 +2,10 @@ import { programmeReminders } from '@/lib/programme-check';
 
 const candidat = (id: string, annonce?: string) => ({
   id,
-  programme: { statut: 'partiel', ...(annonce ? { annonce: { date: annonce, sourceUrl: 'https://exemple.fr/annonce' } } : {}) },
+  programme: {
+    statut: 'partiel',
+    ...(annonce ? { annonce: { date: annonce, sourceUrl: 'https://exemple.fr/annonce' } } : {}),
+  },
 });
 
 describe('programmeReminders', () => {

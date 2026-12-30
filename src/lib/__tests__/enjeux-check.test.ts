@@ -15,16 +15,72 @@ const enjeu = (id: string, positions: [string, 'pour' | 'contre'][], thematiqueI
 
 describe('checkEnjeux', () => {
   it('accepte un enjeu à deux candidats', () => {
-    expect(checkEnjeux([enjeu('ok', [['p1', 'pour'], ['p2', 'contre']])], props, themes)).toEqual([]);
+    expect(
+      checkEnjeux(
+        [
+          enjeu('ok', [
+            ['p1', 'pour'],
+            ['p2', 'contre'],
+          ]),
+        ],
+        props,
+        themes,
+      ),
+    ).toEqual([]);
   });
 
   it.each([
-    ['proposition inconnue', [enjeu('e1', [['p1', 'pour'], ['px', 'pour']])]],
+    [
+      'proposition inconnue',
+      [
+        enjeu('e1', [
+          ['p1', 'pour'],
+          ['px', 'pour'],
+        ]),
+      ],
+    ],
     ['une seule position', [enjeu('e1', [['p1', 'pour']])]],
-    ['deux positions du même candidat', [enjeu('e1', [['p1', 'pour'], ['p3', 'pour'], ['p2', 'pour']])]],
-    ['thème différent', [enjeu('e1', [['p1', 'pour'], ['p4', 'pour']])]],
-    ['thème inconnu', [enjeu('e1', [['p1', 'pour'], ['p2', 'pour']], 'zzz')]],
-    ['aucune position « pour »', [enjeu('e1', [['p1', 'contre'], ['p2', 'contre']])]],
+    [
+      'deux positions du même candidat',
+      [
+        enjeu('e1', [
+          ['p1', 'pour'],
+          ['p3', 'pour'],
+          ['p2', 'pour'],
+        ]),
+      ],
+    ],
+    [
+      'thème différent',
+      [
+        enjeu('e1', [
+          ['p1', 'pour'],
+          ['p4', 'pour'],
+        ]),
+      ],
+    ],
+    [
+      'thème inconnu',
+      [
+        enjeu(
+          'e1',
+          [
+            ['p1', 'pour'],
+            ['p2', 'pour'],
+          ],
+          'zzz',
+        ),
+      ],
+    ],
+    [
+      'aucune position « pour »',
+      [
+        enjeu('e1', [
+          ['p1', 'contre'],
+          ['p2', 'contre'],
+        ]),
+      ],
+    ],
   ])('refuse : %s', (_, enjeux) => {
     const errors = checkEnjeux(enjeux, props, themes);
     expect(errors.length).toBeGreaterThan(0);
@@ -32,7 +88,20 @@ describe('checkEnjeux', () => {
   });
 
   it('refuse une proposition dans deux enjeux', () => {
-    const errors = checkEnjeux([enjeu('e1', [['p1', 'pour'], ['p2', 'pour']]), enjeu('e2', [['p1', 'pour'], ['p2', 'contre']])], props, themes);
+    const errors = checkEnjeux(
+      [
+        enjeu('e1', [
+          ['p1', 'pour'],
+          ['p2', 'pour'],
+        ]),
+        enjeu('e2', [
+          ['p1', 'pour'],
+          ['p2', 'contre'],
+        ]),
+      ],
+      props,
+      themes,
+    );
     expect(errors.some((e) => e.includes('e2') && e.includes('p1'))).toBe(true);
   });
 });

@@ -32,7 +32,7 @@ Un programme 2022 reste utilisable tant qu'aucun programme 2027 n'est publié ; 
 id,thematique_id,sujet_id,titre,description,source_url,date_declaration,type_source,contexte
 ```
 
-- `id` : `prop-<initiales>-<n>` (ex. `prop-mt-7`), jamais réutilisé.
+- `id` : `prop-<initiales>-<n>` (ex. `prop-mt-7`), jamais réutilisé ; une mesure remplacée ou changée au fond prend un nouvel `id` (CONTRIBUTING, règle 17).
 - `thematique_id` : un id de `data/thematiques.json`.
 - `sujet_id` : un id de `data/sujets.json` (section « Rattacher une question à son sujet »).
 - `titre` : la mesure, courte et neutre.
@@ -50,7 +50,7 @@ id,thematique_id,sujet_id,titre,description,source_url,date_declaration,type_sou
 `data/lois.json`, un objet :
 
 - `id` : `<sujet>-<annee>` ; `thematiqueId` ; `nature` (`projet_loi`, `proposition_loi`, `motion_censure`, `declaration_gouvernement`, `resolution`, `texte_europeen`) ; `chambre` (`assemblee_nationale`, `senat`, `parlement_europeen`) ; `dateVote` ; `statut` (`adoptee`, `rejetee`, `en_cours`) ; `titre` ; `question` (posée à l'aveugle, sans nom de candidat, de parti ni de loi éponyme, sans résultat ; formulée de façon directe et affirmative, sans double négation ni tournure de rejet procédural comme « Rejet de... » : répondre « Pour » doit signifier sans ambiguïté être favorable à la mesure sur le fond, quitte à normaliser si le scrutin officiel était une motion de rejet) ; `enjeu` (ce que fait le texte, sans nom ni résultat) ; `resume` factuel ; `sourceOfficielleUrl` = la page du scrutin.
-- `votes` : une entrée par candidat concerné, `position` (`pour`, `contre`, `abstention`), `typeVote` (`individuel` si le candidat a voté lui-même, sinon `groupe_parti` : majorité du groupe où siègent les élus de son parti (aucun si c'est le groupe du parti d'un autre candidat), sa délégation française au Parlement européen, avec `groupe` et `groupeNom` à la date ; égalité : vote retiré), `explication` factuelle, `sourceUrl` du même scrutin.
+- `votes` : une entrée par candidat concerné, `position` (`pour`, `contre`, `abstention`), `typeVote` (`individuel` si le candidat a voté lui-même, sinon `groupe_parti` : majorité du groupe où siègent les élus de son parti (aucun si c'est le groupe du parti d'un autre candidat en lice), sa délégation française au Parlement européen, avec `groupe` et `groupeNom` à la date ; égalité : vote retiré), `explication` factuelle, `sourceUrl` du même scrutin.
 - Choisir des scrutins publics à résultats nominatifs, sur des sujets des thèmes de l'app, qui concernent plusieurs candidats.
 
 ## Ajouter un enjeu commun
@@ -59,7 +59,7 @@ Une question neutre qui réunit des propositions de plusieurs candidats (`data/e
 
 1. `npm run build:data`, puis `npm run find:enjeux` (option `--seuil=0.2` pour élargir) : le rapport `docs/enjeux-candidats.md` liste par thème les groupes de propositions proches ou opposées. Un tri à relire, jamais une décision.
 2. Garder un groupe seulement si chaque proposition porte la même idée (« pour ») ou dit explicitement l'inverse (« contre » : supprimer, quitter, démanteler). Ne rien déduire d'un silence. Une proposition qui mêle deux idées reste seule tant qu'elle n'est pas réécrite sur une.
-3. Proposer à Danny chaque enjeu (question, positions, sens) et attendre sa validation avant de l'écrire.
+3. Même idée chez au moins 2 candidats : créer la question commune ; idée différente : écrire la raison dans `questions-distinctes.json`. Donner la liste à Danny dans le compte rendu.
 4. Écrire l'objet : `id` (kebab-case), `thematiqueId` (celui de toutes ses propositions), `question` (130 caractères au plus, anonyme, formulée comme le changement que propose le plus de candidats), `enjeu` (ce que tranche la question, 220 caractères au plus, sans chiffre propre à un candidat), `positions` : `{ "propositionId": "prop-…", "sens": "pour" | "contre" }`, au moins 2 candidats différents, une position par candidat.
 5. Une proposition n'est que dans un enjeu ; les numéros `E-xx` sont attribués par le build.
 

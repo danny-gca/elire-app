@@ -1,4 +1,13 @@
-import { candidats, candidatsRetires, getCandidat, getLoisByCandidat, getPropositionsByCandidat, lois, propositions, questions } from '@/services/dataset';
+import {
+  candidats,
+  candidatsRetires,
+  getCandidat,
+  getLoisByCandidat,
+  getPropositionsByCandidat,
+  lois,
+  propositions,
+  questions,
+} from '@/services/dataset';
 
 // Candidature retirée : archive sur la fiche, absente de Voter, du Classement et des scrutins.
 describe('candidats retirés', () => {

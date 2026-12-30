@@ -14,7 +14,15 @@ import { extname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const args = Object.fromEntries(
-  process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith('--') ? [...acc, [a.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? 'true' : all[i + 1]]] : acc), [])
+  process.argv
+    .slice(2)
+    .reduce(
+      (acc, a, i, all) =>
+        a.startsWith('--')
+          ? [...acc, [a.slice(2), all[i + 1]?.startsWith('--') || all[i + 1] === undefined ? 'true' : all[i + 1]]]
+          : acc,
+      [],
+    ),
 );
 const dists = (args.dist ?? 'dist').split(',').map((d) => resolve(d));
 const runs = Number(args.runs ?? 1);
@@ -23,7 +31,9 @@ const reducedMotion = args['reduced-motion'] === 'true';
 const scenarios = (args.scenarios ?? 'votes,rapide,retour,tiroirs,bilan,visites,fin').split(',');
 const chromeBin = args.chrome ?? process.env.CHROME ?? 'google-chrome';
 const baseUrl = JSON.parse(readFileSync(join(root, 'app.json'), 'utf8')).expo.experiments?.baseUrl ?? '';
-const onboardingVersion = Number(/ONBOARDING_VERSION = (\d+)/.exec(readFileSync(join(root, 'src/store/votes-store.ts'), 'utf8'))[1]);
+const onboardingVersion = Number(
+  /ONBOARDING_VERSION = (\d+)/.exec(readFileSync(join(root, 'src/store/votes-store.ts'), 'utf8'))[1],
+);
 const tutos = JSON.parse(readFileSync(join(root, 'src/constants/tutos.json'), 'utf8')).map((t) => t.id);
 
 // Ordre des questions figé (Math.random à graine fixe), présentation et astuces déjà vues.
@@ -43,7 +53,10 @@ const finState = {
   state: {
     onboardingVersion,
     votes: Object.fromEntries([
-      ...data.propositions.filter((p) => !p.enjeuId).slice(1).map((p, i) => [p.id, notes[i % notes.length]]),
+      ...data.propositions
+        .filter((p) => !p.enjeuId)
+        .slice(1)
+        .map((p, i) => [p.id, notes[i % notes.length]]),
       ...data.enjeux.map((e) => [e.id, 1]),
     ]),
     loiVotes: Object.fromEntries(data.lois.map((l) => [l.id, 'pour'])),
@@ -59,8 +72,14 @@ async function scenario(name) {
   const button = (re) =>
     [...document.querySelectorAll('[role="button"], button')]
       .filter(visible)
-      .find((b) => re.test(b.getAttribute('aria-label') || b.textContent || '') && b.getAttribute('aria-disabled') !== 'true' && !b.disabled);
-  const heading = () => [...document.querySelectorAll('[role="heading"], h1')].filter(visible).map((h) => h.textContent)[0] ?? '';
+      .find(
+        (b) =>
+          re.test(b.getAttribute('aria-label') || b.textContent || '') &&
+          b.getAttribute('aria-disabled') !== 'true' &&
+          !b.disabled,
+      );
+  const heading = () =>
+    [...document.querySelectorAll('[role="heading"], h1')].filter(visible).map((h) => h.textContent)[0] ?? '';
   const until = async (fn, max = 8000) => {
     const t0 = performance.now();
     while (performance.now() - t0 < max) {
@@ -72,19 +91,43 @@ async function scenario(name) {
     return null;
   };
   const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const VOTE = /^Pour, \+1|^Pour$/;
+  const VOTE = /^Plutôt d’accord$|^Pour$/;
   // Écart entre « A voté ! » et le haut du bandeau de vote (17 px attendus).
   const gaps = [];
   const checkGap = (step) => {
-    const last = [...document.querySelectorAll('[aria-label^="A voté"]')].find((e) => getComputedStyle(e.parentElement).opacity !== '0');
+    const last = [...document.querySelectorAll('[aria-label^="A voté"]')].find(
+      (e) => getComputedStyle(e.parentElement).opacity !== '0',
+    );
     const dock = [...document.querySelectorAll('[role="button"], button')]
-      .filter((b) => visible(b) && /^Jamais|^Pour|^Contre|Question suivante/.test(b.getAttribute('aria-label') || b.textContent || ''))
+      .filter(
+        (b) =>
+          visible(b) &&
+          /d’accord$|^Pour$|^Contre$|Question suivante/.test(b.getAttribute('aria-label') || b.textContent || ''),
+      )
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
     if (last && dock) {
       const px = Math.round(dock.getBoundingClientRect().top - last.getBoundingClientRect().bottom);
-      const box = (el) => el && (({ top, bottom }) => `${Math.round(top)}-${Math.round(bottom)}`)(el.getBoundingClientRect());
-      const chain = (el, n) => Array.from({ length: n }, () => (el = el?.parentElement)).map(box).join(' < ');
-      gaps.push({ step, px, bouton: (dock.getAttribute('aria-label') || dock.textContent).slice(0, 20), question: heading().slice(0, 40), ...(px > 24 && { aVote: `${box(last)} < ${chain(last, 4)}`, bandeau: `${box(dock)} < ${chain(dock, 5)}`, tous: [...document.querySelectorAll('[aria-label^="A voté"]')].map((e) => { const p = e.parentElement; const cs = getComputedStyle(p); return `${box(e)} op=${cs.opacity} pos=${cs.position} dummy=${!!p.isDummy} anim=${cs.animationName} vis=${getComputedStyle(e).visibility} ${e.getAttribute('aria-label').slice(9, 30)}`; }) }) });
+      const box = (el) =>
+        el && (({ top, bottom }) => `${Math.round(top)}-${Math.round(bottom)}`)(el.getBoundingClientRect());
+      const chain = (el, n) =>
+        Array.from({ length: n }, () => (el = el?.parentElement))
+          .map(box)
+          .join(' < ');
+      gaps.push({
+        step,
+        px,
+        bouton: (dock.getAttribute('aria-label') || dock.textContent).slice(0, 20),
+        question: heading().slice(0, 40),
+        ...(px > 24 && {
+          aVote: `${box(last)} < ${chain(last, 4)}`,
+          bandeau: `${box(dock)} < ${chain(dock, 5)}`,
+          tous: [...document.querySelectorAll('[aria-label^="A voté"]')].map((e) => {
+            const p = e.parentElement;
+            const cs = getComputedStyle(p);
+            return `${box(e)} op=${cs.opacity} pos=${cs.position} dummy=${!!p.isDummy} anim=${cs.animationName} vis=${getComputedStyle(e).visibility} ${e.getAttribute('aria-label').slice(9, 30)}`;
+          }),
+        }),
+      });
     }
   };
   const voteOnce = async () => {
@@ -206,7 +249,10 @@ async function scenario(name) {
       await voteOnce();
     }
     button(/10 questions de plus/)?.click();
-    const tab = (label) => [...document.querySelectorAll('[role="tab"]')].find((t) => t.textContent.includes(label) || (t.getAttribute('aria-label') || '').includes(label));
+    const tab = (label) =>
+      [...document.querySelectorAll('[role="tab"]')].find(
+        (t) => t.textContent.includes(label) || (t.getAttribute('aria-label') || '').includes(label),
+      );
     const step = async (label, act, done) => {
       const t0 = performance.now();
       try {
@@ -220,17 +266,66 @@ async function scenario(name) {
       out[label] = ok === null ? 'échec' : Math.round(performance.now() - t0);
       await sleep(500);
     };
-    const link = (re) => [...document.querySelectorAll('[role="link"], a')].filter(visible).find((l) => re.test(l.getAttribute('aria-label') || ''));
-    await step('cahier', () => tab('Cahier').click(), () => location.pathname.endsWith('/cahier') && link(/Rang \d|pas encore classé/));
-    await step('ficheCandidat', () => link(/Rang \d|pas encore classé/).click(), () => location.pathname.includes('/candidate/') && heading());
-    await step('retourCahier', () => history.back(), () => location.pathname.endsWith('/cahier') && link(/Rang \d|pas encore classé/));
-    await step('lois', () => tab('Lois').click(), () => /Votes réels au Parlement/.test(document.body.innerText) && document.querySelector('[aria-roledescription], [role="button"][aria-label], [role="button"]'));
-    await step('ficheScrutin', () => [...document.querySelectorAll('[role="button"]')].filter(visible).find((b) => /^\s*\S/.test(b.textContent) && b.textContent.length > 40)?.click(), () => button(/^Fermer$/));
-    await step('fermerScrutin', () => button(/^Fermer$/).click(), () => !button(/^Fermer$/));
-    await step('explorer', () => tab('Explorer').click(), () => link(/votées sur/));
-    await step('pageTheme', () => link(/votées sur/).click(), () => location.pathname.includes('/theme/') && heading());
-    await step('retourExplorer', () => history.back(), () => link(/votées sur/));
-    await step('voter', () => tab('Voter').click(), () => button(VOTE));
+    const link = (re) =>
+      [...document.querySelectorAll('[role="link"], a')]
+        .filter(visible)
+        .find((l) => re.test(l.getAttribute('aria-label') || ''));
+    await step(
+      'cahier',
+      () => tab('Cahier').click(),
+      () => location.pathname.endsWith('/cahier') && link(/Rang \d|pas encore classé/),
+    );
+    await step(
+      'ficheCandidat',
+      () => link(/Rang \d|pas encore classé/).click(),
+      () => location.pathname.includes('/candidate/') && heading(),
+    );
+    await step(
+      'retourCahier',
+      () => history.back(),
+      () => location.pathname.endsWith('/cahier') && link(/Rang \d|pas encore classé/),
+    );
+    await step(
+      'lois',
+      () => tab('Lois').click(),
+      () =>
+        /Votes réels au Parlement/.test(document.body.innerText) &&
+        document.querySelector('[aria-roledescription], [role="button"][aria-label], [role="button"]'),
+    );
+    await step(
+      'ficheScrutin',
+      () =>
+        [...document.querySelectorAll('[role="button"]')]
+          .filter(visible)
+          .find((b) => /^\s*\S/.test(b.textContent) && b.textContent.length > 40)
+          ?.click(),
+      () => button(/^Fermer$/),
+    );
+    await step(
+      'fermerScrutin',
+      () => button(/^Fermer$/).click(),
+      () => !button(/^Fermer$/),
+    );
+    await step(
+      'explorer',
+      () => tab('Explorer').click(),
+      () => link(/votées sur/),
+    );
+    await step(
+      'pageTheme',
+      () => link(/votées sur/).click(),
+      () => location.pathname.includes('/theme/') && heading(),
+    );
+    await step(
+      'retourExplorer',
+      () => history.back(),
+      () => link(/votées sur/),
+    );
+    await step(
+      'voter',
+      () => tab('Voter').click(),
+      () => button(VOTE),
+    );
   }
 
   if (name === 'fin') {
@@ -243,15 +338,21 @@ async function scenario(name) {
     out.finMs = fin === null ? 'échec' : Math.round(performance.now() - t0);
     out.partager = !!button(/^Partager mon classement$/);
     out.voirClassement = !!button(/^Voir le classement$/);
-    const rows = () => [...document.querySelectorAll('[role="button"]')].filter((b) => visible(b) && /\b[PLE]-\d+\b/.test(b.innerText));
+    const rows = () =>
+      [...document.querySelectorAll('[role="button"]')].filter((b) => visible(b) && /\b[PLE]-\d+\b/.test(b.innerText));
     out.lignes = `${rows().length}/${window.__questions}`;
     rows()[0]?.click();
     const opened = await until(() => dialog() && /Votre vote|Modifier votre vote/.test(dialog().innerText), 5000);
     out.gommeOuverte = opened !== null;
     out.gommeAvecNoms = opened !== null && window.__candidats.some((n) => dialog().innerText.includes(n));
-    const contre = dialog() && [...dialog().querySelectorAll('[role="button"], button')].find((b) => /^Contre(, −1)?$/.test(b.getAttribute('aria-label') || ''));
+    const contre =
+      dialog() &&
+      [...dialog().querySelectorAll('[role="button"], button')].find((b) =>
+        /^(Contre|Plutôt pas d’accord)$/.test(b.getAttribute('aria-label') || ''),
+      );
     contre?.click();
-    out.gommeVoteChange = !!contre && (await until(() => !dialog(), 5000)) !== null && /Vous avez (rempli|donné)/.test(text());
+    out.gommeVoteChange =
+      !!contre && (await until(() => !dialog(), 5000)) !== null && /Vous avez (rempli|donné)/.test(text());
   }
 
   running = false;
@@ -271,15 +372,29 @@ async function scenario(name) {
   };
 }
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ico': 'image/x-icon' };
+const types = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.ttf': 'font/ttf',
+  '.mp3': 'audio/mpeg',
+  '.wav': 'audio/wav',
+  '.ico': 'image/x-icon',
+};
 const listFiles = (dir, prefix = '') =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? listFiles(join(dir, e.name), `${prefix}/${e.name}`) : [`${prefix}/${e.name}`]));
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? listFiles(join(dir, e.name), `${prefix}/${e.name}`) : [`${prefix}/${e.name}`],
+  );
 function serve(dir) {
   // L'URL n'est qu'une clé dans les fichiers de l'export, jamais un chemin : rien hors de l'export.
   const files = new Map(listFiles(dir).map((rel) => [rel, join(dir, rel)]));
   const server = createServer((req, res) => {
     const path = decodeURIComponent(req.url.split('?')[0]).replace(new RegExp(`^${baseUrl}`), '');
-    const key = [path, `${path}.html`, `${path.replace(/\/$/, '')}/index.html`].find((k) => files.has(k)) ?? '/index.html';
+    const key =
+      [path, `${path}.html`, `${path.replace(/\/$/, '')}/index.html`].find((k) => files.has(k)) ?? '/index.html';
     const file = files.get(key);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream' });
     res.end(readFileSync(file));
@@ -290,7 +405,14 @@ function serve(dir) {
 // Client du protocole DevTools : une commande, une réponse ; sessions à plat.
 async function devtools() {
   const profile = mkdtempSync(join(tmpdir(), 'elire-perf-'));
-  const chrome = spawn(chromeBin, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--no-first-run', '--mute-audio', 'about:blank']);
+  const chrome = spawn(chromeBin, [
+    '--headless=new',
+    '--remote-debugging-port=0',
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--mute-audio',
+    'about:blank',
+  ]);
   const wsUrl = await new Promise((ok, ko) => {
     chrome.stderr.on('data', (d) => {
       const m = /DevTools listening on (ws:\S+)/.exec(String(d));
@@ -339,17 +461,23 @@ async function measure(cdp, url, name) {
   await s('Page.enable');
   await s('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 3, mobile: true });
   await s('Emulation.setTouchEmulationEnabled', { enabled: true });
-  await s('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }] });
+  await s('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' }],
+  });
   if (name === 'fin') {
     await s('Page.addScriptToEvaluateOnNewDocument', { source: finSeed });
   }
   await s('Page.addScriptToEvaluateOnNewDocument', { source: seed });
   await s('Page.navigate', { url });
-  const ready = `new Promise((ok, ko) => { const t0 = Date.now(); const tick = () => document.querySelector('[aria-label^="Pour, +1"]') ? ok(true) : Date.now() - t0 > 30000 ? ko(new Error('Voter ne s’affiche pas')) : setTimeout(tick, 100); tick(); })`;
+  const ready = `new Promise((ok, ko) => { const t0 = Date.now(); const tick = () => document.querySelector('[aria-label="Plutôt d’accord"]') ? ok(true) : Date.now() - t0 > 30000 ? ko(new Error('Voter ne s’affiche pas')) : setTimeout(tick, 100); tick(); })`;
   await s('Runtime.evaluate', { expression: ready, awaitPromise: true });
   // Bridé après le chargement : on mesure Voter, pas le téléchargement du bundle.
   await s('Emulation.setCPUThrottlingRate', { rate: cpu });
-  const { result, exceptionDetails } = await s('Runtime.evaluate', { expression: `(${scenario})(${JSON.stringify(name)})`, awaitPromise: true, returnByValue: true });
+  const { result, exceptionDetails } = await s('Runtime.evaluate', {
+    expression: `(${scenario})(${JSON.stringify(name)})`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
   await cdp.send('Target.disposeBrowserContext', { browserContextId });
   if (exceptionDetails) {
     throw new Error(`${name} : ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
@@ -375,7 +503,9 @@ try {
         process.stderr.write('.');
       }
       const keys = Object.keys(all[0]);
-      results[`${name} | ${dist.replace(`${root}/`, '')}`] = Object.fromEntries(keys.map((k) => [k, k === 'ecarts' ? all.flatMap((a) => a.ecarts) : median(all.map((a) => a[k]))]));
+      results[`${name} | ${dist.replace(`${root}/`, '')}`] = Object.fromEntries(
+        keys.map((k) => [k, k === 'ecarts' ? all.flatMap((a) => a.ecarts) : median(all.map((a) => a[k]))]),
+      );
     }
     server.close();
   }

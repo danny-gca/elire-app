@@ -26,8 +26,14 @@ const TAPE_H = 16;
 const TEETH = 4;
 const TAPE_PATH = (() => {
   const step = TAPE_H / TEETH;
-  const right = Array.from({ length: TEETH }, (_, i) => `L${TAPE_W - (i % 2 ? 0 : 2.5)} ${step * (i + 0.5)}L${TAPE_W} ${step * (i + 1)}`).join('');
-  const left = Array.from({ length: TEETH }, (_, i) => `L${i % 2 ? 0 : 2.5} ${TAPE_H - step * (i + 0.5)}L0 ${TAPE_H - step * (i + 1)}`).join('');
+  const right = Array.from(
+    { length: TEETH },
+    (_, i) => `L${TAPE_W - (i % 2 ? 0 : 2.5)} ${step * (i + 0.5)}L${TAPE_W} ${step * (i + 1)}`,
+  ).join('');
+  const left = Array.from(
+    { length: TEETH },
+    (_, i) => `L${i % 2 ? 0 : 2.5} ${TAPE_H - step * (i + 0.5)}L0 ${TAPE_H - step * (i + 1)}`,
+  ).join('');
   return `M0 0H${TAPE_W}${right}H0${left}Z`;
 })();
 
@@ -45,7 +51,8 @@ export function CandidatePanel({ entry, rank, tied = false, style, tutoTarget }:
       onPress={() => router.push(`/candidate/${candidat.id}`)}
       accessibilityRole="link"
       accessibilityLabel={`${rank ? `Rang ${rank}${tied ? ' ex æquo' : ''}, ` : ''}${candidat.nom}, ${candidat.parti}, ${scoreText}, ${basis}${reliability ? `, score ${RELIABILITY_LABELS[reliability]}` : ''}`}
-      style={({ pressed }) => [styles.card, style, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.card, style, pressed && { backgroundColor: Colors.pressed }]}
+    >
       <Svg width={TAPE_W} height={TAPE_H} style={styles.tape} pointerEvents="none">
         <Path d={TAPE_PATH} fill={TAPE} />
       </Svg>
@@ -64,7 +71,14 @@ export function CandidatePanel({ entry, rank, tied = false, style, tutoTarget }:
         {candidat.parti}
       </Text>
       <View style={styles.scoreBlock}>
-        <Text style={[score === null ? Type.label : Type.bodyStrong, Numeric, styles.center, { color: score === null ? Colors.graphite : Colors.ink }]}>
+        <Text
+          style={[
+            score === null ? Type.label : Type.bodyStrong,
+            Numeric,
+            styles.center,
+            { color: score === null ? Colors.graphite : Colors.ink },
+          ]}
+        >
           {scoreText}
         </Text>
         {score !== null && <Text style={[Type.label, Numeric, styles.muted]}>{basis}</Text>}

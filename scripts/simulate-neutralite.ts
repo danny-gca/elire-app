@@ -44,7 +44,11 @@ const PROFILES: Record<string, Profile> = {
   'tout +2 et pour': { yes: () => 1, unsure: 0, strength: [2] },
   'plutôt oui (80 %)': { yes: () => 0.8, unsure: 0, strength: [1, 2] },
   'au hasard': { yes: () => 0.5, unsure: 0, strength: [1, 2] },
-  'mélange (penchant tiré au hasard, 10 % Je ne sais pas)': { yes: () => 0.2 + random() * 0.6, unsure: 0.1, strength: [1, 2] },
+  'mélange (penchant tiré au hasard, 10 % Je ne sais pas)': {
+    yes: () => 0.2 + random() * 0.6,
+    unsure: 0.1,
+    strength: [1, 2],
+  },
   'plutôt non (80 %)': { yes: () => 0.2, unsure: 0, strength: [1, 2] },
   'tout -2 et contre': { yes: () => 0, unsure: 0, strength: [2] },
 };
@@ -59,7 +63,8 @@ function reader(profile: Profile, length: { questions: number; lois: number }) {
   const yes = profile.yes();
   const answers: Record<string, VoteValue> = {};
   for (const id of shuffle(questions).slice(0, length.questions)) {
-    answers[id] = random() < profile.unsure ? UNSURE : (((random() < yes ? 1 : -1) * pick(profile.strength)) as VoteValue);
+    answers[id] =
+      random() < profile.unsure ? UNSURE : (((random() < yes ? 1 : -1) * pick(profile.strength)) as VoteValue);
   }
   const loiVotes: Record<string, LoiVoteValue> = {};
   for (const l of shuffle(lois).slice(0, length.lois)) {
@@ -76,7 +81,9 @@ function run(profile: Profile, length: { questions: number; lois: number }) {
   for (let i = 0; i < READERS; i++) {
     const r = reader(profile, length);
     const tieOrder = new Map(shuffle(candidats).map((c, k) => [c.id, k]));
-    const ranked = computeScores(candidats, propositions, r.votes, tieOrder, { lois, votes: r.loiVotes }).filter((s) => s.ranked);
+    const ranked = computeScores(candidats, propositions, r.votes, tieOrder, { lois, votes: r.loiVotes }).filter(
+      (s) => s.ranked,
+    );
     ranked.forEach((s, k) => {
       const c = count[s.candidat.id];
       c.ranked += 1;
@@ -111,7 +118,7 @@ const result = {
     Object.entries(PROFILES).map(([name, profile]) => [
       name,
       Object.fromEntries(Object.entries(LENGTHS).map(([len, length]) => [len, run(profile, length)])),
-    ])
+    ]),
   ),
 };
 
@@ -121,7 +128,9 @@ for (const [name, byLength] of Object.entries(result.profils)) {
   for (const [len, r] of Object.entries(byLength)) {
     console.log(`\n## ${name} · ${len} · top 6 de ${r.ecartTop6.min} à ${r.ecartTop6.max} %`);
     for (const c of r.candidats) {
-      console.log(`${c.candidat.padEnd(24)} top6 ${String(c.top6).padStart(5)}  n°1 ${String(c.numero1).padStart(5)}  bas6 ${String(c.bas6).padStart(5)}  classé ${String(c.classe).padStart(5)}  ${c.aSiege ? 'siégé' : ''} ${c.propositions}p`);
+      console.log(
+        `${c.candidat.padEnd(24)} top6 ${String(c.top6).padStart(5)}  n°1 ${String(c.numero1).padStart(5)}  bas6 ${String(c.bas6).padStart(5)}  classé ${String(c.classe).padStart(5)}  ${c.aSiege ? 'siégé' : ''} ${c.propositions}p`,
+      );
     }
   }
 }

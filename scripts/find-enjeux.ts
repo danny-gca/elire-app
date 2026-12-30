@@ -37,7 +37,12 @@ interface Pair {
   opposed: boolean;
 }
 
-const lines = [`# Enjeux candidats`, ``, `Généré par \`npm run find:enjeux\` (seuil ${SEUIL}). Groupes à relire : rien n'entre dans \`data/enjeux.json\` sans validation.`, ``];
+const lines = [
+  `# Enjeux candidats`,
+  ``,
+  `Généré par \`npm run find:enjeux\` (seuil ${SEUIL}). Groupes à relire : rien n'entre dans \`data/enjeux.json\` sans validation.`,
+  ``,
+];
 let groups = 0;
 
 for (const theme of thematiques) {
@@ -58,10 +63,12 @@ for (const theme of thematiques) {
   const find = (id: string): string => (parent.get(id) === id ? id : find(parent.get(id)!));
   pairs.forEach(({ a, b }) => parent.set(find(a), find(b)));
   const components = new Map<string, string[]>();
-  pairs.flatMap(({ a, b }) => [a, b]).forEach((id) => {
-    const root = find(id);
-    components.set(root, [...new Set([...(components.get(root) ?? []), id])]);
-  });
+  pairs
+    .flatMap(({ a, b }) => [a, b])
+    .forEach((id) => {
+      const root = find(id);
+      components.set(root, [...new Set([...(components.get(root) ?? []), id])]);
+    });
   if (components.size === 0) {
     continue;
   }

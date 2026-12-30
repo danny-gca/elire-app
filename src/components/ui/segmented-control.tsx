@@ -34,9 +34,17 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={s.count === undefined ? s.label : `${s.label}, ${s.count}`}
-            style={[styles.segment, selected && styles.selected]}>
+            style={[styles.segment, selected && styles.selected]}
+          >
             <View style={styles.content}>
-              <Text style={[selected ? Type.labelStrong : Type.label, styles.label, { color: selected ? Colors.ink : Colors.graphite }]} numberOfLines={1}>
+              <Text
+                style={[
+                  selected ? Type.labelStrong : Type.label,
+                  styles.label,
+                  { color: selected ? Colors.ink : Colors.graphite },
+                ]}
+                numberOfLines={1}
+              >
                 {s.label}
               </Text>
               {/* Le nombre en pastille, surlignée sur l'onglet actif. */}

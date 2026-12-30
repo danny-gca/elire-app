@@ -57,7 +57,10 @@ function parseArray<T extends z.ZodType>(schema: T, data: unknown, label: string
     for (const issue of result.error.issues) {
       // L'id de l'élément plutôt que son rang seul : « enjeux.json eoliennes [3.positions] ».
       const index = issue.path[0];
-      const item = Array.isArray(data) && typeof index === 'number' ? (data[index] as { id?: unknown } | undefined)?.id : undefined;
+      const item =
+        Array.isArray(data) && typeof index === 'number'
+          ? (data[index] as { id?: unknown } | undefined)?.id
+          : undefined;
       errors.push(`${label}${typeof item === 'string' ? ` ${item}` : ''} [${issue.path.join('.')}] ${issue.message}`);
     }
     return [];
@@ -160,13 +163,13 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-// Numéro de proposition stable et non séquentiel (100-999) : ne trahit pas l'auteur en vote à l'aveugle.
+// Numéro de proposition stable et non séquentiel, à 4 chiffres (3 chiffres : numéros d'avant le 2026-12-30) : ne trahit pas l'auteur en vote à l'aveugle.
 function propositionNumber(refs: Refs, id: string): number {
   if (refs.propositions[id] === undefined) {
     const used = new Set(Object.values(refs.propositions));
-    let n = (hash(id) % 900) + 100;
+    let n = (hash(id) % 9000) + 1000;
     while (used.has(n)) {
-      n = n === 999 ? 100 : n + 1;
+      n = n === 9999 ? 1000 : n + 1;
     }
     refs.propositions[id] = n;
   }
@@ -188,7 +191,9 @@ function previousGeneratedAt(content: object): string | undefined {
   }
   const { metadata, ...previous } = JSON.parse(fs.readFileSync(OUTPUT_FILE, 'utf-8'));
   const { partis, thematiques, candidats, propositions, lois, enjeux, glossaire, mots, sujets } = previous;
-  const same = JSON.stringify({ partis, thematiques, candidats, propositions, lois, enjeux, glossaire, mots, sujets }) === JSON.stringify(content);
+  const same =
+    JSON.stringify({ partis, thematiques, candidats, propositions, lois, enjeux, glossaire, mots, sujets }) ===
+    JSON.stringify(content);
   return same ? metadata?.generatedAt : undefined;
 }
 
@@ -233,7 +238,12 @@ function main() {
       errors.push(`candidats.json ${c.id} : parti inconnu "${c.partiId}"`);
     }
     checkText(c.biographie, `candidats.json ${c.id}`);
-    return { ...c, parti: parti ? parti.nom : 'Indépendant', couleurParti: parti ? parti.couleur : '#6B7280', sigleParti: parti?.sigle };
+    return {
+      ...c,
+      parti: parti ? parti.nom : 'Indépendant',
+      couleurParti: parti ? parti.couleur : '#6B7280',
+      sigleParti: parti?.sigle,
+    };
   });
 
   const anonymity = anonymityTerms(rawCandidats, partis);
@@ -314,8 +324,13 @@ function main() {
     }
   }
   const enLice = (p: Proposition) => !retires.has(p.candidatId);
-  const enjeux: Enjeu[] = sourceEnjeux.map((e) => ({ ...e, ref: `E-${String(sequentialNumber(refs.enjeux, e.id)).padStart(2, '0')}` }));
-  const linked = new Map(enjeux.flatMap((e) => e.positions.map((p) => [p.propositionId, { enjeuId: e.id, sens: p.sens }] as const)));
+  const enjeux: Enjeu[] = sourceEnjeux.map((e) => ({
+    ...e,
+    ref: `E-${String(sequentialNumber(refs.enjeux, e.id)).padStart(2, '0')}`,
+  }));
+  const linked = new Map(
+    enjeux.flatMap((e) => e.positions.map((p) => [p.propositionId, { enjeuId: e.id, sens: p.sens }] as const)),
+  );
   for (const p of propositions) {
     Object.assign(p, linked.get(p.id));
   }
@@ -356,7 +371,9 @@ function main() {
     sujetGaps(s, today).forEach((gap) => warnings.push(`${where} : ${gap}`));
   }
   for (const p of propositions.filter((x) => x.enjeuId && x.sujetId)) {
-    warnings.push(`proposition ${p.id} : dans la question commune ${p.enjeuId}, elle en prend le sujet ; vider sujet_id`);
+    warnings.push(
+      `proposition ${p.id} : dans la question commune ${p.enjeuId}, elle en prend le sujet ; vider sujet_id`,
+    );
   }
 
   // Une question posée deux fois sous deux formes (CONTRIBUTING, règle 14) : à fusionner, réécrire ou déclarer distincte.
@@ -366,15 +383,23 @@ function main() {
     ...lois.map((l) => ({ ref: l.ref, id: l.id, text: l.question })),
   ];
   const refById = new Map(asked.map((q) => [q.id, q.ref]));
-  const distinctes = parseArray(DistinctesSchema, readJson('questions-distinctes.json'), 'questions-distinctes.json').flatMap(({ ids }) => {
+  const distinctes = parseArray(
+    DistinctesSchema,
+    readJson('questions-distinctes.json'),
+    'questions-distinctes.json',
+  ).flatMap(({ ids }) => {
     const pair = ids.map((i) => refById.get(i));
-    ids.filter((i) => !refById.has(i)).forEach((i) => errors.push(`questions-distinctes.json : question inconnue ou dans un enjeu "${i}"`));
+    ids
+      .filter((i) => !refById.has(i))
+      .forEach((i) => errors.push(`questions-distinctes.json : question inconnue ou dans un enjeu "${i}"`));
     return pair[0] && pair[1] ? [[pair[0], pair[1]] as [string, string]] : [];
   });
   const byRef = new Map(asked.map((q) => [q.ref, q]));
   for (const { a, b, score } of closeQuestions(asked, distinctes)) {
     const [qa, qb] = [byRef.get(a)!, byRef.get(b)!];
-    warnings.push(`questions proches (${score.toFixed(2)}) ${a} ${qa.id} « ${qa.text} » / ${b} ${qb.id} « ${qb.text} »`);
+    warnings.push(
+      `questions proches (${score.toFixed(2)}) ${a} ${qa.id} « ${qa.text} » / ${b} ${qb.id} « ${qb.text} »`,
+    );
   }
 
   // Onglet « Contexte » : chaque question posée a son sujet (CONTRIBUTING, règle 15).
@@ -385,14 +410,21 @@ function main() {
 
   // Des « Précisions » maigres face aux autres questions du même type.
   const sujetsById = new Map(sujets.map((s) => [s.id, s]));
-  const contexteOf = (sujetId?: string) => (sujetId && sujetsById.has(sujetId) ? `${sujetsById.get(sujetId)!.aujourdhui} ${sujetsById.get(sujetId)!.enDebat}` : undefined);
+  const contexteOf = (sujetId?: string) =>
+    sujetId && sujetsById.has(sujetId)
+      ? `${sujetsById.get(sujetId)!.aujourdhui} ${sujetsById.get(sujetId)!.enDebat}`
+      : undefined;
   const contexte = contexteStats([
-    ...propositions.filter((p) => !p.enjeuId && enLice(p)).map((p) => ({ ref: p.id, kind: 'P' as const, precisions: p.contexte, sujet: contexteOf(p.sujetId) })),
+    ...propositions
+      .filter((p) => !p.enjeuId && enLice(p))
+      .map((p) => ({ ref: p.id, kind: 'P' as const, precisions: p.contexte, sujet: contexteOf(p.sujetId) })),
     ...enjeux.map((e) => ({ ref: e.id, kind: 'E' as const, precisions: e.enjeu, sujet: contexteOf(e.sujetId) })),
     ...lois.map((l) => ({ ref: l.id, kind: 'L' as const, precisions: l.enjeu, sujet: contexteOf(l.sujetId) })),
   ]);
   for (const s of thinContexte(contexte)) {
-    warnings.push(`${refById.get(s.ref)} ${s.ref} : précisions maigres (${s.precisions} caractères utiles, ${s.part} % de la médiane), ajouter les modalités tirées de la source`);
+    warnings.push(
+      `${refById.get(s.ref)} ${s.ref} : précisions maigres (${s.precisions} caractères utiles, ${s.part} % de la médiane), ajouter les modalités tirées de la source`,
+    );
   }
 
   // Mots : définis une fois, employés quelque part dans les textes lus à l'aveugle.
@@ -428,7 +460,12 @@ function main() {
       warnings.push(`glossaire.json ${g.sigle} : sigle employé nulle part`);
     }
   });
-  warnings.push(...programmeReminders(rawCandidats.filter((c) => !c.retrait), today));
+  warnings.push(
+    ...programmeReminders(
+      rawCandidats.filter((c) => !c.retrait),
+      today,
+    ),
+  );
 
   // Sous le nombre visé : signalé sans bloquer, le candidat reste avec ce qui est publié.
   for (const c of rawCandidats.filter((x) => !x.retrait)) {
@@ -444,7 +481,9 @@ function main() {
   }
   if (errors.length > 0 || (STRICT && warnings.length > 0)) {
     errors.forEach((e) => console.error(`❌ ${e}`));
-    console.error(`❌ ${errors.length} erreur(s)${STRICT ? `, ${warnings.length} avertissement(s)` : ''}, dataset non généré.`);
+    console.error(
+      `❌ ${errors.length} erreur(s)${STRICT ? `, ${warnings.length} avertissement(s)` : ''}, dataset non généré.`,
+    );
     process.exit(1);
   }
 
@@ -476,12 +515,14 @@ function main() {
 
   console.log(
     `✅ ${partis.length} partis, ${candidats.length - retires.size} candidats (+ ${retires.size} retirés), ${thematiques.length} thématiques, ` +
-      `${propositions.length} propositions, ${lois.length} lois, ${enjeux.length} enjeux, ${glossaire.length} sigles, ${mots.length} mots, ${sujets.length} sujets -> ${path.relative(ROOT_DIR, OUTPUT_FILE)}`
+      `${propositions.length} propositions, ${lois.length} lois, ${enjeux.length} enjeux, ${glossaire.length} sigles, ${mots.length} mots, ${sujets.length} sujets -> ${path.relative(ROOT_DIR, OUTPUT_FILE)}`,
   );
   // Validation interne (data/, jamais dans le dataset) : un décompte, sans bloquer.
   const etat = elements(today);
   const n = (s: string) => etat.filter((e) => e.statut === s).length;
-  console.log(`🔎 Validation : ${n('valide')} validés, ${n('modifie')} modifiés, ${n('perime')} périmés, ${n('jamais')} jamais validés (npm run a-verifier)`);
+  console.log(
+    `🔎 Validation : ${n('valide')} validés, ${n('modifie')} modifiés, ${n('perime')} périmés, ${n('jamais')} jamais validés (npm run a-verifier)`,
+  );
 }
 
 main();

@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, Text, View, type AccessibilityProps } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { STAMP_DONE_MS, STAMP_IMPACT_MS } from '@/components/scrutin-stamp';
@@ -9,7 +18,8 @@ import { GlossaryText } from '@/components/glossary-text';
 import { PageVeil } from '@/components/page-veil';
 import { SweepText } from '@/components/sweep-text';
 import { ThemeMark } from '@/components/theme-mark';
-import { Colors, MarginWidth, Numeric, Radius, Spacing, Type, type MarkerId } from '@/constants/theme';
+import { Colors, MarginWidth, Numeric, Radius, Spacing, themeAccent, Type, type MarkerId } from '@/constants/theme';
+import { readableOn } from '@/lib/color';
 import type { Proposition, Thematique } from '@/schemas/dataset';
 import { useTutoTarget } from '@/store/tuto-store';
 
@@ -54,7 +64,11 @@ const AnimatedRect = Animated.createAnimatedComponent(Rect);
 // Petit hémicycle (3 rangs de sièges en demi-cercle) : signe d'un vrai scrutin.
 function HemicycleMark({ color }: { color: string }) {
   const seats: [number, number][] = [];
-  [[5, 4], [9, 7], [13, 10]].forEach(([r, n]) => {
+  [
+    [5, 4],
+    [9, 7],
+    [13, 10],
+  ].forEach(([r, n]) => {
     for (let i = 0; i < n; i++) {
       const a = Math.PI - (Math.PI * i) / (n - 1);
       seats.push([15 + r * Math.cos(a), 15 - r * Math.sin(a)]);
@@ -73,7 +87,12 @@ const IMPRINT_MS = 240;
 
 // Encre de tampon : bord bas irrégulier qui bave d'un ou deux points, et quelques manques dans l'aplat.
 function StampInk() {
-  const [ink, setInk] = useState<{ width: number; height: number; edge: string; voids: { x: number; y: number; r: number }[] } | null>(null);
+  const [ink, setInk] = useState<{
+    width: number;
+    height: number;
+    edge: string;
+    voids: { x: number; y: number; r: number }[];
+  } | null>(null);
   // Tiré une fois à la mise en page : la même empreinte tant que la feuille reste.
   const draw = (width: number, height: number) => {
     let edge = `M0 ${height}`;
@@ -97,7 +116,8 @@ function StampInk() {
         if (!ink || ink.width !== width || ink.height !== height) {
           draw(width, height);
         }
-      }}>
+      }}
+    >
       {ink && (
         <Svg width={ink.width} height={ink.height + 3} style={styles.inkLayer}>
           <Path d={ink.edge} fill={Colors.ink} />
@@ -151,10 +171,27 @@ function ContourRect({ width, height, progress }: { width: number; height: numbe
   );
 }
 
-// La feuille du cahier : marge graphite (numéro, thème) et corps de la proposition.
-export function PropositionSheet({ proposition, kind = 'Proposition', banner, sweep, stamp = false, thematique, children, footer, onWord, titleActions, titleRef, veil, bound = false }: PropositionSheetProps) {
+// La feuille du cahier : marge à la couleur du thème (numéro, thème) et corps de la proposition.
+export function PropositionSheet({
+  proposition,
+  kind = 'Proposition',
+  banner,
+  sweep,
+  stamp = false,
+  thematique,
+  children,
+  footer,
+  onWord,
+  titleActions,
+  titleRef,
+  veil,
+  bound = false,
+}: PropositionSheetProps) {
   // Web : le titre reçoit le focus après un retour (tabIndex -1, hors de l'ordre de tabulation).
-  const titleProps = { ...titleActions, ...(Platform.OS === 'web' ? { tabIndex: -1, dataSet: { focusTitle: '' } } : null) } as TitleProps;
+  const titleProps = {
+    ...titleActions,
+    ...(Platform.OS === 'web' ? { tabIndex: -1, dataSet: { focusTitle: '' } } : null),
+  } as TitleProps;
   const scrutin = kind === 'Scrutin';
   const reducedMotion = useReducedMotion();
   const stamped = stamp && !reducedMotion;
@@ -162,22 +199,38 @@ export function PropositionSheet({ proposition, kind = 'Proposition', banner, sw
   const imprint = useSharedValue(stamped ? 0 : 1);
   useEffect(() => {
     if (stamped) {
-      imprint.value = withDelay(STAMP_IMPACT_MS, withTiming(1, { duration: IMPRINT_MS, easing: Easing.out(Easing.quad) }));
+      imprint.value = withDelay(
+        STAMP_IMPACT_MS,
+        withTiming(1, { duration: IMPRINT_MS, easing: Easing.out(Easing.quad) }),
+      );
     }
   }, [stamped, imprint]);
   const imprintStyle = useAnimatedStyle(() => ({
     opacity: Math.min(1, imprint.value * 3),
     transform: [{ scale: 1.05 - 0.05 * imprint.value }],
   }));
+  const theme = themeAccent(proposition.thematiqueId);
+  const marginInk = { color: readableOn(theme.accent, theme.tint) };
   const bannerTarget = useTutoTarget('scrutin-entete');
   const row = (
-    <View style={[styles.row, thematique && { minHeight: VERTICAL_TOP + thematique.titre.length * CAPS_CHAR_WIDTH + Spacing.three }]}>
-      <View style={styles.margin} accessible accessibilityLabel={`${kind} ${proposition.ref}, thème ${thematique?.titre ?? ''}`}>
-        <Text style={[Type.label, Numeric, styles.ref]}>{proposition.ref}</Text>
+    <View
+      style={[
+        styles.row,
+        thematique && { minHeight: VERTICAL_TOP + thematique.titre.length * CAPS_CHAR_WIDTH + Spacing.three },
+      ]}
+    >
+      <View
+        style={[styles.margin, { backgroundColor: theme.tint, borderRightColor: theme.accent }]}
+        accessible
+        accessibilityLabel={`${kind} ${proposition.ref}, thème ${thematique?.titre ?? ''}`}
+      >
+        <Text style={[Type.label, Numeric, styles.ref, marginInk]} numberOfLines={1} adjustsFontSizeToFit>
+          {proposition.ref}
+        </Text>
         <ThemeMark thematiqueId={proposition.thematiqueId} />
         {thematique && (
           <View style={styles.verticalBox} pointerEvents="none">
-            <Text style={[Type.caps, styles.verticalText]} numberOfLines={1}>
+            <Text style={[Type.caps, styles.verticalText, marginInk]} numberOfLines={1}>
               {thematique.titre}
             </Text>
           </View>
@@ -186,11 +239,24 @@ export function PropositionSheet({ proposition, kind = 'Proposition', banner, sw
       <View style={styles.body}>
         {/* Pendant le geste du vote, le surligneur balaie le titre : plus de mots soulignés. */}
         {sweep ? (
-          <SweepText marker={sweep} style={[Type.display, styles.title]} selectable={SHEET_SELECTABLE} actions={titleProps} textRef={titleRef}>
+          <SweepText
+            marker={sweep}
+            style={[Type.display, styles.title]}
+            selectable={SHEET_SELECTABLE}
+            actions={titleProps}
+            textRef={titleRef}
+          >
             {proposition.titre}
           </SweepText>
         ) : (
-          <GlossaryText style={[Type.display, styles.title]} onWord={onWord} accessibilityRole="header" selectable={SHEET_SELECTABLE} actions={titleProps} textRef={titleRef}>
+          <GlossaryText
+            style={[Type.display, styles.title]}
+            onWord={onWord}
+            accessibilityRole="header"
+            selectable={SHEET_SELECTABLE}
+            actions={titleProps}
+            textRef={titleRef}
+          >
             {proposition.titre}
           </GlossaryText>
         )}
@@ -277,14 +343,13 @@ const styles = StyleSheet.create({
   margin: {
     width: MarginWidth,
     borderRightWidth: 1,
-    borderRightColor: Colors.graphite,
     alignItems: 'center',
     paddingTop: Spacing.three,
     gap: Spacing.one,
-    paddingHorizontal: 2,
   },
+  // Six signes (P-1531) sur une ligne dans 48 pt.
   ref: {
-    color: Colors.graphite,
+    letterSpacing: -0.3,
   },
   verticalBox: {
     position: 'absolute',
@@ -295,7 +360,6 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-90deg' }],
   },
   verticalText: {
-    color: Colors.graphite,
     textAlign: 'right',
   },
   body: {

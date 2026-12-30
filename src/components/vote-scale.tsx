@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { ButtonStroke } from '@/components/button-stroke';
-import { Colors, Numeric, Radius, Spacing, Type } from '@/constants/theme';
-import { UNSURE_CHOICE, VOTE_CHOICES, type VoteChoice } from '@/constants/votes';
+import { Colors, Radius, Spacing, Type } from '@/constants/theme';
+import { stackedLabel, UNSURE_CHOICE, VOTE_CHOICES, type VoteChoice } from '@/constants/votes';
 import type { VoteValue } from '@/lib/scoring';
 import { pointOf, type CelebrationPoint } from '@/store/celebration-store';
 
@@ -15,8 +15,10 @@ interface VoteScaleProps {
   stroke?: { value: VoteValue; color: string };
 }
 
-// Quatre niveaux égaux, de Jamais à Parfait, puis « Je ne sais pas » à part : ce n'est pas un niveau.
+// Quatre niveaux égaux, chacun sur son fond teinté, puis « Je ne sais pas » à part : ce n'est pas un niveau.
 export function VoteScale({ value, onVote, disabled, stroke }: VoteScaleProps) {
+  // Sous 360 pt, « Pas du tout » ne tient plus sur une ligne à 14.
+  const narrow = useWindowDimensions().width < 360;
   const option = (choice: VoteChoice, wide?: boolean) => {
     const selected = value === choice.value;
     return (
@@ -25,7 +27,7 @@ export function VoteScale({ value, onVote, disabled, stroke }: VoteScaleProps) {
         onPress={(e) => onVote(choice.value, pointOf(e))}
         disabled={disabled}
         accessibilityRole="button"
-        accessibilityLabel={choice.sign ? `${choice.label}, ${choice.sign}` : choice.label}
+        accessibilityLabel={choice.label}
         accessibilityHint={wide ? 'Passe la question sans compter dans le score' : undefined}
         // Des boutons, pas des radios : les flèches tournent la page au lieu de passer d'un choix à l'autre.
         accessibilityState={{ selected, disabled: !!disabled }}
@@ -33,15 +35,25 @@ export function VoteScale({ value, onVote, disabled, stroke }: VoteScaleProps) {
         aria-pressed={selected}
         style={({ pressed }) => [
           styles.option,
-          wide && styles.unsure,
-          selected && [styles.selected, { borderColor: wide ? Colors.ink : choice.color }],
-          pressed && { backgroundColor: Colors.pressed },
+          { backgroundColor: choice.tint, borderColor: choice.tint },
+          wide && [styles.unsure, { backgroundColor: Colors.sheet, borderColor: Colors.rule }],
+          selected && { borderWidth: 2, borderColor: wide ? Colors.ink : choice.color },
+          pressed && { borderColor: choice.color },
           stroke?.value === choice.value && styles.stroked,
-        ]}>
+        ]}
+      >
         {stroke?.value === choice.value && <ButtonStroke color={stroke.color} />}
-        {choice.sign ? <Text style={[Type.bodyStrong, Numeric, { color: choice.color }]}>{choice.sign}</Text> : null}
-        <Text style={[wide ? Type.labelStrong : Type.label, styles.label]} numberOfLines={1}>
-          {choice.label}
+        <Text
+          style={[
+            Type.labelStrong,
+            styles.label,
+            narrow && !wide && styles.narrow,
+            { color: wide ? Colors.ink : choice.color },
+          ]}
+          numberOfLines={wide ? 1 : 2}
+          adjustsFontSizeToFit
+        >
+          {wide ? choice.label : stackedLabel(choice)}
         </Text>
       </Pressable>
     );
@@ -68,19 +80,11 @@ const styles = StyleSheet.create({
     minHeight: 60,
     paddingVertical: Spacing.one,
     borderRadius: Radius.medium,
-    borderWidth: 1,
-    borderColor: Colors.rule,
-    backgroundColor: Colors.sheet,
+    // Toujours 2 pt : le choix se borde de sa couleur sans changer de taille.
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 2,
     overflow: 'hidden',
-  },
-  // Bordure de 2 pt sans changer la taille : la marge interne perd ce que la bordure gagne.
-  selected: {
-    borderWidth: 2,
-    paddingVertical: Spacing.one - 1,
-    backgroundColor: Colors.sheet,
   },
   // Le geste peut dépasser du bouton et passer au-dessus des voisins.
   stroked: {
@@ -89,9 +93,14 @@ const styles = StyleSheet.create({
   },
   unsure: {
     flex: 0,
+    borderWidth: 1,
     minHeight: 44,
   },
   label: {
-    color: Colors.ink,
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  narrow: {
+    fontSize: 12,
   },
 });

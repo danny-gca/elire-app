@@ -14,7 +14,7 @@ describe('sujetGaps', () => {
 
   it('demande un fait daté, une source visible et une relecture récente', () => {
     expect(sujetGaps(sujet({ aujourdhui: 'La règle existe.', liens: [], aJour: '2026-01-01' }), '2026-11-06')).toEqual([
-      '« Aujourd\'hui » sans année : un fait daté attendu',
+      "« Aujourd'hui » sans année : un fait daté attendu",
       'aucune source (liens)',
       'à jour au 2026-01-01, plus de 180 jours : à relire',
     ]);

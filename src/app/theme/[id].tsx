@@ -40,7 +40,8 @@ export default function ThemeScreen() {
       accessibilityRole="button"
       accessibilityLabel="Retour au sommaire"
       hitSlop={8}
-      style={styles.back}>
+      style={styles.back}
+    >
       <Ionicons name="chevron-back" size={26} color={Colors.ink} />
     </Pressable>
   );
@@ -102,7 +103,8 @@ export default function ThemeScreen() {
         onPress={() => router.replace({ pathname: '/theme/[id]', params: { id: next.id } })}
         accessibilityRole="link"
         accessibilityLabel={`Thème suivant : ${next.titre}`}
-        style={({ pressed }) => [styles.next, pressed && styles.pressed]}>
+        style={({ pressed }) => [styles.next, pressed && styles.pressed]}
+      >
         <View style={styles.flex}>
           <Text style={[Type.label, styles.muted]}>Thème suivant</Text>
           <Text style={[Type.bodyStrong, styles.ink]}>{next.titre}</Text>

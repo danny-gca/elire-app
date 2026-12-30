@@ -22,7 +22,14 @@ interface PropositionRowProps {
 }
 
 // Titre surligné si voté, numéro et auteur dessous ; votre note dans l'angle, au surligneur.
-export function PropositionRow({ proposition, vote, author, onPress, actionHint = 'Voir le détail et la source', marker: forced }: PropositionRowProps) {
+export function PropositionRow({
+  proposition,
+  vote,
+  author,
+  onPress,
+  actionHint = 'Voir le détail et la source',
+  marker: forced,
+}: PropositionRowProps) {
   const voted = vote !== undefined;
   const own = useMarkOf(voteTarget(proposition).key);
   const marker = forced ?? own;
@@ -32,7 +39,8 @@ export function PropositionRow({ proposition, vote, author, onPress, actionHint 
       onPress={onPress}
       accessibilityRole="button"
       accessibilityHint={actionHint}
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}
+    >
       <View style={styles.body}>
         <Marked active={voted && vote !== UNSURE} marker={marker} style={[Type.body, styles.title]}>
           {proposition.titre}

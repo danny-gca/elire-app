@@ -17,7 +17,7 @@ tags: [voter]
 - evalScript: ${output.enjeu = maestro.copiedText.match(/E-\d+/)[0]}
 - copyTextFrom: "(Bilan|Classement) dans .*"
 - evalScript: ${output.avant = maestro.copiedText}
-- tapOn: { text: "Pour, \\+1", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
+- tapOn: { text: "Plutôt d’accord", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
 # Les mesures sans nom ne restent que 5 s et l'écran animé ralentit trop Maestro ; leur astuce, si elle s'ouvre, met la suite en pause.
 - runFlow:
     when:

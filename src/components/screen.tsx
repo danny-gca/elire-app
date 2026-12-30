@@ -41,7 +41,15 @@ export function Screen({
           </View>
         )}
         {scroll ? (
-          <ScrollView ref={scrollRef} contentContainerStyle={[styles.scroll, footer ? styles.scrollDocked : null, overlay !== undefined ? styles.scrollUnderOverlay : null]} keyboardShouldPersistTaps="handled">
+          <ScrollView
+            ref={scrollRef}
+            contentContainerStyle={[
+              styles.scroll,
+              footer ? styles.scrollDocked : null,
+              overlay !== undefined ? styles.scrollUnderOverlay : null,
+            ]}
+            keyboardShouldPersistTaps="handled"
+          >
             <View style={[styles.column, footer ? styles.fill : null]}>{children}</View>
           </ScrollView>
         ) : (

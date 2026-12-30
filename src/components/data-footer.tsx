@@ -16,14 +16,19 @@ export function DataFooter() {
         <Brand />
       </View>
       <Text style={[Type.label, Numeric, styles.muted]}>
-        {APP_VERSION && `Version ${APP_VERSION} · `}Données du {formatDate(metadata.generatedAt.slice(0, 10))} · {metadata.propositionsCount} propositions ·{' '}
-        {metadata.loisCount} scrutins. Tout reste sur votre appareil.
+        {APP_VERSION && `Version ${APP_VERSION} · `}Données du {formatDate(metadata.generatedAt.slice(0, 10))} ·{' '}
+        {metadata.propositionsCount} propositions · {metadata.loisCount} scrutins. Tout reste sur votre appareil.
       </Text>
       {report && (
         <Pressable onPress={() => Linking.openURL(report)} accessibilityRole="link" hitSlop={8}>
           <Text style={[Type.labelStrong, styles.link]}>Signaler une erreur</Text>
         </Pressable>
       )}
+      <Link href="/preparer-mon-vote" asChild>
+        <Pressable accessibilityRole="link" hitSlop={8}>
+          <Text style={[Type.labelStrong, styles.link]}>Préparer mon vote</Text>
+        </Pressable>
+      </Link>
       <Link href="/corrections" asChild>
         <Pressable accessibilityRole="link" hitSlop={8}>
           <Text style={[Type.labelStrong, styles.link]}>Méthode et corrections</Text>

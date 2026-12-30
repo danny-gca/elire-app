@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo, BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, FadeIn, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  FadeIn,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -124,7 +131,11 @@ function TutoStepView({ id, box, width, height }: { id: string; box: Box; width:
     `H${hole.x + r}A${r} ${r} 0 0 1 ${hole.x} ${hole.y + hole.h - r}V${hole.y + r}A${r} ${r} 0 0 1 ${hole.x + r} ${hole.y}Z`;
 
   return (
-    <Animated.View entering={reducedMotion ? undefined : FadeIn.duration(220)} style={StyleSheet.absoluteFill} accessibilityViewIsModal>
+    <Animated.View
+      entering={reducedMotion ? undefined : FadeIn.duration(220)}
+      style={StyleSheet.absoluteFill}
+      accessibilityViewIsModal
+    >
       <Svg width={width} height={height} style={StyleSheet.absoluteFill} pointerEvents="none">
         <Path d={veil} fill={VEIL} fillRule="evenodd" />
         {loop && (
@@ -141,7 +152,8 @@ function TutoStepView({ id, box, width, height }: { id: string; box: Box; width:
       </Svg>
       <View
         style={[styles.card, { left, width: cardWidth, top }, !cardHeight && styles.measuring]}
-        onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}>
+        onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}
+      >
         <Tip lines={step.lignes} marker={marker} />
         <Button label="Compris" variant="primary" onPress={() => done(id)} style={styles.ok} />
       </View>

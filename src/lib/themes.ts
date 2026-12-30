@@ -18,7 +18,7 @@ export function signedAverage(average: number): string {
 export function themeAverages(
   thematiques: readonly Thematique[],
   questions: readonly { id: string; thematiqueId: string }[],
-  votes: Record<string, VoteValue>
+  votes: Record<string, VoteValue>,
 ): ThemeAverage[] {
   const sums = new Map<string, { sum: number; count: number }>();
   for (const p of questions) {

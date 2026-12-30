@@ -6,11 +6,12 @@
     "question": "Construire de nouveaux réacteurs nucléaires en France, en plus de ceux qui fonctionnent déjà",
     "enjeu": "Lancer en France la construction de réacteurs nucléaires de nouvelle génération (EPR), en plus de ceux qui fonctionnent déjà.",
     "positions": [
-      { "propositionId": "prop-ez-7", "sens": "pour" },
-      { "propositionId": "prop-fro-2", "sens": "pour" },
-      { "propositionId": "prop-jb-8", "sens": "pour" }
+      { "propositionId": "prop-fro-14", "sens": "pour" },
+      { "propositionId": "prop-jb-16", "sens": "pour" },
+      { "propositionId": "prop-gb-8", "sens": "pour" },
+      { "propositionId": "prop-pm-7", "sens": "pour" }
     ],
-    "validation": {"le":"2026-12-03","par":"claude","empreinte":"3b743ef4","note":"2026-12-03 confirmée : jb-8 (14 EPR 2) ajoutée « pour », même idée que ez-7 et fro-2 ; choix validé par Danny le 03/12. // ez-7 (14 EPR2) et fro-2 (20 EPR) : construire de nouveaux réacteurs, même idée."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"09d9da86","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // 2026-12-03 confirmée : jb-8 (14 EPR 2) ajoutée « pour », même idée que ez-7 et fro-2 ; choix validé par Danny le 03/12. // ez-7 (14 EPR2) et fro-2 (20 EPR) : construire de nouveaux réacteurs, même idée."}
   },
   {
     "id": "eoliennes",
@@ -19,10 +20,10 @@
     "question": "Arrêter les nouveaux projets éoliens et démanteler les éoliennes déjà installées",
     "enjeu": "Interdire les nouvelles éoliennes et démonter, progressivement ou non, celles déjà en service.",
     "positions": [
-      { "propositionId": "prop-fp-4", "sens": "pour" },
-      { "propositionId": "prop-mlp-7", "sens": "pour" }
+      { "propositionId": "prop-fp-12", "sens": "pour" },
+      { "propositionId": "prop-mlp-19", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"1f31f1c2","note":"fp-4 et mlp-7 : arrêt des nouveaux projets et démantèlement des éoliennes installées, mot pour mot."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"4c66d36a","note":"fp-4 et mlp-7 : arrêt des nouveaux projets et démantèlement des éoliennes installées, mot pour mot."}
   },
   {
     "id": "referendum-initiative-citoyenne",
@@ -31,11 +32,12 @@
     "question": "Permettre aux citoyens de déclencher eux-mêmes un référendum en réunissant assez de signatures",
     "enjeu": "Permettre aux électeurs de déclencher eux-mêmes un référendum en réunissant assez de signatures, sans passer par le président ni le Parlement.",
     "positions": [
-      { "propositionId": "prop-fp-2", "sens": "pour" },
-      { "propositionId": "prop-fa-3", "sens": "pour" },
-      { "propositionId": "prop-nda-2", "sens": "pour" }
+      { "propositionId": "prop-fp-10", "sens": "pour" },
+      { "propositionId": "prop-fa-11", "sens": "pour" },
+      { "propositionId": "prop-nda-13", "sens": "pour" },
+      { "propositionId": "prop-fl-4", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"ae06c9cb","note":"fp-2, fa-3, nda-2 : référendum déclenché par les électeurs (nda-2 : un million de signatures)."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"95ba3454","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // fp-2, fa-3, nda-2 : référendum déclenché par les électeurs (nda-2 : un million de signatures)."}
   },
   {
     "id": "quitter-otan",
@@ -44,11 +46,11 @@
     "question": "Faire sortir la France de l'Alliance atlantique (OTAN), l'alliance militaire avec les États-Unis",
     "enjeu": "Faire sortir la France, immédiatement ou par étapes, de l'alliance militaire qui la lie aux États-Unis, au Canada et à la plupart des pays européens.",
     "positions": [
-      { "propositionId": "prop-fro-7", "sens": "pour" },
-      { "propositionId": "prop-fa-2", "sens": "pour" },
-      { "propositionId": "prop-jlm-6", "sens": "pour" }
+      { "propositionId": "prop-fro-18", "sens": "pour" },
+      { "propositionId": "prop-fa-10", "sens": "pour" },
+      { "propositionId": "prop-jlm-14", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"333a598e","note":"fa-2 sortie sous un an ; fro-7 et jlm-6 par étapes (commandement intégré d'abord) : enjeu précisé « immédiatement ou par étapes »."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"c41c2abc","note":"fa-2 sortie sous un an ; fro-7 et jlm-6 par étapes (commandement intégré d'abord) : enjeu précisé « immédiatement ou par étapes »."}
   },
   {
     "id": "quitter-union-europeenne",
@@ -57,10 +59,12 @@
     "question": "Faire sortir la France de l'Union européenne et de ses règles communes",
     "enjeu": "Faire sortir la France de l'Union européenne et de ses règles communes, comme l'a fait le Royaume-Uni.",
     "positions": [
-      { "propositionId": "prop-fa-1", "sens": "pour" },
-      { "propositionId": "prop-fp-1", "sens": "pour" }
+      { "propositionId": "prop-fa-9", "sens": "pour" },
+      { "propositionId": "prop-fp-9", "sens": "pour" },
+      { "propositionId": "prop-fl-1", "sens": "pour" },
+      { "propositionId": "prop-md-8", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"e8635f60","note":"fa-1 (article 50) et fp-1 (quitter l'UE et l'euro) : sortie de l'Union."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"7f9c8480","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // fa-1 (article 50) et fp-1 (quitter l'UE et l'euro) : sortie de l'Union."}
   },
   {
     "id": "budget-defense",
@@ -69,11 +73,10 @@
     "question": "Consacrer chaque année plus d'argent public à l'armée et à la défense du pays",
     "enjeu": "Consacrer davantage d'argent public à l'armée et à la défense du pays.",
     "positions": [
-      { "propositionId": "prop-ez-8", "sens": "pour" },
-      { "propositionId": "prop-db-3", "sens": "pour" },
-      { "propositionId": "prop-sl-3", "sens": "contre" }
+      { "propositionId": "prop-db-13", "sens": "pour" },
+      { "propositionId": "prop-sl-11", "sens": "contre" }
     ],
-    "validation": {"le":"2026-12-03","par":"claude","empreinte":"07146d6a","note":"2026-12-03 corrigée : prop-kb-2 retirée (retrait de Karim Bouamrane le 03/12/2026, Public Sénat) ; 3 candidats restent, sens inchangés. // ez-8, kb-2, db-3 (augmentation du budget soutenue) pour ; sl-3 contre (réaffecter le budget militaire)."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"4459e622","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // 2026-12-03 corrigée : prop-kb-2 retirée (retrait de Karim Bouamrane le 03/12/2026, Public Sénat) ; 3 candidats restent, sens inchangés. // ez-8, kb-2, db-3 (augmentation du budget soutenue) pour ; sl-3 contre (réaffecter le budget militaire)."}
   },
   {
     "id": "taxes-carburants",
@@ -82,10 +85,11 @@
     "question": "Baisser les taxes sur l'essence et le gazole pour faire baisser leur prix à la pompe",
     "enjeu": "Réduire la TVA ou les taxes payées sur l'essence et le gazole pour faire baisser leur prix à la pompe.",
     "positions": [
-      { "propositionId": "prop-mlp-4", "sens": "pour" },
-      { "propositionId": "prop-np-2", "sens": "pour" }
+      { "propositionId": "prop-mlp-18", "sens": "pour" },
+      { "propositionId": "prop-np-10", "sens": "pour" },
+      { "propositionId": "prop-jla-5", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"21b7ad49","note":"mlp-4 (TVA 5,5 %) et np-2 (taxe flottante qui baisse quand le prix monte) : baisser les taxes sur les carburants."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"936a4d3e","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // mlp-4 (TVA 5,5 %) et np-2 (taxe flottante qui baisse quand le prix monte) : baisser les taxes sur les carburants."}
   },
   {
     "id": "reculer-retraite",
@@ -94,10 +98,10 @@
     "question": "Relever l'âge légal de départ à la retraite, pour partir plus tard qu'aujourd'hui",
     "enjeu": "Repousser l'âge légal à partir duquel on peut partir à la retraite.",
     "positions": [
-      { "propositionId": "prop-ep-1", "sens": "pour" },
-      { "propositionId": "prop-xb-3", "sens": "pour" }
+      { "propositionId": "prop-ep-11", "sens": "pour" },
+      { "propositionId": "prop-xb-11", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"ae3266c3","note":"ep-1 (65 ans) et xb-3 (repousser l'âge légal) : même idée."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"dedcc96f","note":"ep-1 (65 ans) et xb-3 (repousser l'âge légal) : même idée."}
   },
   {
     "id": "regulariser-sans-papiers",
@@ -106,11 +110,11 @@
     "question": "Donner un titre de séjour à tous les étrangers qui vivent en France sans autorisation",
     "enjeu": "Donner un titre de séjour à toutes les personnes étrangères qui vivent en France sans autorisation.",
     "positions": [
-      { "propositionId": "prop-ak-4", "sens": "pour" },
-      { "propositionId": "prop-na-6", "sens": "pour" },
-      { "propositionId": "prop-sl-4", "sens": "pour" }
+      { "propositionId": "prop-ak-12", "sens": "pour" },
+      { "propositionId": "prop-na-14", "sens": "pour" },
+      { "propositionId": "prop-sl-12", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"24489e4e","note":"ak-4, na-6, sl-4 réduites à la régularisation de tous les sans-papiers (liberté de circulation en contexte)."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"7a03c269","note":"ak-4, na-6, sl-4 réduites à la régularisation de tous les sans-papiers (liberté de circulation en contexte)."}
   },
   {
     "id": "temps-de-travail",
@@ -119,10 +123,10 @@
     "question": "Réduire le temps de travail sans baisse de salaire",
     "enjeu": "Travailler moins d'heures par semaine ou par an, en gardant le même salaire.",
     "positions": [
-      { "propositionId": "prop-ak-2", "sens": "pour" },
-      { "propositionId": "prop-br-3", "sens": "contre" }
+      { "propositionId": "prop-ak-10", "sens": "pour" },
+      { "propositionId": "prop-br-15", "sens": "contre" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"622ff341","note":"ak-2 (28 h sans baisse de salaire) pour ; br-3 contre : hausse de la durée annuelle de référence (1 607 -> 1 623 h), sens opposé sur le même axe."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"93414ba5","note":"ak-2 (28 h sans baisse de salaire) pour ; br-3 contre : hausse de la durée annuelle de référence (1 607 -> 1 623 h), sens opposé sur le même axe."}
   },
   {
     "id": "recrutement-enseignants",
@@ -131,10 +135,10 @@
     "question": "Laisser chaque chef d'établissement choisir ses enseignants, au lieu de l'affectation nationale",
     "enjeu": "Confier le choix des professeurs au directeur ou au principal de chaque école, plutôt qu'à l'affectation nationale.",
     "positions": [
-      { "propositionId": "prop-dl-3", "sens": "pour" },
-      { "propositionId": "prop-ob-6", "sens": "pour" }
+      { "propositionId": "prop-dl-13", "sens": "pour" },
+      { "propositionId": "prop-ob-14", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"8bda5dc6","note":"dl-3 (recruter ses équipes) et ob-6 (directeurs qui composent leurs équipes) : même idée."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"d76f881c","note":"dl-3 (recruter ses équipes) et ob-6 (directeurs qui composent leurs équipes) : même idée."}
   },
   {
     "id": "peines-planchers",
@@ -143,10 +147,10 @@
     "question": "Fixer pour certaines infractions une peine minimale que le juge doit prononcer",
     "enjeu": "Fixer, pour certaines infractions, une peine minimale que le juge doit en principe prononcer (peines planchers).",
     "positions": [
-      { "propositionId": "prop-ep-7", "sens": "pour" },
-      { "propositionId": "prop-br-1", "sens": "pour" }
+      { "propositionId": "prop-ep-15", "sens": "pour" },
+      { "propositionId": "prop-br-13", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"3e93456a","note":"ep-7 et br-1 : peine minimale imposée au juge pour certaines infractions."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"3c95ab48","note":"ep-7 et br-1 : peine minimale imposée au juge pour certaines infractions."}
   },
   {
     "id": "soins-rembourses",
@@ -155,10 +159,10 @@
     "question": "Rembourser à 100 % par la Sécurité sociale tous les soins prescrits par un médecin",
     "enjeu": "Faire prendre en charge en entier par la Sécurité sociale les soins prescrits par un médecin, sans reste à payer.",
     "positions": [
-      { "propositionId": "prop-fro-3", "sens": "pour" },
-      { "propositionId": "prop-jlm-8", "sens": "pour" }
+      { "propositionId": "prop-fro-15", "sens": "pour" },
+      { "propositionId": "prop-jlm-16", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"693e43ac","note":"fro-3 et jlm-8 : remboursement à 100 % des soins prescrits par la Sécurité sociale."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"6c2c312e","note":"fro-3 et jlm-8 : remboursement à 100 % des soins prescrits par la Sécurité sociale."}
   },
   {
     "id": "economies-deficit",
@@ -167,10 +171,10 @@
     "question": "Réduire fortement les dépenses publiques pour ramener le déficit sous 3 % de la richesse produite avant 2032",
     "enjeu": "Le déficit public était de 5,1 % de la richesse produite en 2025 (152,5 milliards d'euros). Il s'agit de le ramener sous 3 % surtout en baissant les dépenses de l'État, des collectivités ou de la protection sociale.",
     "positions": [
-      { "propositionId": "prop-ga-13", "sens": "pour" },
-      { "propositionId": "prop-mlp-15", "sens": "pour" }
+      { "propositionId": "prop-ga-23", "sens": "pour" },
+      { "propositionId": "prop-mlp-24", "sens": "pour" }
     ],
-    "validation": {"le":"2026-11-11","par":"claude","empreinte":"4e23423a","note":"2026-11-10 reformulée : Question et enjeu précisés : échéance 2032, déficit 2025 (152,5 milliards d'euros, 5,1 %, Insee « Comptes des administrations publiques 2025 ») et postes de dépense visés. // 2026-11-10 confirmée : Question commune E-18 créée (validée) : P-351 et P-827 « pour », même idée ; montants propres à chacun gardés dans le détail."}
+    "validation": {"le":"2026-11-11","par":"claude","empreinte":"2d5af14b","note":"2026-11-10 reformulée : Question et enjeu précisés : échéance 2032, déficit 2025 (152,5 milliards d'euros, 5,1 %, Insee « Comptes des administrations publiques 2025 ») et postes de dépense visés. // 2026-11-10 confirmée : Question commune E-18 créée (validée) : P-351 et P-827 « pour », même idée ; montants propres à chacun gardés dans le détail."}
   },
   {
     "id": "referendum-sortie-ue",
@@ -179,11 +183,11 @@
     "question": "Organiser un référendum sur la sortie de la France de l'Union européenne",
     "enjeu": "Demander aux Français, par référendum, si la France doit quitter l'Union européenne ; selon les propositions, le vote porte aussi sur l'euro ou l'espace Schengen.",
     "positions": [
-      { "propositionId": "prop-jb-2", "sens": "pour" },
-      { "propositionId": "prop-st-3", "sens": "pour" },
-      { "propositionId": "prop-nda-7", "sens": "pour" }
+      { "propositionId": "prop-jb-10", "sens": "pour" },
+      { "propositionId": "prop-st-11", "sens": "pour" },
+      { "propositionId": "prop-nda-16", "sens": "pour" }
     ],
-    "validation": {"le":"2026-12-03","par":"claude","empreinte":"661539e3","note":"2026-12-03 confirmée : jb-2, st-3 et nda-7 proposent un référendum sur la sortie de l'Union européenne, tous « pour » ; choix validé par Danny le 03/12."}
+    "validation": {"le":"2026-12-03","par":"claude","empreinte":"fd801209","note":"2026-12-03 confirmée : jb-2, st-3 et nda-7 proposent un référendum sur la sortie de l'Union européenne, tous « pour » ; choix validé par Danny le 03/12."}
   },
   {
     "id": "constitution-tirage-au-sort",
@@ -192,10 +196,11 @@
     "question": "Confier à des citoyens tirés au sort l'écriture d'une nouvelle Constitution pour la France",
     "enjeu": "Remplacer la Constitution de 1958 par un texte écrit par une assemblée de citoyens tirés au sort, puis soumis au vote des Français par référendum.",
     "positions": [
-      { "propositionId": "prop-bm-1", "sens": "pour" },
-      { "propositionId": "prop-ml-1", "sens": "pour" }
+      { "propositionId": "prop-bm-4", "sens": "pour" },
+      { "propositionId": "prop-ml-4", "sens": "pour" },
+      { "propositionId": "prop-td-1", "sens": "pour" }
     ],
-    "validation": {"le":"2026-12-03","par":"claude","empreinte":"a53adcb7","note":"2026-12-03 confirmée : bm-1 (500 citoyens) et ml-1 (200 citoyens), Constitution écrite par des citoyens tirés au sort puis soumise à référendum, « pour » ; choix validé par Danny le 03/12."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"a15b1431","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // 2026-12-03 confirmée : bm-1 (500 citoyens) et ml-1 (200 citoyens), Constitution écrite par des citoyens tirés au sort puis soumise à référendum, « pour » ; choix validé par Danny le 03/12."}
   },
   {
     "id": "prix-planchers-agricoles",
@@ -204,10 +209,59 @@
     "question": "Garantir aux agriculteurs des prix minimums pour les produits qu'ils vendent",
     "enjeu": "Fixer pour les produits agricoles un prix d'achat minimum, que les industriels et les supermarchés doivent payer aux agriculteurs, pour protéger leur revenu.",
     "positions": [
-      { "propositionId": "prop-jlm-4", "sens": "pour" },
-      { "propositionId": "prop-fro-4", "sens": "pour" },
-      { "propositionId": "prop-jb-7", "sens": "pour" }
+      { "propositionId": "prop-jlm-12", "sens": "pour" },
+      { "propositionId": "prop-fro-16", "sens": "pour" },
+      { "propositionId": "prop-jb-15", "sens": "pour" },
+      { "propositionId": "prop-ds-2", "sens": "pour" }
     ],
-    "validation": {"le":"2026-12-03","par":"claude","empreinte":"674067ed","note":"2026-12-03 confirmée : jlm-4, fro-4 et jb-7, prix minimums garantis aux agriculteurs, tous « pour » ; choix validé par Danny le 03/12."}
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"7980203e","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10) // 2026-12-03 confirmée : jlm-4, fro-4 et jb-7, prix minimums garantis aux agriculteurs, tous « pour » ; choix validé par Danny le 03/12."}
+  },
+  {
+    "id": "lois-liberte-expression",
+    "thematiqueId": "societe",
+    "sujetId": "liberte-expression",
+    "question": "Supprimer les lois qui limitent la liberté d'expression dans le débat public",
+    "enjeu": "Supprimer des lois qui limitent ce que l'on peut dire ou publier. Les programmes ne citent pas les lois françaises concernées.",
+    "positions": [
+      { "propositionId": "prop-fp-14", "sens": "pour" },
+      { "propositionId": "prop-fl-2", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"d1a4a4b7","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10)"}
+  },
+  {
+    "id": "supprimer-35-heures",
+    "thematiqueId": "travail",
+    "sujetId": "temps-de-travail",
+    "question": "Supprimer les 35 heures et allonger la durée légale de la semaine de travail",
+    "enjeu": "Remplacer la durée légale de 35 heures par une semaine plus longue. Les heures supplémentaires commenceraient plus tard.",
+    "positions": [
+      { "propositionId": "prop-gp-11", "sens": "pour" },
+      { "propositionId": "prop-ph-4", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"4e07836e","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10)"}
+  },
+  {
+    "id": "quota-logements-sociaux",
+    "thematiqueId": "logement",
+    "sujetId": "logement-social",
+    "question": "Supprimer l'obligation pour certaines communes d'avoir une part minimale de logements sociaux",
+    "enjeu": "Mettre fin à la règle qui impose à des communes 20 à 25 % de logements sociaux.",
+    "positions": [
+      { "propositionId": "prop-dl-18", "sens": "pour" },
+      { "propositionId": "prop-ph-3", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"3529032d","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10)"}
+  },
+  {
+    "id": "places-de-prison",
+    "thematiqueId": "securite",
+    "sujetId": "peines-prisons",
+    "question": "Construire des prisons pour créer au moins 50 000 places de détention en France",
+    "enjeu": "Augmenter fortement le nombre de places de prison en construisant de nouveaux établissements.",
+    "positions": [
+      { "propositionId": "prop-ez-22", "sens": "pour" },
+      { "propositionId": "prop-ph-7", "sens": "pour" }
+    ],
+    "validation": {"le":"2026-12-30","par":"claude","empreinte":"91dcecdf","note":"2026-12-30 positions relues : même idée que la question pour chaque proposition (règle 10)"}
   }
 ]

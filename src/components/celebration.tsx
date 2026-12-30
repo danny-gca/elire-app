@@ -1,11 +1,23 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
 import { MARKER_IDS, Markers } from '@/constants/theme';
 import { frameSides, polyline } from '@/lib/stroke';
-import { useCelebrationStore, type CelebrationHost, type CelebrationPoint, type CelebrationVariant } from '@/store/celebration-store';
+import {
+  useCelebrationStore,
+  type CelebrationHost,
+  type CelebrationPoint,
+  type CelebrationVariant,
+} from '@/store/celebration-store';
 
 const FADE = 420;
 
@@ -70,7 +82,10 @@ function gerbe(w: number, h: number): Stroke[] {
     const dy = -Math.cos(angle);
     const start = Math.floor(Math.random() * 6) * 30;
     return {
-      points: sample(16, (t) => [ox + dx * length * t - dy * bend * Math.sin(Math.PI * t), h + 8 + dy * length * t + dx * bend * Math.sin(Math.PI * t)]),
+      points: sample(16, (t) => [
+        ox + dx * length * t - dy * bend * Math.sin(Math.PI * t),
+        h + 8 + dy * length * t + dx * bend * Math.sin(Math.PI * t),
+      ]),
       color: colors[i],
       width: between(6, 10),
       start,
@@ -259,7 +274,10 @@ function cadre(w: number, h: number, origin?: CelebrationPoint): Stroke[] {
   const hw = between(58, 70);
   const hh = between(28, 34);
   const tilt = between(-0.06, 0.04);
-  const at = (dx: number, dy: number): Point => [ox + dx * Math.cos(tilt) - dy * Math.sin(tilt), oy + dx * Math.sin(tilt) + dy * Math.cos(tilt)];
+  const at = (dx: number, dy: number): Point => [
+    ox + dx * Math.cos(tilt) - dy * Math.sin(tilt),
+    oy + dx * Math.sin(tilt) + dy * Math.cos(tilt),
+  ];
   return frameSides(hw * 2, hh * 2).map((side, i) => ({
     points: side.map(([x, y]) => at(x - hw, y - hh)),
     color: colors[i],
@@ -270,7 +288,16 @@ function cadre(w: number, h: number, origin?: CelebrationPoint): Stroke[] {
   }));
 }
 
-const BUILD: Record<CelebrationVariant, (w: number, h: number, origin?: CelebrationPoint) => Stroke[]> = { gerbe, fusees, surlignage, boucles, etincelles, traits, entoure, cadre };
+const BUILD: Record<CelebrationVariant, (w: number, h: number, origin?: CelebrationPoint) => Stroke[]> = {
+  gerbe,
+  fusees,
+  surlignage,
+  boucles,
+  etincelles,
+  traits,
+  entoure,
+  cadre,
+};
 
 function StrokePath({ stroke, clock }: { stroke: Stroke; clock: SharedValue<number> }) {
   const [{ d, length }] = useState(() => polyline(stroke.points));
@@ -296,7 +323,19 @@ function StrokePath({ stroke, clock }: { stroke: Stroke; clock: SharedValue<numb
   );
 }
 
-function Burst({ id, variant, origin, width, height }: { id: number; variant: CelebrationVariant; origin?: CelebrationPoint; width: number; height: number }) {
+function Burst({
+  id,
+  variant,
+  origin,
+  width,
+  height,
+}: {
+  id: number;
+  variant: CelebrationVariant;
+  origin?: CelebrationPoint;
+  width: number;
+  height: number;
+}) {
   const done = useCelebrationStore((s) => s.done);
   const [strokes] = useState(() => BUILD[variant](width, height, origin));
   const total = Math.max(...strokes.map((s) => s.fadeAt + FADE));
@@ -331,7 +370,12 @@ export function CelebrationLayer({ host }: { host: CelebrationHost }) {
     return null;
   }
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    <View
+      pointerEvents="none"
+      style={StyleSheet.absoluteFill}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    >
       {here.map((c) => (
         <View key={c.id} style={StyleSheet.absoluteFill}>
           <Burst id={c.id} variant={c.variant} origin={c.origin} width={width} height={height} />

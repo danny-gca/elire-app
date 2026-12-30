@@ -32,13 +32,18 @@ export function LoiVoteScale({ value, onVote, disabled, stroke }: LoiVoteScalePr
         aria-pressed={selected}
         style={({ pressed }) => [
           styles.option,
-          wide && styles.wide,
-          selected && { borderColor: choice.color, borderWidth: 2 },
-          pressed && { backgroundColor: Colors.pressed },
+          { backgroundColor: choice.tint, borderColor: choice.tint },
+          wide && [styles.wide, { backgroundColor: Colors.sheet, borderColor: Colors.rule }],
+          selected && { borderWidth: 2, borderColor: choice.color },
+          pressed && { borderColor: choice.color },
           stroke?.value === choice.value && styles.stroked,
-        ]}>
+        ]}
+      >
         {stroke?.value === choice.value && <ButtonStroke color={stroke.color} />}
-        <Text style={[Type.bodyStrong, { color: choice.color }, disabled && !selected && styles.dimmed]} numberOfLines={1}>
+        <Text
+          style={[Type.bodyStrong, { color: choice.color }, disabled && !selected && styles.dimmed]}
+          numberOfLines={1}
+        >
           {choice.label}
         </Text>
       </Pressable>
@@ -69,9 +74,7 @@ const styles = StyleSheet.create({
     minWidth: 0,
     minHeight: 60,
     borderRadius: Radius.medium,
-    borderWidth: 1,
-    borderColor: Colors.rule,
-    backgroundColor: Colors.sheet,
+    borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: Spacing.half,
@@ -80,6 +83,7 @@ const styles = StyleSheet.create({
   // Abstention en bas, à la hauteur de « Je ne sais pas ».
   wide: {
     flex: 0,
+    borderWidth: 1,
     minHeight: 44,
   },
   stroked: {

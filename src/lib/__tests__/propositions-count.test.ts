@@ -12,6 +12,8 @@ describe('manquePropositions', () => {
   });
 
   it('dit qu’aucune proposition n’est sourcée à zéro', () => {
-    expect(manquePropositions(0, 8)).toBe('Aucune proposition sourcée pour l’instant : une mesure n’entre qu’avec une citation exacte et sa source.');
+    expect(manquePropositions(0, 8)).toBe(
+      'Aucune proposition sourcée pour l’instant : une mesure n’entre qu’avec une citation exacte et sa source.',
+    );
   });
 });

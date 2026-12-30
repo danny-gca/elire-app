@@ -76,9 +76,11 @@ export function scoreCandidat(
   candidat: Candidat,
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
-  ballot: LoiBallot = { lois: [], votes: {} }
+  ballot: LoiBallot = { lois: [], votes: {} },
 ): CandidateScore {
-  const voted = propositions.filter((p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE);
+  const voted = propositions.filter(
+    (p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE,
+  );
   const propSum = voted.reduce((acc, p) => acc + votes[p.id], 0);
   const propMax = voted.length * 2;
 
@@ -119,7 +121,7 @@ export function scoreCandidat(
 }
 
 export interface ScoreDetail {
-  /** Vos notes sur ses propositions, de Parfait à Jamais ; max = 2 points par proposition. */
+  /** Vos notes sur ses propositions, de « Tout à fait d'accord » à « Pas du tout d'accord » ; max = 2 points par proposition. */
   programme: { rows: { value: VoteValue; count: number }[]; sum: number; max: number };
   /** Ses scrutins, par points (+2, 0, -2) et poids (1 personnel, ½ groupe). */
   parlement: { rows: { points: -2 | 0 | 2; weight: number; count: number }[]; sum: number; max: number };
@@ -133,11 +135,15 @@ export function scoreDetail(
   candidat: Candidat,
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
-  ballot: LoiBallot = { lois: [], votes: {} }
+  ballot: LoiBallot = { lois: [], votes: {} },
 ): ScoreDetail {
-  const voted = propositions.filter((p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE);
+  const voted = propositions.filter(
+    (p) => p.candidatId === candidat.id && votes[p.id] !== undefined && votes[p.id] !== UNSURE,
+  );
   const values: VoteValue[] = [2, 1, -1, -2];
-  const propRows = values.map((value) => ({ value, count: voted.filter((p) => votes[p.id] === value).length })).filter((r) => r.count > 0);
+  const propRows = values
+    .map((value) => ({ value, count: voted.filter((p) => votes[p.id] === value).length }))
+    .filter((r) => r.count > 0);
   const propSum = propRows.reduce((acc, r) => acc + r.value * r.count, 0);
   const propMax = voted.length * 2;
 
@@ -179,7 +185,7 @@ export function computeScores(
   propositions: readonly Proposition[],
   votes: Record<string, VoteValue>,
   tieOrder: ReadonlyMap<string, number> = new Map(),
-  ballot?: LoiBallot
+  ballot?: LoiBallot,
 ): CandidateScore[] {
   const group = (s: CandidateScore) => (s.ranked ? 0 : s.score !== null ? 1 : 2);
   const tie = (s: CandidateScore) => tieOrder.get(s.candidat.id) ?? 0;

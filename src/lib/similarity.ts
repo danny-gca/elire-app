@@ -2,7 +2,9 @@
 
 const ROOT = 6;
 const STOP = new Set(
-  'les des une aux pour par sur dans avec sans plus moins qui que dont est sont ses son leur leurs tout tous toute toutes cette ces aussi entre lors comme fait faire etre avoir ont elle nous vous ils mais donc'.split(' ')
+  'les des une aux pour par sur dans avec sans plus moins qui que dont est sont ses son leur leurs tout tous toute toutes cette ces aussi entre lors comme fait faire etre avoir ont elle nous vous ils mais donc'.split(
+    ' ',
+  ),
 );
 
 /** Racines des mots utiles : minuscules, sans accents, chiffres ni mots de moins de 3 lettres ou vides. */

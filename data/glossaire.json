@@ -94,11 +94,6 @@
     "definition": "Réacteur nucléaire simplifié, prévu pour les nouveaux chantiers en France."
   },
   {
-    "sigle": "FAQ",
-    "forme": "Foire aux questions",
-    "definition": "Page de questions et de réponses."
-  },
-  {
     "sigle": "GAFAM",
     "forme": "Google, Apple, Facebook (Meta), Amazon, Microsoft",
     "definition": "Désigne les cinq géants américains du numérique."
@@ -242,5 +237,10 @@
     "sigle": "UE",
     "forme": "Union européenne",
     "definition": "Union politique et économique de 27 pays européens."
+  },
+  {
+    "sigle": "AME",
+    "forme": "Aide médicale d'État",
+    "definition": "Prise en charge des soins des étrangers en situation irrégulière vivant en France depuis plus de trois mois, sous conditions de ressources."
   }
 ]

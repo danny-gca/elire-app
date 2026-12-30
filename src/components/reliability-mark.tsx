@@ -4,7 +4,11 @@ import { Colors, Type } from '@/constants/theme';
 import { RELIABILITY_FROM, type Reliability } from '@/lib/scoring';
 
 const LEVEL: Record<Reliability, number> = { fragile: 1, moyen: 2, fiable: 3 };
-export const RELIABILITY_LABELS: Record<Reliability, string> = { fragile: 'fragile', moyen: 'assez sûr', fiable: 'fiable' };
+export const RELIABILITY_LABELS: Record<Reliability, string> = {
+  fragile: 'fragile',
+  moyen: 'assez sûr',
+  fiable: 'fiable',
+};
 
 /** Une phrase pour la fiche : sur quoi repose le score et ce qui le rend fiable. */
 export function reliabilityHint(level: Reliability): string {

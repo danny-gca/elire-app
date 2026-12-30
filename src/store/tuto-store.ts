@@ -46,12 +46,15 @@ export const useTutoStore = create<TutoState>()(
       queue: [],
       enqueue: (quand) => {
         const { seen, queue } = get();
-        const ids = TUTO_STEPS.filter((s) => s.quand === quand && !seen.includes(s.id) && !queue.includes(s.id)).map((s) => s.id);
+        const ids = TUTO_STEPS.filter((s) => s.quand === quand && !seen.includes(s.id) && !queue.includes(s.id)).map(
+          (s) => s.id,
+        );
         if (ids.length > 0) {
           set({ queue: [...queue, ...ids] });
         }
       },
-      done: (id) => set((s) => ({ seen: s.seen.includes(id) ? s.seen : [...s.seen, id], queue: s.queue.filter((q) => q !== id) })),
+      done: (id) =>
+        set((s) => ({ seen: s.seen.includes(id) ? s.seen : [...s.seen, id], queue: s.queue.filter((q) => q !== id) })),
       skip: (id) => set((s) => ({ queue: s.queue.filter((q) => q !== id) })),
       reset: () => set({ seen: [], queue: [] }),
     }),
@@ -60,8 +63,8 @@ export const useTutoStore = create<TutoState>()(
       version: 1,
       storage: createJSONStorage(() => appStorage),
       partialize: ({ seen }) => ({ seen }),
-    }
-  )
+    },
+  ),
 );
 
 /** Un tuto à l'écran (ou sur le point d'y être) : l'app se met en pause, plus rien ne part seul. */
@@ -82,7 +85,7 @@ export function useTutoTarget(cible: string) {
       }
       last.current = view;
     },
-    [cible]
+    [cible],
   );
   return { ref, collapsable: false };
 }
@@ -93,7 +96,9 @@ export function measureTarget(cible: string): Promise<Box | null> {
   if (!view) {
     return Promise.resolve(null);
   }
-  return new Promise((resolve) => view.measureInWindow((x, y, width, height) => resolve(width > 0 && height > 0 ? { x, y, width, height } : null)));
+  return new Promise((resolve) =>
+    view.measureInWindow((x, y, width, height) => resolve(width > 0 && height > 0 ? { x, y, width, height } : null)),
+  );
 }
 
 /** Déclenche les étapes de `quand` dès que `when` est vrai, sur l'écran affiché. */

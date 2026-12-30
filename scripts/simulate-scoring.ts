@@ -8,7 +8,6 @@ import {
   computeScores,
   GROUP_VOTE_WEIGHT,
   MIN_VOTES_PER_CANDIDAT,
-  scoreCandidat,
   type LoiVoteValue,
   type VoteValue,
 } from '../src/lib/scoring.ts';
@@ -30,7 +29,18 @@ const dataset = JSON.parse(fs.readFileSync(path.join(root, 'src/data/dataset.jso
 };
 const { candidats, propositions, lois, enjeux } = dataset;
 // Ce qu'on vote dans Voter : une proposition seule, ou un enjeu (sa note va à chacune de ses propositions).
-const questions = [...propositions.filter((p) => !p.enjeuId).map((p) => ({ id: p.id, positions: [{ candidatId: p.candidatId, sign: 1 }] })), ...enjeux.map((e) => ({ id: e.id, positions: e.positions.map((pos) => ({ candidatId: propositions.find((p) => p.id === pos.propositionId)!.candidatId, sign: pos.sens === 'pour' ? 1 : -1 })) }))];
+const questions = [
+  ...propositions
+    .filter((p) => !p.enjeuId)
+    .map((p) => ({ id: p.id, positions: [{ candidatId: p.candidatId, sign: 1 }] })),
+  ...enjeux.map((e) => ({
+    id: e.id,
+    positions: e.positions.map((pos) => ({
+      candidatId: propositions.find((p) => p.id === pos.propositionId)!.candidatId,
+      sign: pos.sens === 'pour' ? 1 : -1,
+    })),
+  })),
+];
 
 // Générateur à graine : les mêmes chiffres à chaque exécution.
 let state = SEED;
@@ -91,14 +101,28 @@ function parts(c: Candidat, r: Reader): Parts {
     loiSum += w * (position.position === 'abstention' ? 0 : position.position === user ? 2 : -2);
     loiMax += w * 2;
   }
-  return { propSum, propMax, loiSum, loiMax, evidence: propMax / 2 + loiMax / 2, ranked: propMax / 2 >= MIN_VOTES_PER_CANDIDAT };
+  return {
+    propSum,
+    propMax,
+    loiSum,
+    loiMax,
+    evidence: propMax / 2 + loiMax / 2,
+    ranked: propMax / 2 >= MIN_VOTES_PER_CANDIDAT,
+  };
 }
 
 const METHODS = {
-  'avant: au nombre, égalité par fiabilité': { score: (x: Parts) => ratio(x.propSum + x.loiSum, x.propMax + x.loiMax), tieByEvidence: true },
-  'option 1: au nombre, égalité au hasard': { score: (x: Parts) => ratio(x.propSum + x.loiSum, x.propMax + x.loiMax), tieByEvidence: false },
+  'avant: au nombre, égalité par fiabilité': {
+    score: (x: Parts) => ratio(x.propSum + x.loiSum, x.propMax + x.loiMax),
+    tieByEvidence: true,
+  },
+  'option 1: au nombre, égalité au hasard': {
+    score: (x: Parts) => ratio(x.propSum + x.loiSum, x.propMax + x.loiMax),
+    tieByEvidence: false,
+  },
   'option 2: moitié programme, moitié Parlement': {
-    score: (x: Parts) => (x.loiMax > 0 ? (ratio(x.propSum, x.propMax) + ratio(x.loiSum, x.loiMax)) / 2 : ratio(x.propSum, x.propMax)),
+    score: (x: Parts) =>
+      x.loiMax > 0 ? (ratio(x.propSum, x.propMax) + ratio(x.loiSum, x.loiMax)) / 2 : ratio(x.propSum, x.propMax),
     tieByEvidence: false,
   },
 } as const;
@@ -106,7 +130,8 @@ const METHODS = {
 function winner(r: Reader, method: keyof typeof METHODS | 'retenue'): string | undefined {
   if (method === 'retenue') {
     const tieOrder = new Map(shuffle(candidats).map((c, i) => [c.id, i]));
-    return computeScores(candidats, propositions, r.votes, tieOrder, { lois, votes: r.loiVotes }).find((s) => s.ranked)?.candidat.id;
+    return computeScores(candidats, propositions, r.votes, tieOrder, { lois, votes: r.loiVotes }).find((s) => s.ranked)
+      ?.candidat.id;
   }
   const m = METHODS[method];
   return candidats
@@ -117,11 +142,18 @@ function winner(r: Reader, method: keyof typeof METHODS | 'retenue'): string | u
 }
 
 // Test 3 : le nombre de questions communes d'un candidat change-t-il ses chances d'être n°1 ?
-const positionsOf = (id: string) => enjeux.filter((e) => e.positions.some((pos) => propositions.find((p) => p.id === pos.propositionId)?.candidatId === id)).length;
-const enjeuGroup = (id: string) => (positionsOf(id) === 0 ? 'aucun' : positionsOf(id) <= 2 ? 'un ou deux' : 'trois ou plus');
+const positionsOf = (id: string) =>
+  enjeux.filter((e) =>
+    e.positions.some((pos) => propositions.find((p) => p.id === pos.propositionId)?.candidatId === id),
+  ).length;
+const enjeuGroup = (id: string) =>
+  positionsOf(id) === 0 ? 'aucun' : positionsOf(id) <= 2 ? 'un ou deux' : 'trois ou plus';
 const groups = ['aucun', 'un ou deux', 'trois ou plus'] as const;
 const nInGroup = Object.fromEntries(groups.map((g) => [g, candidats.filter((c) => enjeuGroup(c.id) === g).length]));
-const byEnjeux = { fan: Object.fromEntries(groups.map((g) => [g, [0, 0]])), neutral: Object.fromEntries(groups.map((g) => [g, 0])) };
+const byEnjeux = {
+  fan: Object.fromEntries(groups.map((g) => [g, [0, 0]])),
+  neutral: Object.fromEntries(groups.map((g) => [g, 0])),
+};
 
 const seated = new Set(lois.flatMap((l) => Object.keys(l.votes)));
 const isSeated = (id: string) => seated.has(id);
@@ -175,10 +207,16 @@ const result = {
   enjeux: enjeux.length,
   candidats: { total: candidats.length, ontSiege: nSeated, nontJamaisSiege: nOthers },
   test1_lecteurAccordAvecX_XSortNumero1: Object.fromEntries(
-    methods.map((m) => [m, { xASiege: pct(fan[m].seated[0], fan[m].seated[1]), xNaJamaisSiege: pct(fan[m].others[0], fan[m].others[1]) }])
+    methods.map((m) => [
+      m,
+      { xASiege: pct(fan[m].seated[0], fan[m].seated[1]), xNaJamaisSiege: pct(fan[m].others[0], fan[m].others[1]) },
+    ]),
   ),
   test2_lecteurAuHasard_partDeNumero1ParCandidat: Object.fromEntries(
-    methods.map((m) => [m, { aSiege: pct(neutral[m].seated / nSeated, READERS), naJamaisSiege: pct(neutral[m].others / nOthers, READERS) }])
+    methods.map((m) => [
+      m,
+      { aSiege: pct(neutral[m].seated / nSeated, READERS), naJamaisSiege: pct(neutral[m].others / nOthers, READERS) },
+    ]),
   ),
   test3_retenue_selonNombreDEnjeux: Object.fromEntries(
     groups.map((g) => [
@@ -188,7 +226,7 @@ const result = {
         lecteurAccordAvecX_XSortNumero1: pct(byEnjeux.fan[g][0], byEnjeux.fan[g][1]),
         lecteurAuHasard_partDeNumero1ParCandidat: nInGroup[g] ? pct(byEnjeux.neutral[g] / nInGroup[g], READERS) : null,
       },
-    ])
+    ]),
   ),
 };
 

@@ -25,7 +25,9 @@ export function reportUrl(ref?: string, titre?: string): string | null {
       [entries.donnees, metadata.generatedAt.slice(0, 10)],
       [entries.plateforme, Platform.OS],
     ];
-    values.filter(([entry, value]) => entry && value).forEach(([entry, value]) => params.append(`entry.${entry}`, value));
+    values
+      .filter(([entry, value]) => entry && value)
+      .forEach(([entry, value]) => params.append(`entry.${entry}`, value));
     return `${REPORT_FORM.url}?${params.toString()}`;
   }
   if (!REPO_URL) {

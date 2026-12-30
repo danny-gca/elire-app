@@ -29,7 +29,10 @@ export function balancedOrder(props: readonly Proposition[], random: () => numbe
     for (const candidatId of round) {
       const pool = pools.get(candidatId)!;
       const previous = result[result.length - 1];
-      const idx = Math.max(0, pool.findIndex((p) => !previous || p.thematiqueId !== previous.thematiqueId));
+      const idx = Math.max(
+        0,
+        pool.findIndex((p) => !previous || p.thematiqueId !== previous.thematiqueId),
+      );
       result.push(pool.splice(idx, 1)[0]);
       if (pool.length === 0) {
         pools.delete(candidatId);
@@ -47,7 +50,11 @@ export function balancedOrder(props: readonly Proposition[], random: () => numbe
 export function interleaveLois(
   order: readonly string[],
   loiIds: readonly string[],
-  { from = 0, existing = new Set<string>(), random = Math.random }: { from?: number; existing?: ReadonlySet<string>; random?: () => number } = {}
+  {
+    from = 0,
+    existing = new Set<string>(),
+    random = Math.random,
+  }: { from?: number; existing?: ReadonlySet<string>; random?: () => number } = {},
 ): string[] {
   const pending = fisherYates(loiIds, random);
   const tail = order.slice(from);
@@ -68,7 +75,8 @@ export function interleaveLois(
   });
   // Ceux qui restent prennent la dernière place libre (aucun voisin intercalé), sinon la fin.
   const placed = new Set([...existing, ...loiIds]);
-  const free = (j: number) => (j === 0 || !placed.has(result[j - 1])) && (j === result.length || !placed.has(result[j]));
+  const free = (j: number) =>
+    (j === 0 || !placed.has(result[j - 1])) && (j === result.length || !placed.has(result[j]));
   for (const id of pending) {
     let j = result.length;
     while (j > from && !free(j)) {
@@ -80,7 +88,12 @@ export function interleaveLois(
 }
 
 /** Ordre de passage complet : propositions seules par tours, enjeux intercalés, puis scrutins, jamais collés à un enjeu. */
-export function questionOrder(solo: readonly Proposition[], enjeuIds: readonly string[], loiIds: readonly string[], random: () => number = Math.random): string[] {
+export function questionOrder(
+  solo: readonly Proposition[],
+  enjeuIds: readonly string[],
+  loiIds: readonly string[],
+  random: () => number = Math.random,
+): string[] {
   const withEnjeux = interleaveLois(balancedOrder(solo, random), enjeuIds, { random });
   return interleaveLois(withEnjeux, loiIds, { existing: new Set(enjeuIds), random });
 }

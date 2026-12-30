@@ -21,13 +21,13 @@ appId: fr.elire.app
 # Proposition ou question commune : l'échelle à cinq choix ; scrutin : « Pour » seul.
 - runFlow:
     when:
-      visible: "Pour, \\+1"
+      visible: "Plutôt d’accord"
     commands:
-      - tapOn: { text: "Pour, \\+1", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
+      - tapOn: { text: "Plutôt d’accord", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
 - runFlow:
     when:
       visible: "Pour"
-      notVisible: "Pour, \\+1"
+      notVisible: "Plutôt d’accord"
       true: ${!output.garderScrutin}
     commands:
       - tapOn: { text: "Pour", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }

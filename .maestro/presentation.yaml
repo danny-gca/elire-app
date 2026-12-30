@@ -14,5 +14,5 @@ tags: [presentation]
 - assertVisible: "Votre surligneur :"
 - runFlow: communs/presentation.yaml
 - assertVisible: "Classement dans 10 votes.*"
-- assertVisible: "Jamais, −2"
+- assertVisible: "Pas du tout d’accord"
 - assertVisible: "Je ne sais pas"

@@ -37,7 +37,9 @@ const lignes = [...candidats]
     const parti = c.partiId ? (partis.get(c.partiId)?.sigle ?? partis.get(c.partiId)?.nom ?? c.partiId) : 'Indépendant';
     const annonce = c.programme.annonce ? `, annoncé pour le ${dateFr(c.programme.annonce.date)}` : '';
     // Candidature retirée : gardée au tableau en archive, hors des chiffres.
-    const statut = c.retrait ? `Candidature retirée le ${dateFr(c.retrait.date)}` : `${STATUT[c.programme.statut] ?? c.programme.statut}${annonce}`;
+    const statut = c.retrait
+      ? `Candidature retirée le ${dateFr(c.retrait.date)}`
+      : `${STATUT[c.programme.statut] ?? c.programme.statut}${annonce}`;
     return { n: n ?? 0, enLice: !c.retrait, ligne: `| ${nom} | ${parti} | ${n ?? 0} | ${statut} |` };
   });
 const total = lignes.filter((l) => l.enLice).reduce((s, l) => s + l.n, 0);
@@ -110,5 +112,11 @@ for (const [fichier, motifs] of Object.entries(CHIFFRES)) {
   }
 }
 
-console.log(ecarts === 0 ? 'README.md et PRODUCT.md à jour.' : fix ? `${ecarts} écart(s) corrigé(s).` : `${ecarts} écart(s) : relancer avec --fix.`);
+console.log(
+  ecarts === 0
+    ? 'README.md et PRODUCT.md à jour.'
+    : fix
+      ? `${ecarts} écart(s) corrigé(s).`
+      : `${ecarts} écart(s) : relancer avec --fix.`,
+);
 process.exitCode = ecarts > 0 && !fix ? 1 : 0;

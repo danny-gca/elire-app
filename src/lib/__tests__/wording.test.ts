@@ -30,6 +30,8 @@ describe('wordCount', () => {
 
   it("signale une question trop courte pour se lire d'un coup d'œil", () => {
     expect(wordCount("Reculer l'âge de départ à la retraite")).toBeLessThan(MIN_WORDS.question);
-    expect(wordCount("Relever l'âge légal de départ à la retraite, pour partir plus tard qu'aujourd'hui")).toBeGreaterThanOrEqual(MIN_WORDS.question);
+    expect(
+      wordCount("Relever l'âge légal de départ à la retraite, pour partir plus tard qu'aujourd'hui"),
+    ).toBeGreaterThanOrEqual(MIN_WORDS.question);
   });
 });

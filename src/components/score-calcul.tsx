@@ -7,7 +7,7 @@ import { MAX_PARLEMENT_SHARE, type ScoreDetail } from '@/lib/scoring';
 
 // Une décimale au plus, virgule française.
 const num = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',');
-// Vrai signe moins, comme sur les boutons de vote.
+// Vrai signe moins, pas un tiret.
 const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : '0');
 const LOI_LABELS: Record<-2 | 0 | 2, string> = { 2: 'Même position', 0: 'Abstention', [-2]: 'Position contraire' };
 
@@ -34,14 +34,28 @@ export function ScoreCalcul({ detail }: { detail: ScoreDetail }) {
         <Part
           title="Son programme"
           result={progRatio}
-          subtitle={programme.max === 2 ? 'Votre note sur 1 de ses propositions.' : `Vos notes sur ${programme.max / 2} de ses propositions.`}
+          subtitle={
+            programme.max === 2
+              ? 'Votre note sur 1 de ses propositions.'
+              : `Vos notes sur ${programme.max / 2} de ses propositions.`
+          }
           sum={programme.sum}
           max={programme.max}
-          low="tout Jamais"
-          high="tout Parfait">
+          low="toujours « Pas du tout d’accord »"
+          high="toujours « Tout à fait d’accord »"
+        >
           {programme.rows.map((r) => {
             const choice = VOTE_CHOICES.find((c) => c.value === r.value)!;
-            return <Row key={r.value} count={r.count} label={choice.label} color={choice.color} points={choice.sign} value={signed(r.value * r.count)} />;
+            return (
+              <Row
+                key={r.value}
+                count={r.count}
+                label={choice.label}
+                color={choice.color}
+                points={choice.sign}
+                value={signed(r.value * r.count)}
+              />
+            );
           })}
         </Part>
       )}
@@ -50,13 +64,22 @@ export function ScoreCalcul({ detail }: { detail: ScoreDetail }) {
         <Part
           title="Ses votes au Parlement"
           result={loiRatio}
-          subtitle={loiCount === 1 ? 'Votre vote sur 1 de ses scrutins, comparé au sien.' : `Vos votes sur ${loiCount} de ses scrutins, comparés aux siens.`}
+          subtitle={
+            loiCount === 1
+              ? 'Votre vote sur 1 de ses scrutins, comparé au sien.'
+              : `Vos votes sur ${loiCount} de ses scrutins, comparés aux siens.`
+          }
           sum={parlement.sum}
           max={parlement.max}
           low="toujours contraire"
-          high="toujours pareil">
-          {personal.length > 0 && <LoiGroup icon="person" title="Votes personnels" note="comptent en entier" rows={personal} />}
-          {group.length > 0 && <LoiGroup icon="people" title="Votes de son groupe" note="comptent moitié" rows={group} />}
+          high="toujours pareil"
+        >
+          {personal.length > 0 && (
+            <LoiGroup icon="person" title="Votes personnels" note="comptent en entier" rows={personal} />
+          )}
+          {group.length > 0 && (
+            <LoiGroup icon="people" title="Votes de son groupe" note="comptent moitié" rows={group} />
+          )}
         </Part>
       )}
 
@@ -72,8 +95,16 @@ export function ScoreCalcul({ detail }: { detail: ScoreDetail }) {
                 : `Chaque partie compte selon ses points possibles : ${num(programme.max)} pour le programme et ${num(parlement.max)} pour le Parlement, sur ${num(points)}.`}
             </Text>
             <View style={styles.sum}>
-              <Row label="Programme" points={`${num(progRatio * 100)} % × ${weight(programme.max)}`} value={num((1 - share) * progRatio * 100)} />
-              <Row label="Parlement" points={`${num(loiRatio * 100)} % × ${weight(parlement.max)}`} value={num(share * loiRatio * 100)} />
+              <Row
+                label="Programme"
+                points={`${num(progRatio * 100)} % × ${weight(programme.max)}`}
+                value={num((1 - share) * progRatio * 100)}
+              />
+              <Row
+                label="Parlement"
+                points={`${num(loiRatio * 100)} % × ${weight(parlement.max)}`}
+                value={num(share * loiRatio * 100)}
+              />
               <View style={styles.bar} />
             </View>
           </>
@@ -126,7 +157,8 @@ function Part({ title, result, subtitle, sum, max, low, high, children }: PartPr
       {/* Sous un filet : la mise sur 100, l'étape que l'on vérifie à la main. */}
       <View style={styles.step}>
         <Text style={[Type.label, styles.soft]}>
-          Le total va de {signed(-max)} ({low}) à {signed(max)} ({high}). On ajoute {num(max)} pour partir de 0, puis on divise par l’écart, {num(max * 2)}.
+          Le total va de {signed(-max)} ({low}) à {signed(max)} ({high}). On ajoute {num(max)} pour partir de 0, puis on
+          divise par l’écart, {num(max * 2)}.
         </Text>
         <Text style={[Type.bodyStrong, Numeric, styles.ink]}>
           ({signed(sum)} + {num(max)}) ÷ {num(max * 2)} = {num(result * 100)} %
@@ -136,7 +168,17 @@ function Part({ title, result, subtitle, sum, max, low, high, children }: PartPr
   );
 }
 
-function LoiGroup({ icon, title, note, rows }: { icon: 'person' | 'people'; title: string; note: string; rows: LoiRow[] }) {
+function LoiGroup({
+  icon,
+  title,
+  note,
+  rows,
+}: {
+  icon: 'person' | 'people';
+  title: string;
+  note: string;
+  rows: LoiRow[];
+}) {
   return (
     <View style={styles.group}>
       <View style={styles.groupHead}>
@@ -145,7 +187,13 @@ function LoiGroup({ icon, title, note, rows }: { icon: 'person' | 'people'; titl
         <Text style={[Type.label, styles.muted]}>· {note}</Text>
       </View>
       {rows.map((r) => (
-        <Row key={r.points} count={r.count} label={LOI_LABELS[r.points]} points={signed(r.points * r.weight)} value={signed(r.points * r.weight * r.count)} />
+        <Row
+          key={r.points}
+          count={r.count}
+          label={LOI_LABELS[r.points]}
+          points={signed(r.points * r.weight)}
+          value={signed(r.points * r.weight * r.count)}
+        />
       ))}
     </View>
   );
@@ -165,7 +213,11 @@ interface RowProps {
 function Row({ count, label, color, points, value, strong }: RowProps) {
   const type = strong ? Type.bodyStrong : Type.body;
   return (
-    <View style={styles.row} accessible accessibilityLabel={`${count ? `${count} fois ` : ''}${label}${points ? `, ${points}` : ''} : ${value}`}>
+    <View
+      style={styles.row}
+      accessible
+      accessibilityLabel={`${count ? `${count} fois ` : ''}${label}${points ? `, ${points}` : ''} : ${value}`}
+    >
       {count !== undefined && <Text style={[Type.body, Numeric, styles.muted, styles.count]}>{count} ×</Text>}
       <Text style={[type, styles.flex, { color: color ?? Colors.ink }]}>{label}</Text>
       {points && <Text style={[Type.label, Numeric, styles.muted]}>{points}</Text>}

@@ -8,7 +8,7 @@ tags: [explorer, lois]
 - runFlow: communs/proposition.yaml
 - copyTextFrom: "Proposition P-.*"
 - evalScript: ${output.mesure = maestro.copiedText.match(/P-\d+/)[0]}
-- tapOn: { text: "Pour, \\+1", waitToSettleTimeoutMs: 500 }
+- tapOn: { text: "Plutôt d’accord", waitToSettleTimeoutMs: 500 }
 - runFlow: communs/astuce.yaml
 # Puis un scrutin voté « Pour », dont on garde aussi le numéro.
 - evalScript: ${output.garderScrutin = true}
@@ -33,7 +33,7 @@ tags: [explorer, lois]
 - tapOn: "${output.mesure} · .*"
 - assertVisible: "Votre vote : Pour\\. Modifier mon vote"
 - tapOn: "Votre vote : Pour\\. Modifier mon vote"
-- tapOn: { text: "Contre, −1", below: "Votre vote : .*", waitToSettleTimeoutMs: 500 }
+- tapOn: { text: "Plutôt pas d’accord", below: "Votre vote : .*", waitToSettleTimeoutMs: 500 }
 - assertVisible: "Votre vote : Contre\\. Modifier mon vote"
 - back
 - tapOn: "Effacer la recherche"

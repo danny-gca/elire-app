@@ -45,4 +45,5 @@ Docs: https://docs.expo.dev/eas/index.md
 Editorial data lives in `data/` and must follow `CONTRIBUTING.md`. Use the project skills:
 
 - `.claude/skills/collecter-donnees/SKILL.md` to add a candidate, party, proposals or a vote.
+- `.claude/skills/suivi-candidats/SKILL.md` to track who is running, withdrawals, endorsements and the 500 signatures.
 - `.claude/skills/verifier-donnees/SKILL.md` to audit data against its sources (`check-sources.mjs` for the mechanical pass).

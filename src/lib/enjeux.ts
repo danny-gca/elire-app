@@ -3,7 +3,10 @@ import { UNSURE, type VoteValue } from './scoring.ts';
 import type { Enjeu, Proposition } from '../schemas/dataset.ts';
 
 /** Note de chaque proposition : celle de sa question commune (inversée pour un « contre »), sinon la sienne. */
-export function effectiveVotes(votes: Record<string, VoteValue>, propositions: readonly Proposition[]): Record<string, VoteValue> {
+export function effectiveVotes(
+  votes: Record<string, VoteValue>,
+  propositions: readonly Proposition[],
+): Record<string, VoteValue> {
   const result: Record<string, VoteValue> = {};
   for (const p of propositions) {
     const { key, sign } = voteTarget(p);
@@ -35,5 +38,7 @@ export function tallyText({ agree, opposite }: { agree: number; opposite: number
   if (agree === 0) {
     return `${opposite} ${verb(opposite)} l’inverse de vous`;
   }
-  return opposite > 0 ? `${agree} ${verb(agree)} comme vous, ${opposite} à l’inverse` : `${agree} ${verb(agree)} comme vous`;
+  return opposite > 0
+    ? `${agree} ${verb(agree)} comme vous, ${opposite} à l’inverse`
+    : `${agree} ${verb(agree)} comme vous`;
 }

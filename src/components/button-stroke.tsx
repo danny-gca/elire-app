@@ -26,7 +26,8 @@ export function ButtonStroke({ color, delay = 0 }: { color: string; delay?: numb
     <View
       pointerEvents="none"
       style={[StyleSheet.absoluteFill, styles.under]}
-      onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}>
+      onLayout={(e) => setSize({ width: e.nativeEvent.layout.width, height: e.nativeEvent.layout.height })}
+    >
       {size && path && (
         <Svg width={size.width} height={size.height} style={styles.svg}>
           <DrawnPath

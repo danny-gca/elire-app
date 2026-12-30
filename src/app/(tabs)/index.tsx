@@ -1,9 +1,33 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, BackHandler, findNodeHandle, Platform, Pressable, ScrollView, StyleSheet, Text, View, type AccessibilityProps, type LayoutChangeEvent } from 'react-native';
+import {
+  AccessibilityInfo,
+  BackHandler,
+  findNodeHandle,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  type AccessibilityProps,
+  type LayoutChangeEvent,
+} from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
-import Animated, { cancelAnimation, Easing, FadeIn, FadeOut, Keyframe, ReduceMotion, useAnimatedStyle, useDerivedValue, useReducedMotion, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, {
+  cancelAnimation,
+  Easing,
+  FadeIn,
+  FadeOut,
+  ReduceMotion,
+  useAnimatedStyle,
+  useDerivedValue,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+  type SharedValue,
+} from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 
 import { BUTTON_STROKE_MS } from '@/components/button-stroke';
@@ -25,6 +49,7 @@ import { PropositionSheet, SHEET_SELECTABLE } from '@/components/proposition-she
 import { ScrutinStamp } from '@/components/scrutin-stamp';
 import { SWEEP_MS } from '@/components/sweep-text';
 import { Screen } from '@/components/screen';
+import { QuestionsChangedNote } from '@/components/questions-changed-note';
 import { ScreenHeader } from '@/components/screen-header';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
@@ -35,8 +60,22 @@ import { Colors, Markers, Numeric, Radius, Spacing, Type } from '@/constants/the
 import { loiChoice, voteChoice } from '@/constants/votes';
 import { CHAMBRE_LABELS, STATUT_LABELS, TYPE_SOURCE_LABELS, formatDate } from '@/lib/format';
 import { hardwareBack, pageTurnSettles, previousQuestion, voteBlocked } from '@/lib/page-turn';
-import { CLASSEMENT_THRESHOLD, isPause, nextMilestone, opinionCount, rankedCount, type Milestone } from '@/lib/progress';
-import { MIN_VOTES_PER_CANDIDAT, RELIABILITY_FROM, scoreCandidat, UNSURE, type LoiVoteValue, type VoteValue } from '@/lib/scoring';
+import {
+  CLASSEMENT_THRESHOLD,
+  isPause,
+  nextMilestone,
+  opinionCount,
+  rankedCount,
+  type Milestone,
+} from '@/lib/progress';
+import {
+  MIN_VOTES_PER_CANDIDAT,
+  RELIABILITY_FROM,
+  scoreCandidat,
+  UNSURE,
+  type LoiVoteValue,
+  type VoteValue,
+} from '@/lib/scoring';
 import { buzz, playSound } from '@/lib/sound';
 import type { Enjeu, Loi } from '@/schemas/dataset';
 import { candidats, getCandidat, getEnjeu, getThematique, lois, propositions, questions } from '@/services/dataset';
@@ -125,11 +164,13 @@ export default function VoterScreen() {
     }
     setOver((o) => ({ id, mode: 'turn', top: o?.id === id ? o.top : flowTop, revealed }));
     turn.set(0);
-    turn.set(withTiming(1, { duration: TURN_MS, easing: TURN_EASING }, (done) => {
-      if (done) {
-        scheduleOnRN(endTurn, id);
-      }
-    }));
+    turn.set(
+      withTiming(1, { duration: TURN_MS, easing: TURN_EASING }, (done) => {
+        if (done) {
+          scheduleOnRN(endTurn, id);
+        }
+      }),
+    );
     // Onglet en arrière-plan, images gelées : la page part quand même, le vote suivant n'attend pas l'animation.
     setTimeout(() => endTurn(id), TURN_MS + SAFETY_MS);
   };
@@ -143,7 +184,14 @@ export default function VoterScreen() {
       return;
     }
     // « Je ne sais pas » : pas de trait sur le titre, aucun avis n'est posé.
-    const next = hold.phase === 'button' ? (hold.value === UNSURE ? 'leaving' : 'title') : hold.phase === 'title' ? 'leaving' : null;
+    const next =
+      hold.phase === 'button'
+        ? hold.value === UNSURE
+          ? 'leaving'
+          : 'title'
+        : hold.phase === 'title'
+          ? 'leaving'
+          : null;
     const delay = hold.phase === 'button' ? BUTTON_STROKE_MS : hold.phase === 'title' ? SWEEP_MS : LEAVE_MS;
     const timer = setTimeout(() => {
       if (next) {
@@ -317,7 +365,11 @@ export default function VoterScreen() {
         value={enjeuValue}
         onVote={handleEnjeuVote}
         disabled={enjeuRevealed}
-        stroke={(enjeuRevealed || back === currentEnjeu.id) && enjeuValue !== undefined ? { value: enjeuValue, color: Markers[enjeuMarker].soft } : undefined}
+        stroke={
+          (enjeuRevealed || back === currentEnjeu.id) && enjeuValue !== undefined
+            ? { value: enjeuValue, color: Markers[enjeuMarker].soft }
+            : undefined
+        }
       />
     )
   ) : currentLoi ? (
@@ -334,7 +386,11 @@ export default function VoterScreen() {
         value={loiValue}
         onVote={handleLoiVote}
         disabled={loiRevealed}
-        stroke={(loiRevealed || back === currentLoi.id) && loiValue ? { value: loiValue, color: Markers[loiMarker].soft } : undefined}
+        stroke={
+          (loiRevealed || back === currentLoi.id) && loiValue
+            ? { value: loiValue, color: Markers[loiMarker].soft }
+            : undefined
+        }
       />
     )
   ) : current ? (
@@ -360,13 +416,16 @@ export default function VoterScreen() {
       return;
     }
     // Nouvelle architecture : measureLayout veut la vue du contenu (getInnerViewRef), plus son numéro.
-    const inner = scroll as unknown as { getInnerViewRef?: () => unknown; getScrollResponder?: () => { getInnerViewNode?: () => unknown } };
+    const inner = scroll as unknown as {
+      getInnerViewRef?: () => unknown;
+      getScrollResponder?: () => { getInnerViewNode?: () => unknown };
+    };
     const relativeTo = inner.getInnerViewRef?.() ?? inner.getScrollResponder?.()?.getInnerViewNode?.() ?? scroll;
     try {
       target.measureLayout(
         relativeTo as View,
         (_x, y) => scroll.scrollTo({ y: Math.max(0, y - Spacing.five), animated: !reducedMotion }),
-        () => scroll.scrollToEnd({ animated: !reducedMotion })
+        () => scroll.scrollToEnd({ animated: !reducedMotion }),
       );
     } catch {
       scroll.scrollToEnd({ animated: !reducedMotion });
@@ -412,10 +471,13 @@ export default function VoterScreen() {
       return;
     }
     // En mode réduit, après le fondu : une page encore en train d'apparaître ne prend pas le focus sur le web.
-    const timer = setTimeout(() => {
-      focusOn(overTitle);
-      announce('Question précédente');
-    }, reducedMotion ? 160 : 0);
+    const timer = setTimeout(
+      () => {
+        focusOn(overTitle);
+        announce('Question précédente');
+      },
+      reducedMotion ? 160 : 0,
+    );
     return () => clearTimeout(timer);
   }, [back, hold, revealId, overTitle, reducedMotion]);
   // Réduire les animations : la question en cours reste visible le temps que la page ramenée finisse son fondu.
@@ -447,13 +509,18 @@ export default function VoterScreen() {
     }
     peek(id);
     turn.set(1);
-    turn.set(withTiming(0, { duration: TURN_MS, easing: TURN_EASING }, (done) => {
-      if (done) {
-        scheduleOnRN(settleBack, id);
-      }
-    }));
+    turn.set(
+      withTiming(0, { duration: TURN_MS, easing: TURN_EASING }, (done) => {
+        if (done) {
+          scheduleOnRN(settleBack, id);
+        }
+      }),
+    );
     // Même filet de sécurité : la page ramenée se pose, sans rester bloquée en route.
-    setTimeout(() => setOver((o) => (o?.id === id && o.mode === 'peek' ? { ...o, mode: 'back' } : o)), TURN_MS + SAFETY_MS);
+    setTimeout(
+      () => setOver((o) => (o?.id === id && o.mode === 'peek' ? { ...o, mode: 'back' } : o)),
+      TURN_MS + SAFETY_MS,
+    );
   };
   // Retour Android déjà servi à repartir depuis ce vote : le suivant n'est plus intercepté.
   const [spentFor, setSpentFor] = useState<string | null>(null);
@@ -485,7 +552,14 @@ export default function VoterScreen() {
       const onKey = (e: KeyboardEvent) => {
         const target = e.target as HTMLElement | null;
         // Les flèches gardent leur rôle dans un champ ; sur l'échelle de vote, elles tournent la page aussi.
-        if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented || target?.closest?.('input, textarea, [contenteditable]')) {
+        if (
+          e.altKey ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.defaultPrevented ||
+          target?.closest?.('input, textarea, [contenteditable]')
+        ) {
           return;
         }
         if (e.key === 'ArrowLeft') {
@@ -512,58 +586,72 @@ export default function VoterScreen() {
   });
   // Rappel stable : le geste et ses worklets ne sont recréés que si sa page, son sens ou la largeur changent.
   const [panRun] = useState(() => (name: keyof typeof panActions.current, id: string) => panActions.current[name](id));
-  const pan = useMemo(() => Gesture.Pan()
-    .enabled(Platform.OS !== 'web' && !!dragId)
-    .activeOffsetX(forward ? -24 : 24)
-    .failOffsetY([-16, 16])
-    .hitSlop({ left: -EDGE_SLOP })
-    .onStart(() => {
-      if (!forward && !reduced) {
-        turn.set(1);
-        scheduleOnRN(panRun, 'peek', dragId);
-      }
-    })
-    .onUpdate((e) => {
-      if (reduced) {
-        return;
-      }
-      // Le bord de la page reste sous le doigt : l'angle suit la distance parcourue.
-      const travel = Math.min(1, Math.max(0, (forward ? -e.translationX : e.translationX) / width));
-      const angle = (Math.acos(forward ? 1 - travel : travel) * 2) / Math.PI;
-      turn.set(angle);
-    })
-    .onEnd((e, success) => {
-      const settled = success && pageTurnSettles(forward ? -e.translationX : e.translationX, width, forward ? -e.velocityX : e.velocityX);
-      // Réduire les animations : la page change d'un coup, sans suivre le doigt.
-      if (reduced) {
-        if (settled) {
-          scheduleOnRN(panRun, forward ? 'goForward' : 'goBack', dragId);
-        }
-        return;
-      }
-      const target = forward === settled ? 1 : 0;
-      turn.set(withTiming(target, { duration: SETTLE_MS, easing: Easing.out(Easing.cubic) }, (done) => {
-        if (!done) {
-          return;
-        }
-        if (!forward) {
-          scheduleOnRN(panRun, settled ? 'settleBack' : 'dropPeek', dragId);
-        } else if (settled) {
-          scheduleOnRN(panRun, 'dropOver', dragId);
-          scheduleOnRN(playSound, 'feuille');
-        }
-      }));
-    })
-    .onFinalize((_, success) => {
-      if (!success && !forward) {
-        scheduleOnRN(panRun, 'dropPeek', dragId);
-      }
-    }), [dragId, forward, width, reduced, turn, panRun]);
+  const pan = useMemo(
+    () =>
+      Gesture.Pan()
+        .enabled(Platform.OS !== 'web' && !!dragId)
+        .activeOffsetX(forward ? -24 : 24)
+        .failOffsetY([-16, 16])
+        .hitSlop({ left: -EDGE_SLOP })
+        .onStart(() => {
+          if (!forward && !reduced) {
+            turn.set(1);
+            scheduleOnRN(panRun, 'peek', dragId);
+          }
+        })
+        .onUpdate((e) => {
+          if (reduced) {
+            return;
+          }
+          // Le bord de la page reste sous le doigt : l'angle suit la distance parcourue.
+          const travel = Math.min(1, Math.max(0, (forward ? -e.translationX : e.translationX) / width));
+          const angle = (Math.acos(forward ? 1 - travel : travel) * 2) / Math.PI;
+          turn.set(angle);
+        })
+        .onEnd((e, success) => {
+          const settled =
+            success &&
+            pageTurnSettles(forward ? -e.translationX : e.translationX, width, forward ? -e.velocityX : e.velocityX);
+          // Réduire les animations : la page change d'un coup, sans suivre le doigt.
+          if (reduced) {
+            if (settled) {
+              scheduleOnRN(panRun, forward ? 'goForward' : 'goBack', dragId);
+            }
+            return;
+          }
+          const target = forward === settled ? 1 : 0;
+          turn.set(
+            withTiming(target, { duration: SETTLE_MS, easing: Easing.out(Easing.cubic) }, (done) => {
+              if (!done) {
+                return;
+              }
+              if (!forward) {
+                scheduleOnRN(panRun, settled ? 'settleBack' : 'dropPeek', dragId);
+              } else if (settled) {
+                scheduleOnRN(panRun, 'dropOver', dragId);
+                scheduleOnRN(playSound, 'feuille');
+              }
+            }),
+          );
+        })
+        .onFinalize((_, success) => {
+          if (!success && !forward) {
+            scheduleOnRN(panRun, 'dropPeek', dragId);
+          }
+        }),
+    [dragId, forward, width, reduced, turn, panRun],
+  );
   const titleActions = (role: Role): TitleActions | undefined =>
     role === 'flow' && backTarget
-      ? { accessibilityActions: [{ name: 'back', label: 'Revenir à la question précédente' }], onAccessibilityAction: goBack }
+      ? {
+          accessibilityActions: [{ name: 'back', label: 'Revenir à la question précédente' }],
+          onAccessibilityAction: goBack,
+        }
       : role === 'over' && canForward
-        ? { accessibilityActions: [{ name: 'forward', label: 'Revenir à la question en cours' }], onAccessibilityAction: goForward }
+        ? {
+            accessibilityActions: [{ name: 'forward', label: 'Revenir à la question en cours' }],
+            onAccessibilityAction: goForward,
+          }
         : undefined;
 
   // Le titre d'une page votée garde son trait ; pendant le geste du vote, le surligneur le balaie.
@@ -662,7 +750,11 @@ export default function VoterScreen() {
           onEdit={setEditing}
           onSeeRanking={() => router.navigate('/cahier')}
           // Le partage vit dans le Cahier (scores et ex æquo y sont calculés) : on l'y ouvre directement.
-          onShare={opinions >= CLASSEMENT_THRESHOLD && ranked > 0 ? () => router.navigate({ pathname: '/cahier', params: { partager: '1' } }) : undefined}
+          onShare={
+            opinions >= CLASSEMENT_THRESHOLD && ranked > 0
+              ? () => router.navigate({ pathname: '/cahier', params: { partager: '1' } })
+              : undefined
+          }
           counter={counter}
         />
         {/* Écran de fin : les noms sont déjà là, la gomme les montre aussi. */}
@@ -674,7 +766,11 @@ export default function VoterScreen() {
   return (
     <Screen
       scrollRef={scrollRef}
-      backdrop={currentLoi && !pauseShown ?<CrowdBackdrop quiet={revealId === currentLoi.id || back === currentLoi.id} /> : null}
+      backdrop={
+        currentLoi && !pauseShown ? (
+          <CrowdBackdrop quiet={revealId === currentLoi.id || back === currentLoi.id} />
+        ) : null
+      }
       header={
         // Barre fixe : le palier à gauche, les candidats classés à droite, sur une seule piste de progression.
         <View style={styles.bar}>
@@ -688,7 +784,13 @@ export default function VoterScreen() {
       overlay={
         lastId && !revealId ? (
           <>
-            <LastVote key={lastId} id={lastId} hidden={!!back} paused={editing === lastId || tutoActive || !!back} onPress={() => setEditing(lastId)} />
+            <LastVote
+              key={lastId}
+              id={lastId}
+              hidden={!!back}
+              paused={editing === lastId || tutoActive || !!back}
+              onPress={() => setEditing(lastId)}
+            />
             {back && <BackStatus onForward={goForward} disabled={!canForward} />}
           </>
         ) : null
@@ -699,15 +801,17 @@ export default function VoterScreen() {
             {dock}
           </View>
         )
-      }>
-
+      }
+    >
+      <QuestionsChangedNote />
       {/* La feuille au milieu de l'espace libre : une question courte reste près des boutons. */}
       <GestureHandlerRootView style={styles.stageRoot}>
         <GestureDetector gesture={pan}>
           <View
             // Page posée plus haute que la question dessous : la zone garde sa hauteur, rien ne saute pendant le tour.
             style={[styles.stage, over && overSize.id === over.id && { minHeight: over.top + overSize.height }]}
-            onLayout={(e) => setStageWidth(e.nativeEvent.layout.width)}>
+            onLayout={(e) => setStageWidth(e.nativeEvent.layout.width)}
+          >
             {/* Le bilan est une page du cahier comme une autre : la question précédente peut revenir par-dessus. */}
             {(pause || flowId) && (
               <Page
@@ -716,9 +820,15 @@ export default function VoterScreen() {
                 fade={reducedMotion}
                 covered={!!over && (!reducedMotion || coverReady === over)}
                 interactive={!back}
-                onLayout={(e: LayoutChangeEvent) => setFlowTop(e.nativeEvent.layout.y)}>
+                onLayout={(e: LayoutChangeEvent) => setFlowTop(e.nativeEvent.layout.y)}
+              >
                 {pause ? (
-                  <PauseCard opinions={opinions} ranked={ranked} onSeeRanking={() => router.navigate('/cahier')} onContinue={() => setPausedAt(opinions)} />
+                  <PauseCard
+                    opinions={opinions}
+                    ranked={ranked}
+                    onSeeRanking={() => router.navigate('/cahier')}
+                    onContinue={() => setPausedAt(opinions)}
+                  />
                 ) : (
                   flowId && pageFor(flowId, 'flow')
                 )}
@@ -735,7 +845,8 @@ export default function VoterScreen() {
                 onLayout={(e: LayoutChangeEvent) => {
                   const { height } = e.nativeEvent.layout;
                   setOverSize((s) => (s.id === over.id && s.height === height ? s : { id: over.id, height }));
-                }}>
+                }}
+              >
                 {pageFor(over.id, 'over')}
               </Page>
             )}
@@ -797,8 +908,14 @@ function Page({
 }) {
   const style = useAnimatedStyle(() =>
     over
-      ? { opacity: turn.get() > 0.97 ? 0 : 1, transform: [{ perspective: PERSPECTIVE }, { rotateY: `${-90 * turn.get()}deg` }] }
-      : { opacity: covered && turn.get() < 0.04 ? 0 : 1, transform: [{ perspective: PERSPECTIVE }, { rotateY: '0deg' }] },
+      ? {
+          opacity: turn.get() > 0.97 ? 0 : 1,
+          transform: [{ perspective: PERSPECTIVE }, { rotateY: `${-90 * turn.get()}deg` }],
+        }
+      : {
+          opacity: covered && turn.get() < 0.04 ? 0 : 1,
+          transform: [{ perspective: PERSPECTIVE }, { rotateY: '0deg' }],
+        },
   );
   return (
     <Animated.View
@@ -809,7 +926,8 @@ function Page({
       accessibilityElementsHidden={!interactive}
       importantForAccessibility={interactive ? 'auto' : 'no-hide-descendants'}
       aria-hidden={!interactive}
-      style={[over && [styles.over, { top }], style]}>
+      style={[over && [styles.over, { top }], style]}
+    >
       {children}
     </Animated.View>
   );
@@ -958,7 +1076,12 @@ function LoiBallot({
               accessibilityRole="button"
               accessibilityLabel={`${loi.titre}, ${loi.ref}`}
               accessibilityHint="Ouvre le détail du scrutin"
-              style={({ pressed }) => [styles.result, bound && styles.bound, pressed && { backgroundColor: Colors.pressed }]}>
+              style={({ pressed }) => [
+                styles.result,
+                bound && styles.bound,
+                pressed && { backgroundColor: Colors.pressed },
+              ]}
+            >
               <Hemicycle loi={loi} user={value} markColor={Markers[marker].solid} />
               <View style={styles.outcome}>
                 <View style={styles.outcomeText}>
@@ -1053,7 +1176,11 @@ function EnjeuBallot({
           </EnjeuFrame>
         </View>
         {revealed && value !== undefined && step === 'hemicycle' && (
-          <Animated.View entering={reducedMotion ? undefined : FadeIn.duration(FRAME_DRAW_MS / 2)} style={styles.reveal} onLayout={onRevealLayout}>
+          <Animated.View
+            entering={reducedMotion ? undefined : FadeIn.duration(FRAME_DRAW_MS / 2)}
+            style={styles.reveal}
+            onLayout={onRevealLayout}
+          >
             <EnjeuReveal enjeu={enjeu} value={value} veil={veil} bound={bound} />
           </Animated.View>
         )}
@@ -1086,7 +1213,8 @@ function MilestoneLine({ milestone }: { milestone: Milestone }) {
       accessibilityRole="progressbar"
       accessibilityLabel={`${milestone.lead} ${milestone.value} ${milestone.text}, ${milestone.sideLabel}`}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(milestone.ratio * 100) }}
-      style={styles.milestone}>
+      style={styles.milestone}
+    >
       <Text style={[Type.label, Numeric, styles.muted]} numberOfLines={1}>
         {milestone.lead} <Text style={[Type.labelStrong, Numeric, styles.ink]}>{milestone.value}</Text> {milestone.text}
       </Text>
@@ -1133,8 +1261,9 @@ function PauseCard({
         {title}
       </Text>
       <Text style={[Type.body, styles.soft]}>
-        <Text style={[Type.bodyStrong, Numeric, styles.ink]}>{noted}</Text> {noted > 1 ? 'candidats notés' : 'candidat noté'}. Un candidat est
-        classé dès {MIN_VOTES_PER_CANDIDAT} notes, fiable dès {RELIABILITY_FROM.fiable}.
+        <Text style={[Type.bodyStrong, Numeric, styles.ink]}>{noted}</Text>{' '}
+        {noted > 1 ? 'candidats notés' : 'candidat noté'}. Un candidat est classé dès {MIN_VOTES_PER_CANDIDAT} notes,
+        fiable dès {RELIABILITY_FROM.fiable}.
       </Text>
       <View accessible accessibilityLabel={`${ranked} candidats classés sur ${candidats.length}`} style={styles.panels}>
         {fills.map((f, i) => (
@@ -1159,11 +1288,16 @@ function PauseCard({
   );
 }
 
-// « A voté ! » monte de la rangée de vote, là où on vient d'appuyer.
-const LAST_VOTE_ENTER = new Keyframe({
-  0: { opacity: 0, transform: [{ translateY: 16 }] },
-  100: { opacity: 1, transform: [{ translateY: 0 }], easing: Easing.out(Easing.exp) },
-}).duration(320);
+// « A voté ! » monte de la rangée de vote, là où on vient d'appuyer (0 à 1).
+// Valeur animée, pas `entering` : sur le web, il figeait la largeur et la barre débordait en tournant l'écran.
+function useRise(): SharedValue<number> {
+  const reducedMotion = useReducedMotion();
+  const rise = useSharedValue(reducedMotion ? 1 : 0);
+  useEffect(() => {
+    rise.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.exp) });
+  }, [rise]);
+  return rise;
+}
 
 // Pose le focus du lecteur d'écran sur un titre ; sur le web, le focus du clavier (titre en tabIndex -1).
 function focusOn(title: Text | null) {
@@ -1182,9 +1316,13 @@ function focusOn(title: Text | null) {
 
 // Sur la question ramenée : où l'on est, et la sortie. Un état affiché, pas une astuce : le geste n'est annoncé nulle part.
 function BackStatus({ onForward, disabled }: { onForward: () => void; disabled: boolean }) {
-  const reducedMotion = useReducedMotion();
+  const rise = useRise();
+  const riseStyle = useAnimatedStyle(() => ({
+    opacity: rise.value,
+    transform: [{ translateY: 16 * (1 - rise.value) }],
+  }));
   return (
-    <Animated.View entering={reducedMotion ? FADE_IN : LAST_VOTE_ENTER} style={[styles.last, styles.backRow]}>
+    <Animated.View style={[styles.last, styles.backRow, riseStyle]}>
       <Text style={[Type.label, styles.muted, styles.backLabel]}>Question précédente</Text>
       <Pressable
         onPress={onForward}
@@ -1192,15 +1330,26 @@ function BackStatus({ onForward, disabled }: { onForward: () => void; disabled: 
         accessibilityRole="button"
         accessibilityLabel="Revenir à la question en cours"
         hitSlop={{ top: 0, bottom: 0, left: Spacing.one, right: Spacing.one }}
-        style={({ pressed }) => [styles.backLink, pressed && { backgroundColor: Colors.pressed }]}>
+        style={({ pressed }) => [styles.backLink, pressed && { backgroundColor: Colors.pressed }]}
+      >
         <Text style={[Type.labelStrong, styles.link]}>Revenir à la question en cours</Text>
       </Pressable>
     </Animated.View>
   );
 }
 
-// Signature : le surligneur remplit la ligne de gauche à droite, puis se retire avec le temps qui reste pour corriger.
-function LastVote({ id, paused, hidden = false, onPress }: { id: string; paused: boolean; hidden?: boolean; onPress: () => void }) {
+// Signature : « A voté ! » au surligneur, et un filet de sa couleur qui se retire avec le temps qui reste pour corriger.
+function LastVote({
+  id,
+  paused,
+  hidden = false,
+  onPress,
+}: {
+  id: string;
+  paused: boolean;
+  hidden?: boolean;
+  onPress: () => void;
+}) {
   const votes = useVotesStore((s) => s.votes);
   const loiVotes = useVotesStore((s) => s.loiVotes);
   const reducedMotion = useReducedMotion();
@@ -1234,41 +1383,55 @@ function LastVote({ id, paused, hidden = false, onPress }: { id: string; paused:
       clearTimeout(end);
     };
   }, [paused, remaining, fade]);
-  const fadeStyle = useAnimatedStyle(() => ({ opacity: hidden ? 0 : fade.value }));
+  const rise = useRise();
+  const fadeStyle = useAnimatedStyle(() => ({
+    opacity: hidden ? 0 : rise.value * fade.value,
+    transform: [{ translateY: 16 * (1 - rise.value) }],
+  }));
   const marker = useMarkOf(id);
   const target = useTutoTarget('a-vote');
 
   const loi = loisById.get(id);
+  const unsure = !loi && votes[id] === UNSURE;
   const title = loi ? loi.question : (getEnjeu(id)?.question ?? byId.get(id)?.titre);
-  const tag = loi ? (
-    loiVotes[id] && <LoiVoteTag value={loiVotes[id]} />
-  ) : (
-    votes[id] !== undefined && <VoteTag value={votes[id]} />
-  );
+  const tag = loi
+    ? loiVotes[id] && <LoiVoteTag value={loiVotes[id]} />
+    : votes[id] !== undefined && <VoteTag value={votes[id]} stacked />;
   if (!title || !tag || !shown) {
     return null;
   }
 
   return (
     <Animated.View
-      entering={reducedMotion ? undefined : LAST_VOTE_ENTER}
       // Question ramenée : « A voté ! » s'efface sans se démonter, il ne rejoue pas son entrée au retour.
       pointerEvents={hidden ? 'none' : 'auto'}
       accessibilityElementsHidden={hidden}
       importantForAccessibility={hidden ? 'no-hide-descendants' : 'auto'}
       aria-hidden={hidden}
-      style={[styles.last, hidden && styles.hidden, fadeStyle]}>
+      style={[styles.last, hidden && styles.hidden, fadeStyle]}
+    >
       <Pressable
         {...target}
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={`A voté : ${title}`}
         accessibilityHint="Modifier ce vote"
-        style={({ pressed }) => [styles.lastRow, pressed && { backgroundColor: Colors.pressed }]}>
+        style={({ pressed }) => [styles.lastRow, pressed && { backgroundColor: Colors.pressed }]}
+      >
         {/* « Je ne sais pas » n'est pas une marque : fond neutre. */}
-        <CountdownFill remaining={fill} color={votes[id] === UNSURE && !loi ? Colors.ruleSoft : Markers[marker].solid} />
+        <View pointerEvents="none" style={styles.lastTime}>
+          <CountdownFill remaining={fill} color={unsure ? Colors.graphite : Markers[marker].solid} />
+        </View>
         {/* Le « ! » penché de Caveat déborde de sa chasse et le natif le rogne : insécables avant et après lui. */}
-        <Text style={[Type.note, styles.lastNote, styles.ink]} numberOfLines={1}>
+        <Text
+          style={[
+            Type.note,
+            styles.lastNote,
+            styles.ink,
+            { backgroundColor: unsure ? Colors.ruleSoft : Markers[marker].soft },
+          ]}
+          numberOfLines={1}
+        >
           A voté{'\u00A0'}!{'\u00A0'}
         </Text>
         <Text style={[Type.label, styles.ink, styles.lastTitle]} numberOfLines={1}>
@@ -1301,7 +1464,9 @@ function FinishedView({
       <ScreenHeader title="Voter" accessory={counter} />
       <View style={styles.finished}>
         <Text style={[Type.display, styles.ink]}>
-          {onShare ? 'Vous avez rempli tous les votes, partagez votre classement !' : 'Vous avez donné votre avis sur toutes les propositions et tous les scrutins.'}
+          {onShare
+            ? 'Vous avez rempli tous les votes, partagez votre classement !'
+            : 'Vous avez donné votre avis sur toutes les propositions et tous les scrutins.'}
         </Text>
         <Text style={[Type.body, styles.soft]}>Relisez vos votes ci-dessous : touchez une ligne pour le changer.</Text>
         {onShare && <Button label="Partager mon classement" icon="share-outline" variant="primary" onPress={onShare} />}
@@ -1314,7 +1479,14 @@ function FinishedView({
           const enjeu = getEnjeu(id);
           return (
             <View key={id} style={i > 0 && styles.separator}>
-              {p && <PropositionRow proposition={p} vote={votes[p.id]} onPress={() => onEdit(id)} actionHint="Modifier votre vote" />}
+              {p && (
+                <PropositionRow
+                  proposition={p}
+                  vote={votes[p.id]}
+                  onPress={() => onEdit(id)}
+                  actionHint="Modifier votre vote"
+                />
+              )}
               {loi && <LoiRow loi={loi} vote={loiVotes[loi.id]} onPress={() => onEdit(id)} />}
               {enjeu && <EnjeuRow enjeu={enjeu} vote={votes[enjeu.id]} onPress={() => onEdit(id)} />}
             </View>
@@ -1341,7 +1513,8 @@ function EnjeuRow({ enjeu, vote, onPress }: { enjeu: Enjeu; vote?: VoteValue; on
       onPress={onPress}
       accessibilityRole="button"
       accessibilityHint="Modifier votre vote"
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}
+    >
       <View style={styles.rowBody}>
         <Marked active={vote !== undefined && vote !== UNSURE} marker={marker} style={[Type.body, styles.ink]}>
           {enjeu.question}
@@ -1352,7 +1525,11 @@ function EnjeuRow({ enjeu, vote, onPress }: { enjeu: Enjeu; vote?: VoteValue; on
         </Text>
         <View style={styles.rowMeta}>
           <Text style={[Type.label, Numeric, styles.muted]}>{enjeu.ref} · Question commune ·</Text>
-          {vote !== undefined ? <VoteTag value={vote} /> : <Text style={[Type.label, styles.muted]}>Pas encore voté</Text>}
+          {vote !== undefined ? (
+            <VoteTag value={vote} />
+          ) : (
+            <Text style={[Type.label, styles.muted]}>Pas encore voté</Text>
+          )}
         </View>
       </View>
       <Ionicons name="chevron-forward" size={16} color={Colors.graphite} />
@@ -1367,7 +1544,8 @@ function LoiRow({ loi, vote, onPress }: { loi: Loi; vote?: LoiVoteValue; onPress
       onPress={onPress}
       accessibilityRole="button"
       accessibilityHint="Modifier votre vote"
-      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}>
+      style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}
+    >
       <View style={styles.rowBody}>
         <Marked active={vote !== undefined} marker={marker} style={[Type.body, styles.ink]}>
           {loi.question}
@@ -1400,7 +1578,14 @@ const styles = StyleSheet.create({
     borderRadius: Radius.medium,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
-    backgroundColor: `${Colors.paper}EB`,
+    backgroundColor: `${Colors.sheet}F5`,
+  },
+  lastTime: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 3,
   },
   lastRow: {
     flexDirection: 'row',
@@ -1415,6 +1600,8 @@ const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 24,
     flexShrink: 0,
+    paddingLeft: 6,
+    borderRadius: 4,
   },
   lastTitle: {
     flex: 1,

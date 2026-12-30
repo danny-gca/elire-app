@@ -21,16 +21,24 @@ export function AppTabs() {
     <TabList asChild>
       <TabBar wide={wide} bottomInset={insets.bottom}>
         <TabTrigger name="index" href="/" asChild>
-          <TabButton icon={TAB_ICONS.index} wide={wide}>Voter</TabButton>
+          <TabButton icon={TAB_ICONS.index} wide={wide}>
+            Voter
+          </TabButton>
         </TabTrigger>
         <TabTrigger name="cahier" href="/cahier" asChild>
-          <TabButton icon={TAB_ICONS.cahier} wide={wide}>Cahier</TabButton>
+          <TabButton icon={TAB_ICONS.cahier} wide={wide}>
+            Cahier
+          </TabButton>
         </TabTrigger>
         <TabTrigger name="lois" href="/lois" asChild>
-          <TabButton icon={TAB_ICONS.lois} wide={wide}>Lois</TabButton>
+          <TabButton icon={TAB_ICONS.lois} wide={wide}>
+            Lois
+          </TabButton>
         </TabTrigger>
         <TabTrigger name="explore" href="/explore" asChild>
-          <TabButton icon={TAB_ICONS.explore} wide={wide}>Explorer</TabButton>
+          <TabButton icon={TAB_ICONS.explore} wide={wide}>
+            Explorer
+          </TabButton>
         </TabTrigger>
       </TabBar>
     </TabList>
@@ -76,34 +84,20 @@ function TabButton({ children, icon, wide, isFocused, onPress, ...props }: TabBu
       style={({ pressed }) => [
         wide ? styles.buttonWide : styles.button,
         pressed && { backgroundColor: Colors.pressed },
-      ]}>
-      <Image
-        source={icon}
-        style={{ width: size, height: size, tintColor: color }}
-        accessibilityIgnoresInvertColors
-      />
+      ]}
+    >
+      <Image source={icon} style={{ width: size, height: size, tintColor: color }} accessibilityIgnoresInvertColors />
       <View>
         {isFocused && <TabMark marker={marker} />}
-        <Text style={[isFocused ? Type.labelStrong : Type.label, { color }]}>
-          {children}
-        </Text>
+        <Text style={[isFocused ? Type.labelStrong : Type.label, { color }]}>{children}</Text>
       </View>
     </Pressable>
   );
 }
 
-function TabBar({
-  wide,
-  bottomInset,
-  ...props
-}: TabListProps & { wide: boolean; bottomInset: number }) {
+function TabBar({ wide, bottomInset, ...props }: TabListProps & { wide: boolean; bottomInset: number }) {
   return (
-    <View
-      {...props}
-      style={[
-        wide ? styles.barWide : styles.bar,
-        !wide && { paddingBottom: Math.max(bottomInset, 8) },
-      ]}>
+    <View {...props} style={[wide ? styles.barWide : styles.bar, !wide && { paddingBottom: Math.max(bottomInset, 8) }]}>
       <View style={styles.inner}>
         {wide && (
           <View style={styles.brand}>

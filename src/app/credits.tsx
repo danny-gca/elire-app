@@ -1,37 +1,25 @@
-import { Ionicons } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { CandidateAvatar } from "@/components/candidate-avatar";
-import { Screen } from "@/components/screen";
-import { ScreenHeader } from "@/components/screen-header";
-import { APP_VERSION, REPO_URL, SITE_URL } from "@/constants/app";
-import {
-  FONT_CREDITS,
-  ICON_CREDIT,
-  PHOTO_CREDITS,
-  SOUND_CREDIT,
-} from "@/constants/credits";
-import { EDITEUR } from "@/constants/legal";
-import {
-  Colors,
-  MinTarget,
-  Numeric,
-  Radius,
-  Spacing,
-  Type,
-} from "@/constants/theme";
-import { fisherYates } from "@/lib/shuffle";
-import { getCandidat } from "@/services/dataset";
+import { CandidateAvatar } from '@/components/candidate-avatar';
+import { Screen } from '@/components/screen';
+import { ScreenHeader } from '@/components/screen-header';
+import { APP_VERSION, REPO_URL, SITE_URL } from '@/constants/app';
+import { FONT_CREDITS, ICON_CREDIT, PHOTO_CREDITS, SOUND_CREDIT } from '@/constants/credits';
+import { EDITEUR } from '@/constants/legal';
+import { Colors, MinTarget, Numeric, Radius, Spacing, Type } from '@/constants/theme';
+import { fisherYates } from '@/lib/shuffle';
+import { getCandidat } from '@/services/dataset';
 
-const host = (url: string) => url.replace(/^https:\/\//, "").replace(/\/$/, "");
+const host = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
 
 // Qui a fait l'app, et où la retrouver.
 const APP_LINKS = [
-  { titre: "Site web", detail: host(SITE_URL), url: SITE_URL },
+  { titre: 'Site web', detail: host(SITE_URL), url: SITE_URL },
   {
-    titre: "Code source et données",
+    titre: 'Code source et données',
     detail: `${host(REPO_URL)} · MIT, CC BY-SA 4.0`,
     url: REPO_URL,
   },
@@ -45,9 +33,7 @@ export default function CreditsScreen() {
   return (
     <Screen>
       <Pressable
-        onPress={() =>
-          router.canGoBack() ? router.back() : router.navigate("/")
-        }
+        onPress={() => (router.canGoBack() ? router.back() : router.navigate('/'))}
         accessibilityRole="button"
         accessibilityLabel="Retour"
         hitSlop={8}
@@ -59,10 +45,7 @@ export default function CreditsScreen() {
         title="Crédits"
         note="Qui a fait élire, et ce qu'elle réutilise selon leur licence : portraits de Wikimedia Commons, polices et icônes libres. Les sons sont faits maison, par un script ouvert."
       />
-      <Text
-        style={[Type.bodyStrong, styles.ink, styles.heading]}
-        accessibilityRole="header"
-      >
+      <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
         Portraits
       </Text>
       <View style={styles.list}>
@@ -76,7 +59,7 @@ export default function CreditsScreen() {
               key={credit.candidatId}
               disabled={!credit.url}
               onPress={() => credit.url && Linking.openURL(credit.url)}
-              accessibilityRole={credit.url ? "link" : "text"}
+              accessibilityRole={credit.url ? 'link' : 'text'}
               accessibilityLabel={`${candidat.nom}, photo de ${credit.auteur}, licence ${credit.licence}`}
               style={({ pressed }) => [
                 styles.row,
@@ -86,28 +69,17 @@ export default function CreditsScreen() {
             >
               <CandidateAvatar candidat={candidat} size={40} />
               <View style={styles.text}>
-                <Text style={[Type.bodyStrong, styles.ink]}>
-                  {candidat.nom}
-                </Text>
+                <Text style={[Type.bodyStrong, styles.ink]}>{candidat.nom}</Text>
                 <Text style={[Type.label, styles.muted]}>
                   {credit.auteur} · {credit.licence}
                 </Text>
               </View>
-              {credit.url && (
-                <Ionicons
-                  name="open-outline"
-                  size={16}
-                  color={Colors.graphite}
-                />
-              )}
+              {credit.url && <Ionicons name="open-outline" size={16} color={Colors.graphite} />}
             </Pressable>
           );
         })}
       </View>
-      <Text
-        style={[Type.bodyStrong, styles.ink, styles.heading]}
-        accessibilityRole="header"
-      >
+      <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
         Polices, icônes et sons
       </Text>
       <View style={styles.list}>
@@ -127,9 +99,7 @@ export default function CreditsScreen() {
               <Text style={[Type.bodyStrong, styles.ink]}>
                 {font.nom} · {font.role}
               </Text>
-              <Text style={[Type.label, styles.muted]}>
-                {font.auteur} · SIL OFL 1.1
-              </Text>
+              <Text style={[Type.label, styles.muted]}>{font.auteur} · SIL OFL 1.1</Text>
             </View>
             <Ionicons name="open-outline" size={16} color={Colors.graphite} />
           </Pressable>
@@ -138,11 +108,7 @@ export default function CreditsScreen() {
           onPress={() => Linking.openURL(ICON_CREDIT.url)}
           accessibilityRole="link"
           accessibilityLabel={`${ICON_CREDIT.nom}, ${ICON_CREDIT.role}, ${ICON_CREDIT.auteur}, licence ${ICON_CREDIT.licence}`}
-          style={({ pressed }) => [
-            styles.row,
-            styles.separator,
-            pressed && { backgroundColor: Colors.pressed },
-          ]}
+          style={({ pressed }) => [styles.row, styles.separator, pressed && { backgroundColor: Colors.pressed }]}
         >
           <View style={styles.text}>
             <Text style={[Type.bodyStrong, styles.ink]}>
@@ -158,11 +124,7 @@ export default function CreditsScreen() {
           onPress={() => Linking.openURL(SOUND_CREDIT.url)}
           accessibilityRole="link"
           accessibilityLabel={`${SOUND_CREDIT.nom}, ${SOUND_CREDIT.role}, ${SOUND_CREDIT.auteur}, licence ${SOUND_CREDIT.licence}`}
-          style={({ pressed }) => [
-            styles.row,
-            styles.separator,
-            pressed && { backgroundColor: Colors.pressed },
-          ]}
+          style={({ pressed }) => [styles.row, styles.separator, pressed && { backgroundColor: Colors.pressed }]}
         >
           <View style={styles.text}>
             <Text style={[Type.bodyStrong, styles.ink]}>
@@ -175,10 +137,7 @@ export default function CreditsScreen() {
           <Ionicons name="open-outline" size={16} color={Colors.graphite} />
         </Pressable>
       </View>
-      <Text
-        style={[Type.bodyStrong, styles.ink, styles.heading]}
-        accessibilityRole="header"
-      >
+      <Text style={[Type.bodyStrong, styles.ink, styles.heading]} accessibilityRole="header">
         À propos
       </Text>
       <View style={styles.list}>
@@ -189,17 +148,9 @@ export default function CreditsScreen() {
           style={({ pressed }) => [styles.row, pressed && { backgroundColor: Colors.pressed }]}
         >
           <View style={styles.text}>
-            <Text style={[Type.bodyStrong, styles.ink]}>
-              Développée par {EDITEUR.nom}
-            </Text>
-            <Text style={[Type.label, styles.muted]}>
-              Sans lien avec un parti, ni un candidat
-            </Text>
-            {APP_VERSION !== "" && (
-              <Text style={[Type.label, Numeric, styles.muted]}>
-                Version {APP_VERSION}
-              </Text>
-            )}
+            <Text style={[Type.bodyStrong, styles.ink]}>Développée par {EDITEUR.nom}</Text>
+            <Text style={[Type.label, styles.muted]}>Sans lien avec un parti, ni un candidat</Text>
+            {APP_VERSION !== '' && <Text style={[Type.label, Numeric, styles.muted]}>Version {APP_VERSION}</Text>}
           </View>
           <Ionicons name="open-outline" size={16} color={Colors.graphite} />
         </Pressable>
@@ -209,11 +160,7 @@ export default function CreditsScreen() {
             onPress={() => Linking.openURL(link.url)}
             accessibilityRole="link"
             accessibilityLabel={`${link.titre}, ${link.detail}`}
-            style={({ pressed }) => [
-              styles.row,
-              styles.separator,
-              pressed && { backgroundColor: Colors.pressed },
-            ]}
+            style={({ pressed }) => [styles.row, styles.separator, pressed && { backgroundColor: Colors.pressed }]}
           >
             <View style={styles.text}>
               <Text style={[Type.bodyStrong, styles.ink]}>{link.titre}</Text>
@@ -232,19 +179,19 @@ const styles = StyleSheet.create({
     width: MinTarget,
     height: MinTarget,
     marginLeft: -10,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   list: {
     borderRadius: Radius.large,
-    overflow: "hidden",
+    overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
     backgroundColor: Colors.sheet,
   },
   row: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 12,
     minHeight: 64,
     paddingHorizontal: Spacing.two,

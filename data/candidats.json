@@ -4,7 +4,7 @@
     "nom": "Antoine Mikolajczak",
     "partiId": "equinoxe",
     "avatar": "AM",
-    "biographie": "Ingénieur dans les énergies renouvelables, candidat officiel désigné par le parti Équinoxe.",
+    "biographie": "Ingénieur dans les énergies renouvelables, désigné candidat par les adhérents d'Équinoxe.",
     "candidature": {
       "statut": "investie",
       "date": "2026-06-27",
@@ -16,10 +16,10 @@
       "date": "2026-11-06"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "acedd1c3",
-      "note": "2026-11-11 confirmée : Investiture confirmée par le parti (« élection au jugement majoritaire par les adhérents [...] en avril 2026 », programme du 06/11/2026) ; jour exact non publié, la date reste celle de l'annonce publique (27/06/2026, Sud Radio)."
+      "empreinte": "4e0901c4",
+      "note": "2026-12-30 corrigée : parti-equinoxe.fr, « candidat officiel » remplacé par « désigné candidat par les adhérents d'Équinoxe » // 2026-11-11 confirmée : Investiture confirmée par le parti (« élection au jugement majoritaire par les adhérents [...] en avril 2026 », programme du 06/11/2026) ; jour exact non publié, la date reste celle de l'annonce publique (27/06/2026, Sud Radio)."
     }
   },
   {
@@ -84,13 +84,14 @@
     },
     "programme": {
       "statut": "partiel",
-      "url": "https://attalpresident.fr/programme"
+      "url": "https://attalpresident.fr/programme",
+      "date": "2026-12-02"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "64f7e219",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "ad380a24",
+      "note": "2026-12-30 corrigée : attalpresident.fr (présentation du 02/12/2026), date du programme ajoutée : 2026-12-02 // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -151,16 +152,21 @@
       "date": "2025-10-22",
       "sourceUrl": "https://www.brut.media/fr/articles/marine-tondelier-la-patronne-des-ecologistes-officiellement-candidate-a-la-presidentielle-de-2027"
     },
+    "retrait": {
+      "date": "2026-12-13",
+      "sourceUrl": "https://www.rts.ch/info/monde/2026/article/presidentielle-francaise-les-ecologistes-se-rallient-a-jean-luc-melenchon-29446576.html",
+      "soutienId": "jean-luc-melenchon"
+    },
     "programme": {
       "statut": "complet",
       "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
       "date": "2026-07-13"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "f974c35f",
-      "note": "2026-11-11 corrigée : Candidature investie (2025-12-08) -> annoncée le 22/10/2025 (« Cette interview est ma déclaration officielle de candidature », L'Obs, cité par Brut) : selon le parti, le vote de décembre 2025 la désignait pour la primaire de la gauche ; les adhérents trancheront du 10 au 13/12/2026. // 2026-11-11 corrigée : Biographie : absente des 35 élus municipaux 2026 d'Hénin-Beaumont (ministère de l'Intérieur)."
+      "empreinte": "e99e774b",
+      "note": "2026-12-30 corrigée : retrait du 13/12/2026 (« Je quitte la course à l'Elysée », RTS), soutien à Jean-Luc Mélenchon après le vote des adhérents (67 %) // 2026-11-11 corrigée : Candidature investie (2025-12-08) -> annoncée le 22/10/2025 (« Cette interview est ma déclaration officielle de candidature », L'Obs, cité par Brut) : selon le parti, le vote de décembre 2025 la désignait pour la primaire de la gauche ; les adhérents trancheront du 10 au 13/12/2026. // 2026-11-11 corrigée : Biographie : absente des 35 élus municipaux 2026 d'Hénin-Beaumont (ministère de l'Intérieur)."
     }
   },
   {
@@ -177,14 +183,13 @@
     },
     "programme": {
       "statut": "partiel",
-      "url": "https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf",
-      "date": "2026-08-31"
+      "url": "https://www.avecretailleau.fr/projet"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "13830589",
-      "note": "2026-11-11 corrigée : Biographie : plus ministre ; de retour au Sénat (Public Sénat, 12/11/2025), président de LR (01/10/2026)."
+      "empreinte": "44e1ab5e",
+      "note": "2026-12-30 corrigée : avecretailleau.fr/projet, url du programme : livret école -> projet 2027 du candidat ; date retirée (non affichée sur la page) // 2026-11-11 corrigée : Biographie : plus ministre ; de retour au Sénat (Public Sénat, 12/11/2025), président de LR (01/10/2026)."
     }
   },
   {
@@ -227,13 +232,14 @@
       "sourceUrl": "https://lcp.fr/actualites/fabien-roussel-officiellement-candidat-du-pcf-a-l-election-presidentielle-de-2027-441389"
     },
     "programme": {
-      "statut": "aucun"
+      "statut": "partiel",
+      "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "b5730dc6",
-      "note": "2026-11-11 corrigée : Biographie : élu maire de Saint-Amand-les-Eaux le 22/03/2026 (bulletin municipal)."
+      "empreinte": "919d92e5",
+      "note": "2026-12-30 corrigée : fabienroussel2027.fr, page « Nos propositions » : programme aucun -> partiel, url ajoutée // 2026-11-11 corrigée : Biographie : élu maire de Saint-Amand-les-Eaux le 22/03/2026 (bulletin municipal)."
     }
   },
   {
@@ -292,17 +298,17 @@
     "biographie": "Président fondateur de l'Union Populaire Républicaine (UPR), haut fonctionnaire.",
     "candidature": {
       "statut": "annoncee",
-      "date": "2026-03-21",
-      "sourceUrl": "https://upr.fr/militantisme/19-ans-de-lupr-francois-asselineau-lance-sa-campagne-presidentielle-2027-et-nomme-marc-parigot-directeur-de-campagne/"
+      "date": "2023-08-31",
+      "sourceUrl": "https://upr.fr/militantisme/bravo-a-ce-jeune-militant-pour-son-appel"
     },
     "programme": {
       "statut": "aucun"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "9294769b",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "ba80deb1",
+      "note": "2026-12-30 date de première annonce (31/08/2023) selon le site du parti ; entretien d'origine non lu // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -341,14 +347,14 @@
       "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/le-maire-de-cannes-david-lisnard-annonce-sa-candidature-a-l-election-presidentielle-et-officialise-son-depart-des-republicains_7907063.html"
     },
     "programme": {
-      "statut": "complet",
+      "statut": "partiel",
       "url": "https://www.unenouvelleenergie.fr/notre-programme/"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "6df806c7",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "394caeba",
+      "note": "2026-12-30 programme partiel : programme officiel pas encore présenté selon LCP, 14/12/2026 // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -356,7 +362,7 @@
     "nom": "Mira Markovic",
     "partiId": "parti-animaliste",
     "avatar": "MM",
-    "biographie": "Psychologue de formation, cofondatrice du Parti animaliste et ancienne conseillère de Paris (2014-2020).",
+    "biographie": "Psychologue de formation, cofondatrice du Parti animaliste et ancienne conseillère de Paris (élue en 2020).",
     "candidature": {
       "statut": "investie",
       "date": "2026-10-02",
@@ -366,10 +372,10 @@
       "statut": "aucun"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "58cd2b12",
-      "note": "Audit des 10 et 11/11/2026"
+      "empreinte": "0d239ed6",
+      "note": "2026-12-30 corrigée : groupe-ecologiste.paris, conseillère de Paris élue le 28/06/2020 : « 2014-2020 » -> « élue en 2020 » // Audit des 10 et 11/11/2026"
     }
   },
   {
@@ -471,7 +477,7 @@
     "nom": "Delphine Batho",
     "partiId": "generation-ecologie",
     "avatar": "DB",
-    "biographie": "Députée des Deux-Sèvres, ancienne ministre de l'Écologie (2012-2013) et présidente de Génération écologie.",
+    "biographie": "Députée des Deux-Sèvres, ancienne ministre de l'Écologie (2012-2013) et coordinatrice nationale de Génération écologie.",
     "candidature": {
       "statut": "investie",
       "date": "2026-06-06",
@@ -482,10 +488,10 @@
       "url": "https://delphinebatho.fr/priorites/"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "d2034d61",
-      "note": "2026-11-11 corrigée : Date du programme retirée : absente de la page. // 2026-11-11 corrigée : Programme : aucun -> partiel (site de campagne lancé le 04/11/2026, 4 priorités et premières propositions)."
+      "empreinte": "23defecd",
+      "note": "2026-12-30 corrigée : generationecologie.fr (l'équipe), « présidente » -> « coordinatrice nationale » // 2026-11-11 corrigée : Date du programme retirée : absente de la page. // 2026-11-11 corrigée : Programme : aucun -> partiel (site de campagne lancé le 04/11/2026, 4 priorités et premières propositions)."
     }
   },
   {
@@ -522,13 +528,13 @@
     },
     "programme": {
       "statut": "partiel",
-      "url": "https://natachapolony2027.fr/natacha-polony/ma-vision"
+      "url": "https://www.npolony.fr/projet/mesures"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "5b2f7d39",
-      "note": "2026-11-11 corrigée : Règle validée : un mouvement de campagne ne sert de parti que s'il est déclaré. « Nous sommes la France » n'est qu'un slogan du site de campagne (édité par l'équipe de campagne et par délégation par « LFRS - la France Républicaine et Solidaire » ; npolony.fr par l'association de financement électorale de la candidate) ; aucune structure déclarée de ce nom trouvée : Indépendante, parti retiré."
+      "empreinte": "fca65740",
+      "note": "2026-12-30 corrigée : npolony.fr/projet/mesures (15 mesures), url du programme : ancien domaine -> page des mesures // 2026-11-11 corrigée : Règle validée : un mouvement de campagne ne sert de parti que s'il est déclaré. « Nous sommes la France » n'est qu'un slogan du site de campagne (édité par l'équipe de campagne et par délégation par « LFRS - la France Républicaine et Solidaire » ; npolony.fr par l'association de financement électorale de la candidate) ; aucune structure déclarée de ce nom trouvée : Indépendante, parti retiré."
     }
   },
   {
@@ -585,13 +591,14 @@
       "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html"
     },
     "programme": {
-      "statut": "aucun"
+      "statut": "partiel",
+      "url": "https://dieudolalanne2027.com/programme/"
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "598dfefb",
-      "note": "2026-11-10 confirmée : Communiqué du 19/08/2026 (franceinfo, CNEWS). Aucune mesure citée entre guillemets ni site de campagne accessible : 0 proposition possible."
+      "empreinte": "173d1aa9",
+      "note": "2026-12-30 corrigée : dieudolalanne2027.com/programme, programme aucun -> partiel, url ajoutée // 2026-11-10 confirmée : Communiqué du 19/08/2026 (franceinfo, CNEWS). Aucune mesure citée entre guillemets ni site de campagne accessible : 0 proposition possible."
     }
   },
   {
@@ -669,13 +676,14 @@
     },
     "programme": {
       "statut": "complet",
-      "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+      "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+      "date": "2026-11-05"
     },
     "validation": {
-      "le": "2026-12-03",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "4d22aa79",
-      "note": "2026-12-03 confirmée : communiqué du 20/04/2026 (« C'est là le sens de ma candidature ») ; programme 2027 en PDF (28 p., non daté), 8 citations relues à la main colonne par colonne ; portrait Commons écarté (capture marquée « Copyright PDATV », licence douteuse)."
+      "empreinte": "c9ef127e",
+      "note": "2026-12-30 programme daté du 05/11/2026, jour du communiqué du parti // 2026-12-03 confirmée : communiqué du 20/04/2026 (« C'est là le sens de ma candidature ») ; programme 2027 en PDF (28 p., non daté), 8 citations relues à la main colonne par colonne ; portrait Commons écarté (capture marquée « Copyright PDATV », licence douteuse)."
     }
   },
   {
@@ -808,7 +816,7 @@
     "id": "manolo-mlekuz",
     "nom": "Manolo Mlekuz",
     "avatar": "ML",
-    "biographie": "Étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
+    "biographie": "Ancien étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
     "candidature": {
       "statut": "annoncee",
       "date": "2026-01-25",
@@ -819,10 +827,10 @@
       "url": "https://trajectoire2027.fr/programme"
     },
     "validation": {
-      "le": "2026-12-03",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "3bc233fe",
-      "note": "2026-12-03 confirmée : Sud Ouest du 25/01/2026, chapeau lu dans Chrome (tour de France « afin de convaincre 500 maires de parrainer sa candidature ») ; 3 mesures (programme détaillé en PDF, page programme) ; « collectif citoyen non déclaré » : sans parti."
+      "empreinte": "917bd15e",
+      "note": "2026-12-30 corrigée : trajectoire2027.fr/equipe, études arrêtées : « Étudiant » -> « Ancien étudiant » // 2026-12-03 confirmée : Sud Ouest du 25/01/2026, chapeau lu dans Chrome (tour de France « afin de convaincre 500 maires de parrainer sa candidature ») ; 3 mesures (programme détaillé en PDF, page programme) ; « collectif citoyen non déclaré » : sans parti."
     }
   },
   {
@@ -838,13 +846,13 @@
     },
     "programme": {
       "statut": "partiel",
-      "url": "https://les-ecologistes-mei.org/programme-du-mei/"
+      "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/"
     },
     "validation": {
-      "le": "2026-12-03",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "7bb29c7e",
-      "note": "2026-12-03 confirmée : désigné par le conseil national du mouvement fin août à Rodez, annonce Infodujour du 02/09/2026 ; 6 citations exactes (Livre blanc du 02/11/2026, programme du mouvement) ; portrait Commons en attente de permission (« Do not reuse (yet)! ») : initiales."
+      "empreinte": "15986660",
+      "note": "2026-12-30 corrigée : les-ecologistes-mei.org, url du programme : programme général -> projet 2027 // 2026-12-03 confirmée : désigné par le conseil national du mouvement fin août à Rodez, annonce Infodujour du 02/09/2026 ; 6 citations exactes (Livre blanc du 02/11/2026, programme du mouvement) ; portrait Commons en attente de permission (« Do not reuse (yet)! ») : initiales."
     }
   },
   {
@@ -866,6 +874,278 @@
       "par": "claude",
       "empreinte": "4bf1cdce",
       "note": "2026-12-03 confirmée : communiqué LinkedIn du 25/09/2026 (« j'officialise aujourd'hui ma troisième candidature ») ; 7 citations exactes, une page par thème de sergetinland2027.fr ; sans étiquette."
+    }
+  },
+  {
+    "id": "jean-lassalle",
+    "nom": "Jean Lassalle",
+    "partiId": "resistons",
+    "avatar": "JL",
+    "biographie": "Maire de Lourdios-Ichère pendant quarante ans, député des Pyrénées-Atlantiques de 2002 à 2022, fondateur de Résistons en 2016, déjà candidat en 2017 et 2022.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-12-07",
+      "sourceUrl": "https://www.larepubliquedespyrenees.fr/politique/presidentielle-2027-jean-lassalle-officialise-sur-un-plateau-tele-31855077.php"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "9a075877",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "philippe-herlin",
+    "nom": "Philippe Herlin",
+    "avatar": "PH",
+    "biographie": "Économiste, docteur en économie du Conservatoire national des arts et métiers (2012), auteur d'ouvrages de finance publiés chez Eyrolles.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-05-01",
+      "sourceUrl": "https://www.herlin27.fr/post/ma-d%C3%A9claration-de-candidature"
+    },
+    "programme": {
+      "statut": "partiel",
+      "url": "https://www.herlin27.fr/programme"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "d5d6fdd1",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "gilbert-barthassarady",
+    "nom": "Gilbert Barthassarady",
+    "avatar": "GB",
+    "biographie": "Ancien conseiller bancaire, conseiller municipal d'opposition de Sin-le-Noble (Nord) depuis 2026, à la tête du mouvement France, l'Avenir Solidaire.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-08-27",
+      "sourceUrl": "https://www.lobservateur.fr/sin-le-noble-gilbert-barthassarady-president/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://www.gilbertpresident.fr/_files/ugd/099e21_9b52a06eab61464ab9c4c04203e8eaf5.pdf"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "e0f8ffe6",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "pierre-legrand",
+    "nom": "Pierre Legrand",
+    "avatar": "PL",
+    "biographie": "Connu depuis 2024 par une vidéo diffusée sur les réseaux sociaux, il a annoncé sa candidature dans une vidéo sur TikTok.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-07-24",
+      "sourceUrl": "https://www.rtl.fr/actu/politique/presidentielle-2027-qui-est-pierre-legrand-le-candidat-qui-ne-contracte-pas-a-la-republique-7900657283"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "105d9763",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "philippe-petit",
+    "nom": "Philippe Petit",
+    "avatar": "PP",
+    "biographie": "Pharmacien à la retraite, président de la fédération martiniquaise de l'UDI et d'un parti local.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2025-11-18",
+      "sourceUrl": "https://www.ouest-france.fr/elections/presidentielle/philippe-petit-un-militant-martiniquais-candidat-a-lelection-presidentielle-51ba515a-c4a0-11f0-a196-a9dcf76600e4"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "5b9571d7",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "david-saforcada",
+    "nom": "David Saforcada",
+    "partiId": "l-appel-au-peuple",
+    "avatar": "DS",
+    "biographie": "Ancien militaire des Troupes de marine, formateur dans la sécurité privée et président de L'Appel au Peuple.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-04-29",
+      "sourceUrl": "https://lediplomate.media/grand-entretien-david-saforcada-candidat-presidentielle-2027-souverainete-afrique-francophonie-vision-france-compte-nouveau/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://www.davidsaforcada.fr/mon-programme/les-chartes-nationales"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "9ccbd839",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "melody-delmur",
+    "nom": "Mélody Delmur",
+    "partiId": "as-de-coeur",
+    "avatar": "MD",
+    "biographie": "Étudiante en histoire travaillant dans le cinéma, fondatrice et présidente du parti As de Cœur, créé en 2025.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2025-09-05",
+      "sourceUrl": "https://parti-asdecoeur.fr/melody-delmur-candidate/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://parti-asdecoeur.fr/wp-content/uploads/2026/11/Programme-As-de-Coeur-2027-livret-1111-illustrations-grand-format.pdf"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "1b5650e5",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "paul-montserrat",
+    "nom": "Paul Montserrat",
+    "avatar": "PM",
+    "biographie": "Cardiologue à Bordeaux, fondateur de l'association Docteur France 2027 et candidat aux sénatoriales de 2026 en Gironde.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2025-12-13",
+      "sourceUrl": "https://docteur-france2027.fr/presidentielle-2027.html"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://docteur-france2027.fr/programme-2027.html"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "2611c1e0",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "remi-revillon-d-apreval",
+    "nom": "Rémi Revillon d'Apreval",
+    "avatar": "RRA",
+    "biographie": "Entrepreneur, concepteur de l'application de vote citoyen ODANIE, soutenu par le collectif REVODEMO.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-11-08",
+      "sourceUrl": "https://2027.odanie.org/"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://2027.odanie.org/manifeste-illustre.pdf"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "ee7e4991",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "alexandre-juving-brunet",
+    "nom": "Alexandre Juving-Brunet",
+    "avatar": "AJB",
+    "biographie": "Ancien capitaine de gendarmerie, candidat aux législatives de 2022 dans le Var.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-12-22",
+      "sourceUrl": "https://youtu.be/T893AyPA0rQ"
+    },
+    "programme": {
+      "statut": "aucun"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "ac9d3797",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "martin-dupuy",
+    "nom": "Martin Dupuy",
+    "avatar": "MD",
+    "biographie": "Ancien interne en médecine installé dans le Vaucluse, porteur du projet de démocratie directe Répop2027.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-11-24",
+      "sourceUrl": "https://www.laprovence.com/article/region/19524222326924/presidentielle-2027-ce-candidat-vauclusien-qui-veut-etre-le-dernier-des-presidents-de-la-republique"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://repop2027.fr/documents/programme-repop2027.pdf"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "8f966bc7",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "thibaut-damien",
+    "nom": "Thibaut Damien",
+    "avatar": "TD",
+    "biographie": "Charpentier et professeur de français, diplômé en géographie, président de l'association Constitution 2027.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-12-22",
+      "sourceUrl": "https://benoitmathieu2027.fr/presse/communiques/2026-12-22-presidentielle-2027-cinq-candidatures-citoyennes-s-alli-403c5db0.pdf"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://constitution2027.fr/wp-content/uploads/2026/08/C2027-aout-2026.pdf"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "e8e2553a",
+      "note": "2026-12-30 candidature annoncée par la personne, date et source lues"
+    }
+  },
+  {
+    "id": "emmanuel-dubuisson",
+    "nom": "Emmanuel Dubuisson",
+    "avatar": "ED",
+    "biographie": "Né au Sri Lanka en 1985, adopté en France, il a grandi entre le Jura et le Pays de Gex. Candidat sans étiquette.",
+    "candidature": {
+      "statut": "annoncee",
+      "date": "2026-06-05",
+      "sourceUrl": "https://annuaire-entreprises.data.gouv.fr/entreprise/les-gaulois-campagne-presidentielle-election-2027-de-m-emmanuel-dubuisson-106391956"
+    },
+    "programme": {
+      "statut": "complet",
+      "url": "https://dubuisson2027.fr/projet"
+    },
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "e71fdb17",
+      "note": "2026-12-30 candidature lue dans l'annuaire des entreprises (association de campagne créée le 2026-06-05) et sur dubuisson2027.fr"
     }
   }
 ]

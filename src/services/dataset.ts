@@ -11,7 +11,10 @@ export const candidats = dataset.candidats.filter((c) => !c.retrait);
 export const candidatsRetires = dataset.candidats.filter((c) => c.retrait);
 const enLice = new Set(candidats.map((c) => c.id));
 export const propositions = dataset.propositions.filter((p) => enLice.has(p.candidatId));
-export const lois: Loi[] = dataset.lois.map((l) => ({ ...l, votes: Object.fromEntries(Object.entries(l.votes).filter(([id]) => enLice.has(id))) }));
+export const lois: Loi[] = dataset.lois.map((l) => ({
+  ...l,
+  votes: Object.fromEntries(Object.entries(l.votes).filter(([id]) => enLice.has(id))),
+}));
 /** Propositions posées seules dans Voter ; les autres passent par leur enjeu. */
 export const soloPropositions = propositions.filter((p) => !p.enjeuId);
 /** Ce qu'on vote dans Voter, hors scrutins : une proposition seule ou un enjeu. */
@@ -28,7 +31,9 @@ const sujetsById = new Map(sujets.map((s) => [s.id, s]));
 const sujetIdByItem = new Map<string, string | undefined>([
   ...lois.map((l) => [l.id, l.sujetId] as const),
   ...enjeux.map((e) => [e.id, e.sujetId] as const),
-  ...dataset.propositions.map((p) => [p.id, p.sujetId ?? (p.enjeuId ? enjeuxById.get(p.enjeuId)?.sujetId : undefined)] as const),
+  ...dataset.propositions.map(
+    (p) => [p.id, p.sujetId ?? (p.enjeuId ? enjeuxById.get(p.enjeuId)?.sujetId : undefined)] as const,
+  ),
 ]);
 
 /** Sujet de l'onglet « Contexte » d'une proposition, d'un scrutin ou d'une question commune. */

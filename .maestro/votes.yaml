@@ -5,7 +5,7 @@ tags: [voter]
 ---
 - runFlow: communs/ouvrir.yaml
 - runFlow: communs/proposition.yaml
-- tapOn: { text: "Pour, \\+1", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
+- tapOn: { text: "Plutôt d’accord", waitToSettleTimeoutMs: 500, retryTapIfNoChange: false }
 # La gomme (toucher « A voté ! », changer le vote) est dans `npm run perf:android` (scénario gomme) : pendant ses 10 s
 # de compte à rebours, l'écran ne se pose jamais et Maestro ne peut pas le lire.
 # Puis des votes à la suite : ni écran figé, ni vote perdu.

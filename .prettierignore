@@ -1,0 +1,12 @@
+# Seul le code (ts, tsx, js, mjs) est formaté
+*.json
+*.md
+*.yml
+*.yaml
+*.css
+*.html
+data/
+dist/
+.expo/
+.agents/
+.claude/skills/impeccable/

@@ -26,7 +26,7 @@ interface PersistedState {
   marker: MarkerId;
   /** Surligneur avec lequel chaque vote a été posé : changer de surligneur ne recolore pas le passé. */
   marks: Record<string, MarkerId>;
-  /** Votes effacés par le passage aux questions communes (v4) : un message l'explique dans Voter. */
+  /** Votes effacés par le passage aux questions communes (v4) ou la renumérotation (v5) : un message l'explique dans Voter. */
   questionsChanged: boolean;
 }
 
@@ -66,12 +66,12 @@ function reconcileOrder(stored: string[] | undefined, voted: ReadonlySet<string>
   const withEnjeux = interleaveLois(
     withProps,
     enjeuIds.filter((id) => !keptSet.has(id)),
-    { from, existing: new Set(kept.filter(isIntercalated)) }
+    { from, existing: new Set(kept.filter(isIntercalated)) },
   );
   return interleaveLois(
     withEnjeux,
     loiIds.filter((id) => !keptSet.has(id)),
-    { from, existing: new Set(withEnjeux.filter(isIntercalated)) }
+    { from, existing: new Set(withEnjeux.filter(isIntercalated)) },
   );
 }
 
@@ -94,6 +94,7 @@ export const useVotesStore = create<VotesState>()(
         set((state) => ({
           votes: { ...state.votes, [propositionId]: value },
           marks: { ...state.marks, [propositionId]: state.marker },
+          questionsChanged: false,
         }));
       },
 
@@ -101,6 +102,7 @@ export const useVotesStore = create<VotesState>()(
         set((state) => ({
           loiVotes: { ...state.loiVotes, [loiId]: value },
           marks: { ...state.marks, [loiId]: state.marker },
+          questionsChanged: false,
         }));
       },
 
@@ -125,7 +127,8 @@ export const useVotesStore = create<VotesState>()(
       // v2 : votes sur les scrutins (loiVotes), scrutins dans l'ordre de passage, surligneurs (marker, marks).
       // v3 : onboardingVersion remplace onboardingSeen.
       // v4 : questions communes (enjeux) ; votes effacés une fois, en phase de test (pas de conversion).
-      version: 4,
+      // v5 : toutes les propositions renumérotées ; votes effacés une fois, sauf ceux sur les scrutins.
+      version: 5,
       storage: createJSONStorage(() => appStorage),
       partialize: ({ votes, loiVotes, order, onboardingVersion, marker, marks, questionsChanged }): PersistedState => ({
         votes,
@@ -138,11 +141,26 @@ export const useVotesStore = create<VotesState>()(
       }),
       migrate: (persisted, version) => {
         const state = (persisted ?? {}) as Partial<PersistedState>;
-        if (version >= 4) {
+        if (version >= 5) {
           return state as PersistedState;
         }
+        if (version === 4) {
+          return {
+            ...state,
+            votes: {},
+            order: undefined,
+            questionsChanged: Object.keys(state.votes ?? {}).length > 0 || state.questionsChanged === true,
+          } as unknown as PersistedState;
+        }
         const hadVotes = Object.keys(state.votes ?? {}).length + Object.keys(state.loiVotes ?? {}).length > 0;
-        return { ...state, votes: {}, loiVotes: {}, marks: {}, order: undefined, questionsChanged: hadVotes } as unknown as PersistedState;
+        return {
+          ...state,
+          votes: {},
+          loiVotes: {},
+          marks: {},
+          order: undefined,
+          questionsChanged: hadVotes,
+        } as unknown as PersistedState;
       },
       merge: (persisted, current) => {
         const stored = (persisted ?? {}) as Partial<PersistedState> & { onboardingSeen?: boolean };
@@ -158,13 +176,15 @@ export const useVotesStore = create<VotesState>()(
           onboardingVersion: stored.onboardingVersion ?? (stored.onboardingSeen ? 1 : 0),
           marker: stored.marker && stored.marker in Markers ? stored.marker : DEFAULT_MARKER,
           marks: Object.fromEntries(
-            Object.entries(pick(stored.marks, new Set([...knownVoteIds, ...knownLoiIds]))).filter(([, m]) => m in Markers)
+            Object.entries(pick(stored.marks, new Set([...knownVoteIds, ...knownLoiIds]))).filter(
+              ([, m]) => m in Markers,
+            ),
           ),
           questionsChanged: stored.questionsChanged ?? false,
         };
       },
-    }
-  )
+    },
+  ),
 );
 
 /** Premier élément (proposition ou scrutin) non voté de l'ordre de passage, undefined quand tout est voté. */
