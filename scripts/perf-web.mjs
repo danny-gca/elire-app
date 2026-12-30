@@ -91,7 +91,7 @@ async function scenario(name) {
     return null;
   };
   const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const VOTE = /^Pour, \+1|^Pour$/;
+  const VOTE = /^Plutôt d’accord$|^Pour$/;
   // Écart entre « A voté ! » et le haut du bandeau de vote (17 px attendus).
   const gaps = [];
   const checkGap = (step) => {
@@ -102,7 +102,7 @@ async function scenario(name) {
       .filter(
         (b) =>
           visible(b) &&
-          /^Jamais|^Pour|^Contre|Question suivante/.test(b.getAttribute('aria-label') || b.textContent || ''),
+          /d’accord$|^Pour$|^Contre$|Question suivante/.test(b.getAttribute('aria-label') || b.textContent || ''),
       )
       .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
     if (last && dock) {
@@ -348,7 +348,7 @@ async function scenario(name) {
     const contre =
       dialog() &&
       [...dialog().querySelectorAll('[role="button"], button')].find((b) =>
-        /^Contre(, −1)?$/.test(b.getAttribute('aria-label') || ''),
+        /^(Contre|Plutôt pas d’accord)$/.test(b.getAttribute('aria-label') || ''),
       );
     contre?.click();
     out.gommeVoteChange =
@@ -469,7 +469,7 @@ async function measure(cdp, url, name) {
   }
   await s('Page.addScriptToEvaluateOnNewDocument', { source: seed });
   await s('Page.navigate', { url });
-  const ready = `new Promise((ok, ko) => { const t0 = Date.now(); const tick = () => document.querySelector('[aria-label^="Pour, +1"]') ? ok(true) : Date.now() - t0 > 30000 ? ko(new Error('Voter ne s’affiche pas')) : setTimeout(tick, 100); tick(); })`;
+  const ready = `new Promise((ok, ko) => { const t0 = Date.now(); const tick = () => document.querySelector('[aria-label="Plutôt d’accord"]') ? ok(true) : Date.now() - t0 > 30000 ? ko(new Error('Voter ne s’affiche pas')) : setTimeout(tick, 100); tick(); })`;
   await s('Runtime.evaluate', { expression: ready, awaitPromise: true });
   // Bridé après le chargement : on mesure Voter, pas le téléchargement du bundle.
   await s('Emulation.setCPUThrottlingRate', { rate: cpu });

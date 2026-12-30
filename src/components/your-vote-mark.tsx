@@ -21,7 +21,7 @@ export function YourVoteMark({ id, vote, loiVote, marker: forced }: YourVoteMark
         {loiVote !== undefined ? (
           <LoiVoteTag value={loiVote} style={Type.bodyStrong} />
         ) : (
-          <VoteTag value={vote!} style={Type.bodyStrong} />
+          <VoteTag value={vote!} stacked />
         )}
       </View>
     </View>

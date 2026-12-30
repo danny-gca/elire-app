@@ -76,7 +76,7 @@ async function dump() {
   throw new Error('uiautomator dump impossible');
 }
 const find = (nodes, re) => nodes.find((n) => re.test(n.desc) || re.test(n.text));
-const VOTE = /^Pour, \+1$|^Pour$/;
+const VOTE = /^Plutôt d’accord$|^Pour$/;
 let dumps = 0;
 
 // Lit l'écran jusqu'à ce que `fn` réponde, en fermant les astuces (« Compris ») au passage.
@@ -118,7 +118,7 @@ async function calibrate() {
   let r = null;
   // Un scrutin en tête n'a pas l'échelle à cinq choix : on le vote, et on recommence.
   for (let i = 0; i < 4 && !r; i++) {
-    r = await until((n) => find(n, /^Pour, \+1$/) && find(n, /^Je ne sais pas$/) && find(n, /^Cahier$/), 6000);
+    r = await until((n) => find(n, /^Plutôt d’accord$/) && find(n, /^Je ne sais pas$/) && find(n, /^Cahier$/), 6000);
     if (!r) {
       const step = await until((n) => find(n, /^Question suivante$/) || find(n, VOTE), 6000);
       if (step) {
@@ -133,9 +133,9 @@ async function calibrate() {
   const pick = (re) =>
     (({ x, y, left, right, top, bottom }) => ({ x, y, left, right, top, bottom }))(find(r.nodes, re));
   Object.assign(L, {
-    pour: pick(/^Pour, \+1$/),
-    jamais: pick(/^Jamais, −2$/),
-    contre: pick(/^Contre, −1$/),
+    pour: pick(/^Plutôt d’accord$/),
+    jamais: pick(/^Pas du tout d’accord$/),
+    contre: pick(/^Plutôt pas d’accord$/),
     jnsp: pick(/^Je ne sais pas$/),
   });
   for (const tab of ['Voter', 'Cahier', 'Lois', 'Explorer']) {
@@ -151,7 +151,7 @@ async function dockState() {
   if (isDark(f.at(L.jnsp.left + 30, y)) && isDark(f.at(L.jnsp.right - 30, y))) {
     return 'suivante';
   }
-  // Scrutin : deux grands boutons ; l'interstice entre « Jamais » et « Contre » tombe dans un bouton blanc.
+  // Scrutin : deux grands boutons ; l'interstice entre « Pas du tout d’accord » et « Plutôt pas d’accord » tombe dans un bouton blanc.
   const gap = (L.jamais.right + L.contre.left) >> 1;
   if (isSheet(f.at(gap, L.pour.y))) {
     return 'scrutin';
@@ -609,14 +609,17 @@ const scenarioFns = {
       // Son compte à rebours anime l'écran et bloque la lecture : « A voté ! » se touche à sa place, au-dessus de l'échelle.
       const bar = { x: L.contre.x, y: L.jamais.top - Math.round(0.6 * (L.jamais.bottom - L.jamais.top)) };
       await measure('gomme : ouvrir', () => tapXY(bar), 1200);
-      const sheet = await until((n) => find(n, /^(Votre vote|Modifier votre vote)$/) && find(n, /^Contre, −1$/), 5000);
+      const sheet = await until(
+        (n) => find(n, /^(Votre vote|Modifier votre vote)$/) && find(n, /^Plutôt pas d’accord$/),
+        5000,
+      );
       if (!sheet) {
         await shell('input keyevent KEYCODE_BACK');
         continue;
       }
       ouvertes++;
       // Un autre choix enregistre le vote et referme la feuille.
-      await measure('gomme : changer le vote', () => tapXY(find(sheet.nodes, /^Contre, −1$/)), 1200);
+      await measure('gomme : changer le vote', () => tapXY(find(sheet.nodes, /^Plutôt pas d’accord$/)), 1200);
       if (await until((n) => !find(n, /^(Votre vote|Modifier votre vote)$/), 4000)) {
         changees++;
       } else {

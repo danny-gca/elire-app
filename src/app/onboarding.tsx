@@ -421,13 +421,17 @@ function EraserDemo({
         accessibilityRole="button"
         accessibilityLabel={`A voté : ${EXAMPLE.titre}`}
         accessibilityHint="Ouvre la modification du vote, sur l’exemple"
-        style={({ pressed }) => [
-          styles.demo,
-          vote !== undefined && { backgroundColor: Markers[marker].solid },
-          pressed && { backgroundColor: Colors.pressed },
-        ]}
+        style={({ pressed }) => [styles.demo, pressed && { backgroundColor: Colors.pressed }]}
       >
-        <Text style={[Type.note, styles.ink, styles.noShrink]} numberOfLines={1}>
+        <Text
+          style={[
+            Type.note,
+            styles.ink,
+            styles.noShrink,
+            vote !== undefined && [styles.votedMark, { backgroundColor: Markers[marker].soft }],
+          ]}
+          numberOfLines={1}
+        >
           A voté{'\u00A0'}!{'\u00A0'}
         </Text>
         <Text style={[Type.label, styles.ink, styles.flex]} numberOfLines={1}>
@@ -435,7 +439,7 @@ function EraserDemo({
         </Text>
         <EditChip>
           {vote !== undefined ? (
-            <VoteTag value={vote} />
+            <VoteTag value={vote} stacked />
           ) : (
             <Text style={[Type.label, styles.muted]}>Pas encore voté</Text>
           )}
@@ -642,6 +646,10 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.sheet,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
+  },
+  votedMark: {
+    paddingLeft: 6,
+    borderRadius: 4,
   },
   flex: {
     flex: 1,

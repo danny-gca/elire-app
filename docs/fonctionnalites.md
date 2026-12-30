@@ -32,7 +32,7 @@ Lancer tout ce qui est automatique : `npm run check` (données, types, lint, tes
 | Id | Comportement | Vérifié par |
 | --- | --- | --- |
 | VOT-1 | Barre du haut : « Classement dans N votes » puis « Bilan dans N votes », « N / 27 classés », piste de progression | `M:presentation`, `M:votes` ; `U:progress` |
-| VOT-2 | Proposition : Jamais, Contre, Pour, Parfait, et « Je ne sais pas » (ne compte ni pour le score ni pour être classé) | `M:votes` ; `U:progress`, `U:scoring` |
+| VOT-2 | Proposition : « Pas du tout d'accord », « Plutôt pas d'accord », « Plutôt d'accord », « Tout à fait d'accord », et « Je ne sais pas » (ne compte ni pour le score ni pour être classé) | `M:votes` ; `U:progress`, `U:scoring` |
 | VOT-3 | Marge : référence (P-, L-, E-) et thème ; rien qui trahisse l'auteur (nom, parti, couleur) | `M:votes` (marge « Proposition P-… ») ; neutralité : Manuel |
 | VOT-4 | La citation est toujours entière | Manuel (capture du 2026-11-12) **(à faire)** |
 | VOT-5 | Aucun lien de source ni nom de site dans Voter | Manuel **(à faire)** |

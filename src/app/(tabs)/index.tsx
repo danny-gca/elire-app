@@ -20,7 +20,6 @@ import Animated, {
   Easing,
   FadeIn,
   FadeOut,
-  Keyframe,
   ReduceMotion,
   useAnimatedStyle,
   useDerivedValue,
@@ -1289,11 +1288,16 @@ function PauseCard({
   );
 }
 
-// « A voté ! » monte de la rangée de vote, là où on vient d'appuyer.
-const LAST_VOTE_ENTER = new Keyframe({
-  0: { opacity: 0, transform: [{ translateY: 16 }] },
-  100: { opacity: 1, transform: [{ translateY: 0 }], easing: Easing.out(Easing.exp) },
-}).duration(320);
+// « A voté ! » monte de la rangée de vote, là où on vient d'appuyer (0 à 1).
+// Valeur animée, pas `entering` : sur le web, il figeait la largeur et la barre débordait en tournant l'écran.
+function useRise(): SharedValue<number> {
+  const reducedMotion = useReducedMotion();
+  const rise = useSharedValue(reducedMotion ? 1 : 0);
+  useEffect(() => {
+    rise.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.exp) });
+  }, [rise]);
+  return rise;
+}
 
 // Pose le focus du lecteur d'écran sur un titre ; sur le web, le focus du clavier (titre en tabIndex -1).
 function focusOn(title: Text | null) {
@@ -1312,9 +1316,13 @@ function focusOn(title: Text | null) {
 
 // Sur la question ramenée : où l'on est, et la sortie. Un état affiché, pas une astuce : le geste n'est annoncé nulle part.
 function BackStatus({ onForward, disabled }: { onForward: () => void; disabled: boolean }) {
-  const reducedMotion = useReducedMotion();
+  const rise = useRise();
+  const riseStyle = useAnimatedStyle(() => ({
+    opacity: rise.value,
+    transform: [{ translateY: 16 * (1 - rise.value) }],
+  }));
   return (
-    <Animated.View entering={reducedMotion ? FADE_IN : LAST_VOTE_ENTER} style={[styles.last, styles.backRow]}>
+    <Animated.View style={[styles.last, styles.backRow, riseStyle]}>
       <Text style={[Type.label, styles.muted, styles.backLabel]}>Question précédente</Text>
       <Pressable
         onPress={onForward}
@@ -1330,7 +1338,7 @@ function BackStatus({ onForward, disabled }: { onForward: () => void; disabled: 
   );
 }
 
-// Signature : le surligneur remplit la ligne de gauche à droite, puis se retire avec le temps qui reste pour corriger.
+// Signature : « A voté ! » au surligneur, et un filet de sa couleur qui se retire avec le temps qui reste pour corriger.
 function LastVote({
   id,
   paused,
@@ -1375,22 +1383,26 @@ function LastVote({
       clearTimeout(end);
     };
   }, [paused, remaining, fade]);
-  const fadeStyle = useAnimatedStyle(() => ({ opacity: hidden ? 0 : fade.value }));
+  const rise = useRise();
+  const fadeStyle = useAnimatedStyle(() => ({
+    opacity: hidden ? 0 : rise.value * fade.value,
+    transform: [{ translateY: 16 * (1 - rise.value) }],
+  }));
   const marker = useMarkOf(id);
   const target = useTutoTarget('a-vote');
 
   const loi = loisById.get(id);
+  const unsure = !loi && votes[id] === UNSURE;
   const title = loi ? loi.question : (getEnjeu(id)?.question ?? byId.get(id)?.titre);
   const tag = loi
     ? loiVotes[id] && <LoiVoteTag value={loiVotes[id]} />
-    : votes[id] !== undefined && <VoteTag value={votes[id]} />;
+    : votes[id] !== undefined && <VoteTag value={votes[id]} stacked />;
   if (!title || !tag || !shown) {
     return null;
   }
 
   return (
     <Animated.View
-      entering={reducedMotion ? undefined : LAST_VOTE_ENTER}
       // Question ramenée : « A voté ! » s'efface sans se démonter, il ne rejoue pas son entrée au retour.
       pointerEvents={hidden ? 'none' : 'auto'}
       accessibilityElementsHidden={hidden}
@@ -1407,12 +1419,19 @@ function LastVote({
         style={({ pressed }) => [styles.lastRow, pressed && { backgroundColor: Colors.pressed }]}
       >
         {/* « Je ne sais pas » n'est pas une marque : fond neutre. */}
-        <CountdownFill
-          remaining={fill}
-          color={votes[id] === UNSURE && !loi ? Colors.ruleSoft : Markers[marker].solid}
-        />
+        <View pointerEvents="none" style={styles.lastTime}>
+          <CountdownFill remaining={fill} color={unsure ? Colors.graphite : Markers[marker].solid} />
+        </View>
         {/* Le « ! » penché de Caveat déborde de sa chasse et le natif le rogne : insécables avant et après lui. */}
-        <Text style={[Type.note, styles.lastNote, styles.ink]} numberOfLines={1}>
+        <Text
+          style={[
+            Type.note,
+            styles.lastNote,
+            styles.ink,
+            { backgroundColor: unsure ? Colors.ruleSoft : Markers[marker].soft },
+          ]}
+          numberOfLines={1}
+        >
           A voté{'\u00A0'}!{'\u00A0'}
         </Text>
         <Text style={[Type.label, styles.ink, styles.lastTitle]} numberOfLines={1}>
@@ -1559,7 +1578,14 @@ const styles = StyleSheet.create({
     borderRadius: Radius.medium,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: Colors.rule,
-    backgroundColor: `${Colors.paper}EB`,
+    backgroundColor: `${Colors.sheet}F5`,
+  },
+  lastTime: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 3,
   },
   lastRow: {
     flexDirection: 'row',
@@ -1574,6 +1600,8 @@ const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 24,
     flexShrink: 0,
+    paddingLeft: 6,
+    borderRadius: 4,
   },
   lastTitle: {
     flex: 1,

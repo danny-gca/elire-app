@@ -233,12 +233,12 @@ function HowItWorks({ showLois }: { showLois: boolean }) {
           <HowStep n={1} title="Vos notes sur son programme">
             <View style={styles.scale}>
               {VOTE_CHOICES.map((c) => (
-                <VoteTag key={c.value} value={c.value} />
+                <VoteTag key={c.value} value={c.value} points />
               ))}
             </View>
             <Text style={[Type.label, styles.soft]}>
-              Le score est la moyenne de vos notes sur ses propositions, de 0 à 100 % : que des « Parfait », 100 % ; que
-              des « Jamais », 0 %. « Je ne sais pas » ne compte pas.
+              Le score est la moyenne de vos notes sur ses propositions, de 0 à 100 % : que des « Tout à fait d’accord
+              », 100 % ; que des « Pas du tout d’accord », 0 %. « Je ne sais pas » ne compte pas.
             </Text>
           </HowStep>
           {showLois && (

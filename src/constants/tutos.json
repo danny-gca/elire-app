@@ -6,7 +6,7 @@
     "cible": "vote-boutons",
     "ordre": 1,
     "lignes": [
-      "Lisez la mesure, puis notez-la de −2 à +2.",
+      "Lisez la mesure, puis dites si vous êtes d’accord.",
       "Comptez environ 20 secondes par question. L’auteur reste masqué : vous jugez la mesure, pas la personne."
     ]
   },

@@ -18,7 +18,8 @@ import { GlossaryText } from '@/components/glossary-text';
 import { PageVeil } from '@/components/page-veil';
 import { SweepText } from '@/components/sweep-text';
 import { ThemeMark } from '@/components/theme-mark';
-import { Colors, MarginWidth, Numeric, Radius, Spacing, Type, type MarkerId } from '@/constants/theme';
+import { Colors, MarginWidth, Numeric, Radius, Spacing, themeAccent, Type, type MarkerId } from '@/constants/theme';
+import { readableOn } from '@/lib/color';
 import type { Proposition, Thematique } from '@/schemas/dataset';
 import { useTutoTarget } from '@/store/tuto-store';
 
@@ -170,7 +171,7 @@ function ContourRect({ width, height, progress }: { width: number; height: numbe
   );
 }
 
-// La feuille du cahier : marge graphite (numéro, thème) et corps de la proposition.
+// La feuille du cahier : marge à la couleur du thème (numéro, thème) et corps de la proposition.
 export function PropositionSheet({
   proposition,
   kind = 'Proposition',
@@ -208,6 +209,8 @@ export function PropositionSheet({
     opacity: Math.min(1, imprint.value * 3),
     transform: [{ scale: 1.05 - 0.05 * imprint.value }],
   }));
+  const theme = themeAccent(proposition.thematiqueId);
+  const marginInk = { color: readableOn(theme.accent, theme.tint) };
   const bannerTarget = useTutoTarget('scrutin-entete');
   const row = (
     <View
@@ -217,17 +220,17 @@ export function PropositionSheet({
       ]}
     >
       <View
-        style={styles.margin}
+        style={[styles.margin, { backgroundColor: theme.tint, borderRightColor: theme.accent }]}
         accessible
         accessibilityLabel={`${kind} ${proposition.ref}, thème ${thematique?.titre ?? ''}`}
       >
-        <Text style={[Type.label, Numeric, styles.ref]} numberOfLines={1} adjustsFontSizeToFit>
+        <Text style={[Type.label, Numeric, styles.ref, marginInk]} numberOfLines={1} adjustsFontSizeToFit>
           {proposition.ref}
         </Text>
         <ThemeMark thematiqueId={proposition.thematiqueId} />
         {thematique && (
           <View style={styles.verticalBox} pointerEvents="none">
-            <Text style={[Type.caps, styles.verticalText]} numberOfLines={1}>
+            <Text style={[Type.caps, styles.verticalText, marginInk]} numberOfLines={1}>
               {thematique.titre}
             </Text>
           </View>
@@ -340,14 +343,12 @@ const styles = StyleSheet.create({
   margin: {
     width: MarginWidth,
     borderRightWidth: 1,
-    borderRightColor: Colors.graphite,
     alignItems: 'center',
     paddingTop: Spacing.three,
     gap: Spacing.one,
   },
   // Six signes (P-1531) sur une ligne dans 48 pt.
   ref: {
-    color: Colors.graphite,
     letterSpacing: -0.3,
   },
   verticalBox: {
@@ -359,7 +360,6 @@ const styles = StyleSheet.create({
     transform: [{ rotate: '-90deg' }],
   },
   verticalText: {
-    color: Colors.graphite,
     textAlign: 'right',
   },
   body: {

@@ -36,14 +36,45 @@ export interface Marker {
   soft: string;
   /** Bande basse du trait sur le web. */
   band: string;
+  /** Bouton principal à l'appui, et son fond clair sous un compte à rebours. */
+  pressed: string;
+  pale: string;
 }
 
-// Les surligneurs du lecteur, réservés à ses marques : ils ne signifient rien et ne rappellent aucun parti.
+// Les surligneurs du lecteur, réservés à ses marques et au bouton principal : ils ne signifient rien et ne rappellent aucun parti.
 export const Markers: Record<MarkerId, Marker> = {
-  jaune: { label: 'Jaune', solid: '#EADB3F', soft: 'rgba(234, 219, 63, 0.7)', band: 'rgba(234, 219, 63, 0.85)' },
-  rose: { label: 'Rose', solid: '#F2A7C3', soft: 'rgba(242, 167, 195, 0.7)', band: 'rgba(242, 167, 195, 0.85)' },
-  vert: { label: 'Vert', solid: '#A8E0A1', soft: 'rgba(168, 224, 161, 0.7)', band: 'rgba(168, 224, 161, 0.85)' },
-  bleu: { label: 'Bleu', solid: '#A9D3F5', soft: 'rgba(169, 211, 245, 0.7)', band: 'rgba(169, 211, 245, 0.85)' },
+  jaune: {
+    label: 'Jaune',
+    solid: '#EADB3F',
+    soft: 'rgba(234, 219, 63, 0.7)',
+    band: 'rgba(234, 219, 63, 0.85)',
+    pressed: '#D9C92A',
+    pale: '#F6F1B4',
+  },
+  rose: {
+    label: 'Rose',
+    solid: '#F2A7C3',
+    soft: 'rgba(242, 167, 195, 0.7)',
+    band: 'rgba(242, 167, 195, 0.85)',
+    pressed: '#E98FB1',
+    pale: '#FBE1EA',
+  },
+  vert: {
+    label: 'Vert',
+    solid: '#A8E0A1',
+    soft: 'rgba(168, 224, 161, 0.7)',
+    band: 'rgba(168, 224, 161, 0.85)',
+    pressed: '#8FD187',
+    pale: '#DDF3DA',
+  },
+  bleu: {
+    label: 'Bleu',
+    solid: '#A9D3F5',
+    soft: 'rgba(169, 211, 245, 0.7)',
+    band: 'rgba(169, 211, 245, 0.85)',
+    pressed: '#8FC3EC',
+    pale: '#DDEEFB',
+  },
 };
 
 export const MARKER_IDS = Object.keys(Markers) as MarkerId[];
@@ -52,10 +83,19 @@ export const DEFAULT_MARKER: MarkerId = 'jaune';
 // Échelle de vote : terre cuite (négatif), graphite (neutre), vert correcteur (positif).
 export const VoteColors = {
   '-2': '#8E3A1F',
-  '-1': '#9C5530',
+  '-1': '#8F4B28',
   '0': '#5B6168',
-  '1': '#3A7D60',
-  '2': '#22654A',
+  '1': '#2F6E53',
+  '2': '#1D5B42',
+} as const;
+
+// Fonds des boutons de vote : même poids visuel des deux côtés, plus soutenu aux extrêmes.
+export const VoteTints = {
+  '-2': '#F6E3DB',
+  '-1': '#FAF0EA',
+  '0': '#E8EBED',
+  '1': '#EBF4EF',
+  '2': '#D9EBE2',
 } as const;
 
 export interface ThemeAccent {

@@ -7,7 +7,7 @@ import { MAX_PARLEMENT_SHARE, type ScoreDetail } from '@/lib/scoring';
 
 // Une décimale au plus, virgule française.
 const num = (n: number) => String(Math.round(n * 10) / 10).replace('.', ',');
-// Vrai signe moins, comme sur les boutons de vote.
+// Vrai signe moins, pas un tiret.
 const signed = (n: number) => (n > 0 ? `+${num(n)}` : n < 0 ? `−${num(-n)}` : '0');
 const LOI_LABELS: Record<-2 | 0 | 2, string> = { 2: 'Même position', 0: 'Abstention', [-2]: 'Position contraire' };
 
@@ -41,8 +41,8 @@ export function ScoreCalcul({ detail }: { detail: ScoreDetail }) {
           }
           sum={programme.sum}
           max={programme.max}
-          low="tout Jamais"
-          high="tout Parfait"
+          low="toujours « Pas du tout d’accord »"
+          high="toujours « Tout à fait d’accord »"
         >
           {programme.rows.map((r) => {
             const choice = VOTE_CHOICES.find((c) => c.value === r.value)!;

@@ -19,10 +19,10 @@ colors:
   negative-soft: "#F5E7E1"
   negative-pressed: "#EFD9CF"
   vote-impossible: "#8E3A1F"
-  vote-contre: "#9C5530"
+  vote-contre: "#8F4B28"
   vote-neutre: "#5B6168"
-  vote-pour: "#3A7D60"
-  vote-parfait: "#22654A"
+  vote-pour: "#2F6E53"
+  vote-parfait: "#1D5B42"
   theme-environnement: "#3B7D4A"
   theme-environnement-tint: "#E6F0E8"
   theme-agriculture: "#6B7722"
@@ -108,14 +108,14 @@ spacing:
   margin: "48px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sheet}"
+    backgroundColor: "{colors.mark}"
+    textColor: "{colors.ink}"
     typography: "{typography.title}"
     rounded: "{rounded.md}"
     padding: "0 16px"
     height: "44px"
   button-primary-pressed:
-    backgroundColor: "{colors.ink-soft}"
+    backgroundColor: "#D9C92A"
   button-secondary:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
@@ -167,9 +167,9 @@ components:
     typography: "{typography.label-strong}"
     rounded: "9px"
   vote-option:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
+    backgroundColor: "#EBF4EF"
+    textColor: "{colors.vote-pour}"
+    typography: "{typography.label-strong}"
     rounded: "{rounded.md}"
     padding: "8px 0"
     height: "60px"
@@ -343,7 +343,7 @@ Une palette d'encre sur papier froid, sans couleur institutionnelle ni partisane
 
 ### Named Rules
 
-**The Reader's Highlighter Rule.** Le surligneur ne marque que ce que l'utilisateur a noté, dans la couleur qu'il a choisie. Le wordmark, les états, les issues parlementaires, les illustrations : jamais surlignés. Exceptions d'interface : la pastille du compteur de l'onglet actif (contrôle segmenté), demandée pour la lisibilité, l'onglet actif de la barre de navigation, surligné au surligneur choisi, et le tuto des premières fois (gribouillis du message, trait qui entoure l'élément). Le logo porte les quatre surligneurs (la France d'un trait, un morceau par couleur, `assets/brand/mark.svg`) : c'est un dessin fixe, pas une marque. Même exception pour le cadre des questions communes (ci-dessous) : toujours quatre traits, un par surligneur, qui ne disent rien du lecteur ni des candidats. Une marque posée ne change jamais de couleur.
+**The Reader's Highlighter Rule.** Le surligneur ne marque que ce que l'utilisateur a noté, dans la couleur qu'il a choisie. Le wordmark, les états, les issues parlementaires, les illustrations : jamais surlignés. Exceptions d'interface : le bouton principal, aplat du surligneur choisi (jamais un trait), la pastille du compteur de l'onglet actif (contrôle segmenté), demandée pour la lisibilité, l'onglet actif de la barre de navigation, surligné au surligneur choisi, et le tuto des premières fois (gribouillis du message, trait qui entoure l'élément). Le logo porte les quatre surligneurs (la France d'un trait, un morceau par couleur, `assets/brand/mark.svg`) : c'est un dessin fixe, pas une marque. Même exception pour le cadre des questions communes (ci-dessous) : toujours quatre traits, un par surligneur, qui ne disent rien du lecteur ni des candidats. Une marque posée ne change jamais de couleur.
 
 **The Scale Is Yours Rule.** Les couleurs d'échelle n'expriment que les votes de l'utilisateur. Les issues parlementaires (Adoptée / Rejetée) et les positions des candidats (Pour / Contre / Abstention) s'écrivent en encre neutre sur filet léger.
 
@@ -371,7 +371,7 @@ Une palette d'encre sur papier froid, sans couleur institutionnelle ni partisane
 
 **The Two Sizes Rule.** On lit en 17 et en 13. Le 34 est réservé au titre d'écran et le 24 au titre de la proposition.
 
-**The Written Value Rule.** Une note s'écrit en toutes lettres avec son signe : Jamais −2, Contre −1, Pour +1, Parfait +2, avec le vrai signe moins (U+2212) ; « Je ne sais pas » s'écrit sans signe, en graphite. Chiffres, numéros et compteurs en chiffres tabulaires.
+**The Written Value Rule.** Une note s'écrit en toutes lettres : « Pas du tout d'accord », « Plutôt pas d'accord », « Plutôt d'accord », « Tout à fait d'accord » ; sur une étiquette étroite, le même libellé en 12 sur deux lignes, jamais abrégé. Les points (−2 à +2, vrai signe moins U+2212) n'apparaissent que dans le calcul du score ; « Je ne sais pas » s'écrit sans signe, en graphite. Chiffres, numéros et compteurs en chiffres tabulaires.
 
 **The Affirmative Question Rule.** Une question de scrutin ou d'enjeu est toujours directe et affirmative sur le fond. Interdiction des doubles négations et des tournures de rejet procédural (ex. pas de « Rejet de... » où Contre voudrait dire soutenir la mesure) : voter Pour doit signifier sans ambiguïté vouloir la mesure.
 
@@ -381,7 +381,7 @@ Une colonne centrée de 720px max avec 16px de marge latérale, sur fond papier.
 
 L'en-tête d'écran aligne le grand titre à gauche et un accessoire à droite, suivi d'une piste de progression de 2px (filet, remplissage encre). Exception, Voter : pas de grand titre (l'onglet le dit), une barre compacte fixe en haut, le palier en 13 à gauche (« Classement dans 4 votes », puis « Bilan dans 7 votes »), les candidats classés à droite (« 9 / 25 classés », le nombre en semi-gras encre), la piste de 2px dessous ; plus de sélecteur de surligneur ici, il est dans les Réglages, puis « A voté ! » tant qu'on peut corriger ; les boutons de vote dans un bandeau fixe en bas ; entre les deux, la feuille centrée dans l'espace libre (une question longue défile).
 
-Seule la feuille de proposition de Voter porte une marge : une colonne de 48px séparée du corps par un filet graphite de 1px, avec le numéro (P-1024, toujours sur une ligne), le pictogramme de thématique et le libellé vertical de la thématique. Toutes les autres cartes (Lois, Explorer, récapitulatif, fiche candidat) n'ont pas de colonne de marge : le numéro, le statut et la thématique tiennent sur une ligne meta graphite sous le titre, séparés par « · ».
+Seule la feuille de proposition de Voter porte une marge : une colonne de 48px teintée à la couleur du thème, séparée du corps par un filet de 1px de la même couleur, avec le numéro (P-1024, toujours sur une ligne), le pictogramme de thématique et le libellé vertical de la thématique. Toutes les autres cartes (Lois, Explorer, récapitulatif, fiche candidat) n'ont pas de colonne de marge : le numéro, le statut et la thématique tiennent sur une ligne meta graphite sous le titre, séparés par « · ».
 
 Le Cahier s'ouvre sur la carte du décompte : carte blanche à filet, pictogramme calendrier, « Premier tour dans 102 jours » et la date en graphite dessous, chevron à droite. Ni rouge ni compte à rebours animé : c'est un repère, pas une urgence. Elle ouvre « Préparer mon vote », page de texte dont les liens officiels sont en groupes de lignes. Le décompte n'apparaît pas dans Voter.
 
@@ -407,7 +407,7 @@ Le cahier est plat. La profondeur se lit dans le contraste papier / feuille, les
 
 ## Shapes
 
-Des coins doux et retenus : 14px pour les feuilles et cartes, 12px pour les boutons, champs, contrôles et niveaux de vote, 6px pour les badges et la page quadrillée du Classement, 8px pour la tuile de pictogramme. Les fiches du Classement sont presque carrées (2px), au filet hairline, le rang écrit à l'encre dans l'angle haut gauche. Les avatars sont des disques. Les bordures sont hairline au filet ; seuls le filet de marge (1px graphite), la bordure du niveau de vote choisi (2px, couleur d'échelle) et l'indicateur d'onglet (2px encre) sont plus épais.
+Des coins doux et retenus : 14px pour les feuilles et cartes, 12px pour les boutons, champs, contrôles et niveaux de vote, 6px pour les badges et la page quadrillée du Classement, 8px pour la tuile de pictogramme. Les fiches du Classement sont presque carrées (2px), au filet hairline, le rang écrit à l'encre dans l'angle haut gauche. Les avatars sont des disques. Les bordures sont hairline au filet ; seuls le filet de marge (1px, couleur du thème), la bordure du niveau de vote choisi (2px, couleur d'échelle) et l'indicateur d'onglet (2px encre) sont plus épais.
 
 ## Components
 
@@ -416,11 +416,11 @@ Des coins doux et retenus : 14px pour les feuilles et cartes, 12px pour les bout
 Sobres et nets, comme un bouton de formulaire bien fait.
 
 - **Shape:** coins doux (12px), hauteur minimale 44pt, 16px de marge interne, icône Ionicons de 18px facultative avec 8px d'écart.
-- **Primary:** encre pleine, texte blanc, pour l'action unique d'un état (« Continuer à voter »).
-- **Secondary (défaut):** feuille blanche, bordure 1px filet, texte encre.
+- **Primary:** aplat du surligneur choisi, texte encre, sans bordure, pour l'action unique d'un état (« Continuer à voter »). Sous un compte à rebours (« Question suivante »), fond clair du même surligneur, bordé de sa couleur, dont l'aplat se retire.
+- **Secondary (défaut):** feuille blanche, bordure 1px graphite, texte encre.
 - **Quiet:** sans fond ni bordure, texte encre.
 - **Danger:** fond terre pâle, bordure et texte terre ; n'apparaît qu'au second appui de « Réinitialiser mes votes », sans modale, retombe après 4s.
-- **Pressed / Disabled:** fond qui passe à l'appui (encre douce pour le primaire, appui pour les autres) ; désactivé à 45% d'opacité. Focus web : anneau encre 2px décalé de 2px.
+- **Pressed / Disabled:** fond qui passe à l'appui (surligneur plus soutenu pour le primaire, appui pour les autres) ; désactivé à 45% d'opacité. Focus web : anneau encre 2px décalé de 2px.
 
 ### Chips
 
@@ -457,7 +457,7 @@ Sobres et nets, comme un bouton de formulaire bien fait.
 
 ### Feuille de proposition (signature)
 
-La page du cahier : marge de 48px (numéro en 13 graphite tabulaire, pictogramme de thématique, libellé vertical en capitales graphite), filet graphite de 1px, puis le corps (titre en 24 semi-gras, citation en 17 encre douce, « En savoir plus » sous un filet). « En savoir plus » (13 semi-gras encre souligné graphite, chevron graphite de 16px, sous un filet hairline, 44pt de haut) est fermé par défaut et déplie sur place, en fondu de 180ms, le glossaire puis le contexte en 17 encre douce. Le glossaire ne reprend que les sigles présents sur la feuille : bloc papier à coins de 12 et 12px de marge, intitulé « Glossaire » en 13 semi-gras graphite, une entrée par sigle en 13 encre douce avec le sigle en semi-gras encre. Sans sigle, seul le contexte s'affiche. Aucun lien vers la source dans Voter : elle trahirait l'auteur. Sous la feuille, la rangée de vote.
+La page du cahier : marge de 48px teintée à la couleur du thème (numéro en 13 tabulaire, pictogramme et libellé vertical en capitales dans cette couleur, foncée si besoin pour rester lisible), filet de 1px de la même couleur, puis le corps (titre en 24 semi-gras, citation en 17 encre douce, « En savoir plus » sous un filet). « En savoir plus » (13 semi-gras encre souligné graphite, chevron graphite de 16px, sous un filet hairline, 44pt de haut) est fermé par défaut et déplie sur place, en fondu de 180ms, le glossaire puis le contexte en 17 encre douce. Le glossaire ne reprend que les sigles présents sur la feuille : bloc papier à coins de 12 et 12px de marge, intitulé « Glossaire » en 13 semi-gras graphite, une entrée par sigle en 13 encre douce avec le sigle en semi-gras encre. Sans sigle, seul le contexte s'affiche. Aucun lien vers la source dans Voter : elle trahirait l'auteur. Sous la feuille, la rangée de vote.
 
 ### Palier et bilan
 
@@ -467,7 +467,7 @@ Dans la barre fixe de Voter, le prochain palier, jamais le total, en 13 graphite
 
 ### Rangée de vote (signature)
 
-Quatre niveaux égaux en ligne, 4px d'écart, 60pt de haut, feuille blanche à bordure filet : le signe en 17 semi-gras dans sa couleur d'échelle, le libellé en 13 encre dessous. Le niveau choisi prend une bordure de 2px dans sa couleur d'échelle. Dessous, à 8px, pleine largeur et 44pt de haut, « Je ne sais pas » en 13 semi-gras encre, sans signe ; choisi, il prend une bordure encre de 2px. Ce n'est pas un niveau : il ne compte pas, n'est pas surligné et le titre n'est pas balayé.
+Quatre niveaux égaux en ligne, 4px d'écart, 60pt de haut, sans filet : fond teinté (terre cuite à gauche, vert à droite, plus soutenu aux extrêmes, même poids des deux côtés) et libellé en 14 semi-gras centré sur deux lignes, dans sa couleur d'échelle (12 sous 360pt de large). Le niveau choisi ou appuyé prend une bordure de 2px dans sa couleur. La barre « A voté ! » au-dessus reste blanche : seuls ses deux mots sont surlignés et un filet de 3px au bas montre le temps restant, pour ne pas ajouter un aplat vif aux teintes. Dessous, à 8px, pleine largeur et 44pt de haut, « Je ne sais pas » en encre sur feuille blanche à filet ; choisi, il prend une bordure encre de 2px. Ce n'est pas un niveau : il ne compte pas, n'est pas surligné et le titre n'est pas balayé. Contraste d'au moins 4,5:1 testé (`couleurs-vote.test.ts`).
 
 ### Feuille de scrutin
 
@@ -479,7 +479,7 @@ La même page que la proposition, sur fond blanc, mais qui se distingue : en-tê
 
 ### Rangée de scrutin
 
-Trois choix égaux (Contre, Abstention, Pour), 8px d'écart, 60pt de haut, feuille blanche à bordure filet, coins de 12, libellé en 17 semi-gras dans sa couleur d'échelle (terre cuite, graphite, vert correcteur). Après le vote, le choix garde sa bordure de 2px et le libellé des deux autres passe à 45% (bouton opaque).
+Trois choix égaux (Contre, Abstention, Pour), 8px d'écart, 60pt de haut, fond teinté comme l'échelle, coins de 12, libellé en 17 semi-gras dans sa couleur d'échelle (terre cuite, graphite, vert correcteur). Après le vote, le choix garde sa bordure de 2px et le libellé des deux autres passe à 45% (bouton opaque).
 
 ### Hémicycle (signature)
 
@@ -532,7 +532,7 @@ Le même mobilier pour chaque candidat, seul le score change ; une seule touche 
 ### Do
 
 - **Do** réserver le surligneur aux propositions et scrutins que l'utilisateur a votés, dans la couleur de chaque marque, sur toutes les surfaces qui les citent.
-- **Do** écrire chaque note en toutes lettres avec son signe (Jamais −2 à Parfait +2), dans sa couleur d'échelle.
+- **Do** écrire chaque note en toutes lettres dans sa couleur d'échelle, sans chiffre hors du calcul du score.
 - **Do** écrire les positions des candidats et les issues parlementaires en encre neutre, sur filet léger pour les badges.
 - **Do** mettre le numéro stable (P-xxx, L-xx), le statut et la thématique dans une ligne meta graphite sous le titre des cartes de liste.
 - **Do** garder la lecture en 17 et 13, et réserver 34 au titre d'écran et 24 au titre de la proposition.
