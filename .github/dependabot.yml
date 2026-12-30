@@ -1,7 +1,8 @@
 version: 2
 updates:
   # Le SDK Expo (expo, expo-*, @expo/*, react, react-native et leurs outils) se met à jour d'un bloc avec
-  # `npx expo upgrade` puis `npx expo install --fix`, jamais paquet par paquet : Dependabot n'y propose que les correctifs.
+  # `npx expo upgrade` puis `npx expo install --fix`, jamais paquet par paquet : Dependabot n'y propose que les correctifs,
+  # et rien pour react et react-native-*, dont Expo fixe la version exacte (les alertes de sécurité passent toujours).
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -22,15 +23,15 @@ updates:
       - dependency-name: "eslint-config-expo"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "@types/react"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react-native"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
       - dependency-name: "react-native-*"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
     # Deux PR au plus par semaine : les versions majeures ensemble, le reste ensemble.
     groups:
       majeures:
