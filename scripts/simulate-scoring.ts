@@ -8,7 +8,6 @@ import {
   computeScores,
   GROUP_VOTE_WEIGHT,
   MIN_VOTES_PER_CANDIDAT,
-  scoreCandidat,
   type LoiVoteValue,
   type VoteValue,
 } from '../src/lib/scoring.ts';
