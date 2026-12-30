@@ -70,7 +70,7 @@ describe('ordre de passage', () => {
     );
     const state = await reload(
       { votes: {}, loiVotes: {}, order: [linkedIds[0], ...order], onboardingVersion: 2, marker: 'jaune', marks: {} },
-      4,
+      5,
     );
     expect(state.order).not.toContain(linkedIds[0]);
     expect(state.order).toEqual(order);
@@ -101,7 +101,48 @@ describe('migration du store', () => {
     expect(state.questionsChanged).toBe(false);
   });
 
-  it("v4 : perd les votes d'ids disparus et un surligneur inconnu", async () => {
+  it('v4 avec des votes : propositions effacées, scrutins gardés, et le message le dit', async () => {
+    const state = await reload(
+      {
+        votes: { [soloPropositions[0].id]: 1, [enjeux[0].id]: 2 },
+        loiVotes: { [lois[0].id]: 'pour' },
+        order: [],
+        onboardingVersion: 2,
+        marker: 'rose',
+        marks: {},
+      },
+      4,
+    );
+    expect(state.votes).toEqual({});
+    expect(state.loiVotes).toEqual({ [lois[0].id]: 'pour' });
+    expect(state.questionsChanged).toBe(true);
+    expect(state.order).toHaveLength(soloPropositions.length + enjeux.length + lois.length);
+  });
+
+  it('v4 sans vote sur une proposition : rien à expliquer', async () => {
+    const state = await reload({ votes: {}, loiVotes: { [lois[0].id]: 'pour' }, onboardingVersion: 2, marks: {} }, 4);
+    expect(state.questionsChanged).toBe(false);
+  });
+
+  it('le message disparaît au premier vote, et ne revient pas au lancement suivant', async () => {
+    const v4 = { votes: { [soloPropositions[0].id]: 1 }, loiVotes: {}, onboardingVersion: 2, marks: {} };
+
+    await reload(v4, 4);
+    useVotesStore.getState().castVote(soloPropositions[0].id, 1);
+    expect(useVotesStore.getState().questionsChanged).toBe(false);
+    const { votes, loiVotes, order, questionsChanged } = useVotesStore.getState();
+    expect((await reload({ votes, loiVotes, order, questionsChanged }, 5)).questionsChanged).toBe(false);
+
+    await reload(v4, 4);
+    useVotesStore.getState().castLoiVote(lois[0].id, 'pour');
+    expect(useVotesStore.getState().questionsChanged).toBe(false);
+  });
+
+  it('première installation : aucun message', () => {
+    expect(useVotesStore.getInitialState().questionsChanged).toBe(false);
+  });
+
+  it("v5 : perd les votes d'ids disparus et un surligneur inconnu", async () => {
     const kept = soloPropositions[0].id;
     const state = await reload(
       {
@@ -111,7 +152,7 @@ describe('migration du store', () => {
         marker: 'violet',
         marks: { [kept]: 'violet' },
       },
-      4,
+      5,
     );
     expect(state.votes).toEqual({ [kept]: -1 });
     expect(state.loiVotes).toEqual({});

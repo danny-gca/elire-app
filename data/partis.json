@@ -466,5 +466,41 @@
       "empreinte": "523187e5",
       "note": "2026-12-03 confirmée : n° 182 des comptes 2024 publiés par la CNCCFP (« Les Écologistes - Mouvement écologiste indépendant ») ; graphie du titre du site ; couleur du logo #002882 ; aucune liste propre classée en 2024 : sans nuance."
     }
+  },
+  {
+    "id": "resistons",
+    "nom": "Résistons !",
+    "couleur": "#034EA1",
+    "siteWeb": "https://resistons-france.fr",
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "83d69011",
+      "note": "2026-12-30 nom et site lus, couleur du logo ; nuance officielle non trouvée, donc absente"
+    }
+  },
+  {
+    "id": "l-appel-au-peuple",
+    "nom": "L'Appel au Peuple",
+    "couleur": "#AC4F95",
+    "siteWeb": "https://www.lappelaupeuple.fr",
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "13633714",
+      "note": "2026-12-30 nom et site lus, couleur du logo ; nuance officielle non trouvée, donc absente"
+    }
+  },
+  {
+    "id": "as-de-coeur",
+    "nom": "As de Cœur",
+    "couleur": "#FFB5A8",
+    "siteWeb": "https://parti-asdecoeur.fr",
+    "validation": {
+      "le": "2026-12-30",
+      "par": "claude",
+      "empreinte": "08f824d3",
+      "note": "2026-12-30 nom et site lus, couleur du logo ; nuance officielle non trouvée, donc absente"
+    }
   }
 ]

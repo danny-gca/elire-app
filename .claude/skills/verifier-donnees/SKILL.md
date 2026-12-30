@@ -80,7 +80,7 @@ Ouvrir chaque source (WebFetch, ou `pdftotext` pour un PDF) et vérifier :
 - Date, statut, nature exacts ; `resume` factuel, sans qualificatif.
 - `question` : directe, affirmative, sans double négation ni tournure de rejet procédural (ex. pas de « Rejet de... »). Répondre « Pour » doit signifier sans ambiguïté vouloir la mesure sur le fond.
 - `individuel` seulement si le candidat siégeait à cette date et apparaît dans l'analyse nominative.
-- `groupe_parti` : la position majoritaire des élus de son parti dans l'analyse nominative (au Parlement européen, la délégation française du parti, pas tout le groupe européen ; à l'Assemblée et au Sénat, le groupe où siègent les élus de son parti, sauf si c'est le groupe du parti d'un autre candidat : pas de vote de groupe, seulement ses votes personnels), avec `groupe` (sigle à la date) et `groupeNom`. Égalité ou pas de majorité nette : le vote est **retiré**. Si le parti n'avait aucun élu dans cette chambre à cette date, le vote est **retiré**.
+- `groupe_parti` : la position majoritaire des élus de son parti dans l'analyse nominative (au Parlement européen, la délégation française du parti, pas tout le groupe européen ; à l'Assemblée et au Sénat, le groupe où siègent les élus de son parti, sauf si c'est le groupe du parti d'un autre candidat en lice : pas de vote de groupe, seulement ses votes personnels), avec `groupe` (sigle à la date) et `groupeNom`. Égalité ou pas de majorité nette : le vote est **retiré**. Si le parti n'avait aucun élu dans cette chambre à cette date, le vote est **retiré**.
 - `explication` : un fait (« a voté pour avec son groupe »), jamais une opinion (« coup de force », « courageux »).
 - Le `sourceUrl` du vote pointe vers le même scrutin.
 
@@ -98,7 +98,11 @@ Ouvrir chaque source (WebFetch, ou `pdftotext` pour un PDF) et vérifier :
 ## 3. Corriger et valider
 
 1. Corriger dans `data/`, puis `npm run build:data:strict` (doit passer) et `npm run check`.
-2. Ne jamais renuméroter : les références `P-xxx` / `L-xx` sont stables (`data/refs.json`).
+2. Numéros (CONTRIBUTING, règle 17) : même mesure reformulée, même `id` ; mesure changée au fond, nouvel `id` jamais utilisé (`data/refs.json`), sinon les votes déjà posés deviennent faux. Reporter le nouvel `id` dans `enjeux.json` et `questions-distinctes.json`. Contrôler avec :
+   ```bash
+   node .claude/skills/verifier-donnees/scripts/check-numeros.mjs   # textes changés sous le même id depuis origin/main
+   ```
+   Pour chaque ligne `A LIRE` : quelqu'un pourrait-il voter autrement sur le nouveau texte ? Oui : nouvel `id`. Tout renuméroter efface les votes de tout le monde : seulement si Danny le demande (fait le 2026-12-30, votes effacés par la v5 de `votes-store.ts`).
 3. Valider chaque élément relu, même confirmé : `npm run valider -- <id | genre:id>... --par claude --note "<verdict> : source, page, ce qui a été vérifié ou corrigé (avant -> après)"` (`--candidat <id>` : le candidat et ses propositions ; `--modifies` : tout ce qui a changé depuis sa validation). `--par danny` quand Danny a relu et approuvé. La note, datée, s'ajoute en tête de l'historique de l'élément (`valide_note` ou `validation.note`) : c'est le seul registre des vérifications, pas de fichier à part. Une note par verdict : valider séparément les éléments dont le motif diffère. L'empreinte du contenu est enregistrée : toute modification ultérieure fait retomber l'élément en « modifié ».
 4. Un élément retiré n'a plus de validation : le motif va dans le message de commit.
 5. `node .claude/skills/verifier-donnees/scripts/sync-docs.mjs --fix` : tableau des candidats du README et chiffres du README et de `PRODUCT.md` recalculés depuis `data/` (sans `--fix` : liste les écarts).

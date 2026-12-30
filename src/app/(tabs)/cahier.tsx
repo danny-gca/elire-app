@@ -7,6 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { AllVotedNote } from '@/components/all-voted-note';
 import { CandidateAvatar } from '@/components/candidate-avatar';
 import { CandidatePanel } from '@/components/candidate-panel';
+import { CountdownCard } from '@/components/countdown-card';
 import { DataFooter } from '@/components/data-footer';
 import { Screen } from '@/components/screen';
 import { ShareSheet } from '@/components/share-sheet';
@@ -113,6 +114,7 @@ export default function CahierScreen() {
         }
       />
 
+      <CountdownCard />
       <Section title="Classement" />
       <Text style={[Type.label, styles.muted]}>
         Vos votes comparés au programme et aux votes au Parlement de chaque candidat.

@@ -221,7 +221,9 @@ export function PropositionSheet({
         accessible
         accessibilityLabel={`${kind} ${proposition.ref}, thème ${thematique?.titre ?? ''}`}
       >
-        <Text style={[Type.label, Numeric, styles.ref]}>{proposition.ref}</Text>
+        <Text style={[Type.label, Numeric, styles.ref]} numberOfLines={1} adjustsFontSizeToFit>
+          {proposition.ref}
+        </Text>
         <ThemeMark thematiqueId={proposition.thematiqueId} />
         {thematique && (
           <View style={styles.verticalBox} pointerEvents="none">
@@ -342,10 +344,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: Spacing.three,
     gap: Spacing.one,
-    paddingHorizontal: 2,
   },
+  // Six signes (P-1531) sur une ligne dans 48 pt.
   ref: {
     color: Colors.graphite,
+    letterSpacing: -0.3,
   },
   verticalBox: {
     position: 'absolute',

@@ -38,12 +38,12 @@ Le todo ne garde que ce qui reste à faire : ni historique, ni constat (« rien 
 
 - Fait et vérifié à 100 %, plus rien à faire : retirer la ligne.
 - Rien de neuf : laisser la ligne telle quelle.
-- Du nouveau, mais une action reste (proposition à relire, choix éditorial) : réécrire la ligne avec seulement l'action qui reste.
+- Du nouveau, mais une action reste (proposition à relire, page à lire) : réécrire la ligne avec seulement l'action qui reste.
 - Nouvelle date annoncée : ligne datée à sa place chronologique ; si c'est une sortie de programme, aussi `programme.annonce` (`date`, `sourceUrl`) dans `data/candidats.json` (le build la rappelle une fois passée).
 - Garder le style du fichier : une ligne par point, phrases courtes, source en lien.
 
 ## 6. Données
 
-Rien n'est écrit dans `data/` sans citation exacte lue dans la source. Ajouter, remplacer ou retirer une proposition est un choix éditorial : le proposer à Danny et attendre sa réponse, puis suivre `collecter-donnees` et `verifier-donnees`.
+Rien n'est écrit dans `data/` sans citation exacte lue dans la source. Ajouter, remplacer ou retirer une proposition se tranche par la règle, la même pour tous (CONTRIBUTING, règles 17 et 18), sans question à Danny : appliquer avec `collecter-donnees` et `verifier-donnees`, puis lui en rendre compte. Ne lui demander que ce qu'aucune règle ne tranche.
 
 À chaque veille, même sans changement de données : `node .claude/skills/verifier-donnees/scripts/sync-docs.mjs --fix` (README et `PRODUCT.md` recalculés depuis `data/`), et signaler à Danny ce qu'il a corrigé.

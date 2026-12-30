@@ -27,4 +27,7 @@ export const CandidateImages: Record<string, ImageSourcePropType> = {
   'francis-lalanne': require('@/assets/images/candidates/francis-lalanne.jpg'),
   'gilles-platret': require('@/assets/images/candidates/gilles-platret.jpg'),
   'juan-branco': require('@/assets/images/candidates/juan-branco.jpg'),
+  'erwan-rohou': require('@/assets/images/candidates/erwan-rohou.jpg'),
+  'david-saforcada': require('@/assets/images/candidates/david-saforcada.jpg'),
+  'jean-lassalle': require('@/assets/images/candidates/jean-lassalle.jpg'),
 };

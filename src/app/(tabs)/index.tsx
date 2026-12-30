@@ -50,6 +50,7 @@ import { PropositionSheet, SHEET_SELECTABLE } from '@/components/proposition-she
 import { ScrutinStamp } from '@/components/scrutin-stamp';
 import { SWEEP_MS } from '@/components/sweep-text';
 import { Screen } from '@/components/screen';
+import { QuestionsChangedNote } from '@/components/questions-changed-note';
 import { ScreenHeader } from '@/components/screen-header';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
@@ -803,6 +804,7 @@ export default function VoterScreen() {
         )
       }
     >
+      <QuestionsChangedNote />
       {/* La feuille au milieu de l'espace libre : une question courte reste près des boutons. */}
       <GestureHandlerRootView style={styles.stageRoot}>
         <GestureDetector gesture={pan}>

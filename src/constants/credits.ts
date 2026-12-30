@@ -166,6 +166,24 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     licence: 'CC BY 2.0',
     url: 'https://commons.wikimedia.org/wiki/File:2019_-_Centre_Stage_-_Day_2_VJR21625_(49024215596).jpg',
   },
+  {
+    candidatId: 'erwan-rohou',
+    auteur: 'Erwan Rohou',
+    licence: 'CC0',
+    url: 'https://commons.wikimedia.org/wiki/File:Erwan-rohou-2026.jpg',
+  },
+  {
+    candidatId: 'david-saforcada',
+    auteur: 'Jojohann',
+    licence: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:David_Saforcada.jpg',
+  },
+  {
+    candidatId: 'jean-lassalle',
+    auteur: 'Antoine Lamielle',
+    licence: 'CC BY-SA 4.0',
+    url: 'https://commons.wikimedia.org/wiki/File:Jean_Lassalle_05_(cropped).jpg',
+  },
 ];
 
 export interface FontCredit {

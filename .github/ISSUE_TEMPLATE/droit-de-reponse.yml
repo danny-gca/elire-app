@@ -14,8 +14,8 @@ body:
     id: reference
     attributes:
       label: Référence
-      description: Numéro affiché dans l'app (P-531, L-28), s'il y en a un.
-      placeholder: P-531
+      description: Numéro affiché dans l'app (P-1531, L-28), s'il y en a un.
+      placeholder: P-1531
   - type: textarea
     id: demande
     attributes:

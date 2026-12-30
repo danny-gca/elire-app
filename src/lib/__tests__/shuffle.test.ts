@@ -30,11 +30,14 @@ describe('balancedOrder', () => {
       }
     }
   });
-  it('donne 2 propositions à chaque candidat dans les premiers tours', () => {
-    const byId = new Map(propositions.map((p) => [p.id, p]));
-    const candidats = new Set(propositions.map((p) => p.candidatId));
+  it('donne 2 propositions à chaque candidat qui en a au moins 2 dans les premiers tours', () => {
+    const total = new Map<string, number>();
+    propositions.forEach((p) => total.set(p.candidatId, (total.get(p.candidatId) ?? 0) + 1));
+    const eligibles = propositions.filter((p) => total.get(p.candidatId)! >= 2);
+    const byId = new Map(eligibles.map((p) => [p.id, p]));
+    const candidats = new Set(eligibles.map((p) => p.candidatId));
     for (let run = 0; run < 100; run++) {
-      const first = balancedOrder(propositions).slice(0, 2 * candidats.size);
+      const first = balancedOrder(eligibles).slice(0, 2 * candidats.size);
       const counts = new Map<string, number>();
       first.forEach((id) => counts.set(byId.get(id)!.candidatId, (counts.get(byId.get(id)!.candidatId) ?? 0) + 1));
       expect([...counts.values()].every((n) => n === 2)).toBe(true);

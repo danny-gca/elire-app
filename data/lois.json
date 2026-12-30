@@ -51,11 +51,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 40 pour, 0 contre, 3 abstentions.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8431",
-        "groupe": "DR",
-        "groupeNom": "Droite Républicaine"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 21 juillet 2026.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2025/scr2025-337.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -95,10 +93,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "a34957d8",
-      "note": "2026-11-11 reformulée : Enjeu : « loi de 2023 » absente des sources ; exceptions exactes du texte adopté (encyclopédies, sites éducatifs ou scientifiques, logiciels libres). // 2026-11-11 corrigée : Contre -> abstention : le groupe RN a voté 0 pour, 2 contre, 14 abstention(s) (scrutin n° 8431) ; l'explication donnait déjà ce décompte. // 2026-11-11 corrigée : Contre -> pour : le groupe ECOS a voté 19 pour, 7 contre, 7 abstention(s) (scrutin n° 8431) ; l'explication donnait déjà ce décompte."
+      "empreinte": "b618326d",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Enjeu : « loi de 2023 » absente des sources ; exceptions exactes du texte adopté (encyclopédies, sites éducatifs ou scientifiques, logiciels libres). // 2026-11-11 corrigée : Contre -> abstention : le groupe RN a voté 0 pour, 2 contre, 14 abstention(s) (scrutin n° 8431) ; l'explication donnait déjà ce décompte. // 2026-11-11 corrigée : Contre -> pour : le groupe ECOS a voté 19 pour, 7 contre, 7 abstention(s) (scrutin n° 8431) ; l'explication donnait déjà ce décompte."
     }
   },
   {
@@ -780,13 +778,21 @@
         "typeVote": "individuel",
         "explication": "A voté pour.",
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1473"
+      },
+      "delphine-batho": {
+        "position": "abstention",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 4 contre, 25 abstentions.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/1473",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "81da1537",
-      "note": "2026-11-11 reformulée : Question et enjeu : « quartiers » de prison de haute sécurité (texte adopté)."
+      "empreinte": "1a238b27",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Question et enjeu : « quartiers » de prison de haute sécurité (texte adopté)."
     }
   },
   {
@@ -1160,13 +1166,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/289",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 16 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/289",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "4f6f9b8e",
-      "note": "2026-11-11 reformulée : Titre officiel du scrutin n° 289 (sans marque ni nom propre)."
+      "empreinte": "96608cf6",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Titre officiel du scrutin n° 289 (sans marque ni nom propre)."
     }
   },
   {
@@ -1325,11 +1339,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 53 pour, 0 contre, 1 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3725",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le même texte au Sénat, le 2 avril 2024.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-168.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -1360,13 +1372,21 @@
         "typeVote": "individuel",
         "explication": "A voté pour.",
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3725"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 18 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3725",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "4f3fad50",
-      "note": "2026-11-11 reformulée : Enjeu : gel issu de la révision de 2007 (rapport n° 2611), natifs ajoutés ; résumé : « suspendu » non sourcé, remplacé par l'étape du Congrès ou du référendum."
+      "empreinte": "e50dde31",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Enjeu : gel issu de la révision de 2007 (rapport n° 2611), natifs ajoutés ; résumé : « suspendu » non sourcé, remplacé par l'étape du Congrès ou du référendum."
     }
   },
   {
@@ -1436,13 +1456,21 @@
         "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "PPE",
         "groupeNom": "Parti populaire européen (Démocrates-Chrétiens)"
+      },
+      "eric-zemmour": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "L'eurodéputé de son parti (groupe des Conservateurs et réformistes européens) a voté contre la gestion de l'asile, les situations de crise et le retour à la frontière, et pour le filtrage.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
+        "groupe": "ECR",
+        "groupeNom": "Conservateurs et réformistes européens"
       }
     },
     "validation": {
       "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "d137143e",
-      "note": "2026-12-30 corrigée : vote nominal du 10/04/2024 (PDF du Parlement européen), source des 7 votes .html -> .pdf ; vote LFI : abstention retirée (les abstentionnistes n'étaient pas LFI) // 2026-11-10 confirmée : Vote nominal du 10/04/2024 par délégation, 4 textes principaux : Renaissance et Horizons pour, RN, LFI et EELV contre. // 2026-11-10 corrigée : Pour -> contre (règle 11 : délégation du parti) : les 7 élus LR contre la gestion de l'asile et les crises, abstention sur le retour, pour le filtrage. // 2026-11-10 reformulée : Question, enjeu et résumé selon le communiqué : participation obligatoire mais au choix (relocalisation, contribution, soutien), dix textes, contrôles obligatoires."
+      "empreinte": "12590187",
+      "note": "2026-12-30 vote de Nicolas Bay, seul eurodéputé Reconquête, ajouté pour Éric Zemmour ; lu sur HowTheyVote, PDF du Parlement européen refusé (403) // 2026-12-30 corrigée : vote nominal du 10/04/2024 (PDF du Parlement européen), source des 7 votes .html -> .pdf ; vote LFI : abstention retirée (les abstentionnistes n'étaient pas LFI) // 2026-11-10 confirmée : Vote nominal du 10/04/2024 par délégation, 4 textes principaux : Renaissance et Horizons pour, RN, LFI et EELV contre. // 2026-11-10 corrigée : Pour -> contre (règle 11 : délégation du parti) : les 7 élus LR contre la gestion de l'asile et les crises, abstention sur le retour, pour le filtrage. // 2026-11-10 reformulée : Question, enjeu et résumé selon le communiqué : participation obligatoire mais au choix (relocalisation, contribution, soutien), dix textes, contrôles obligatoires."
     }
   },
   {
@@ -1499,11 +1527,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 12 pour, 0 contre, 1 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3668",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 2 avril 2024.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-169.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -1528,13 +1554,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3668",
         "groupe": "SOC-A",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 5 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3668",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "87149c71",
-      "note": "2026-11-11 reformulée : Titre officiel du scrutin n° 3668 (texte de la commission mixte paritaire)."
+      "empreinte": "e0131030",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Titre officiel du scrutin n° 3668 (texte de la commission mixte paritaire)."
     }
   },
   {
@@ -1614,13 +1648,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3643",
         "groupe": "SOC-A",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 20 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3643",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "63793b64",
-      "note": "2026-11-11 reformulée : Enjeu et résumé : tous les PFAS, textiles d'habillement en 2026 et tous les textiles en 2030, redevance sur les rejets."
+      "empreinte": "e1b4c4a3",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Enjeu et résumé : tous les PFAS, textiles d'habillement en 2026 et tous les textiles en 2030, redevance sur les rejets."
     }
   },
   {
@@ -1700,13 +1742,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3508",
         "groupe": "SOC-A",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 3 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3508",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "a198fa55",
-      "note": "2026-11-11 reformulée : Titre, question, résumé : pénalité (5 euros en 2025, 10 en 2030) et non taxe ; marques citées retirées (absentes du texte)."
+      "empreinte": "2db55e27",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Titre, question, résumé : pénalité (5 euros en 2025, 10 en 2030) et non taxe ; marques citées retirées (absentes du texte)."
     }
   },
   {
@@ -1776,13 +1826,21 @@
         "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
         "groupe": "RENEW",
         "groupeNom": "Renew Europe"
+      },
+      "eric-zemmour": {
+        "position": "abstention",
+        "typeVote": "groupe_parti",
+        "explication": "L'eurodéputé de son parti (groupe des Conservateurs et réformistes européens) s'est abstenu.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
+        "groupe": "ECR",
+        "groupeNom": "Conservateurs et réformistes européens"
       }
     },
     "validation": {
       "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "91257746",
-      "note": "2026-12-30 corrigée : vote nominal du 13/03/2024 (PDF du Parlement européen), source des votes .html -> .pdf ; EELV 7-2 -> 8-2 ; votes LFI (contre), LR (pour) et Horizons (pour) ajoutés // 2026-11-10 confirmée : Vote nominal du 13/03/2024 par délégation : Renaissance 10-0, EELV 7-2, RN 17-0, pour. // 2026-11-10 reformulée : Votes sourcés par le communiqué (aucun vote par groupe) : source remplacée par le vote nominal. Enjeu et résumé : collecte non ciblée de visages interdite, identification biométrique par la police interdite sauf exceptions."
+      "empreinte": "fcbe0f2c",
+      "note": "2026-12-30 vote de Nicolas Bay, seul eurodéputé Reconquête, ajouté pour Éric Zemmour ; lu sur HowTheyVote, PDF du Parlement européen refusé (403) // 2026-12-30 corrigée : vote nominal du 13/03/2024 (PDF du Parlement européen), source des votes .html -> .pdf ; EELV 7-2 -> 8-2 ; votes LFI (contre), LR (pour) et Horizons (pour) ajoutés // 2026-11-10 confirmée : Vote nominal du 13/03/2024 par délégation : Renaissance 10-0, EELV 7-2, RN 17-0, pour. // 2026-11-10 reformulée : Votes sourcés par le communiqué (aucun vote par groupe) : source remplacée par le vote nominal. Enjeu et résumé : collecte non ciblée de visages interdite, identification biométrique par la police interdite sauf exceptions."
     }
   },
   {
@@ -1841,11 +1899,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 49 pour, 0 contre, 11 abstentions.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3461",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour la déclaration du Gouvernement au Sénat, le 13 mars 2024.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-155.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -1885,10 +1941,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "36dd7a70",
-      "note": "2026-11-11 reformulée : Question, enjeu, résumé : « jusqu'à » 3 milliards de soutien supplémentaire, artillerie et défense aérienne (texte de l'accord, elysee.fr)."
+      "empreinte": "11d50ba5",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Question, enjeu, résumé : « jusqu'à » 3 milliards de soutien supplémentaire, artillerie et défense aérienne (texte de l'accord, elysee.fr)."
     }
   },
   {
@@ -2037,11 +2093,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 62 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3213",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 19 décembre 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-109.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2075,10 +2129,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "69540cb8",
-      "note": "2026-11-11 reformulée : Question réduite à une idée : « Faut-il durcir les règles d'entrée et de séjour des étrangers en France ? » (le reste dans l'enjeu). // 2026-11-11 reformulée : Enjeu : aides au logement après 3 mois de travail (non 30) ; résumé : 35 « articles ou parties d'articles » censurés sur 86."
+      "empreinte": "1904bee7",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Question réduite à une idée : « Faut-il durcir les règles d'entrée et de séjour des étrangers en France ? » (le reste dans l'enjeu). // 2026-11-11 reformulée : Enjeu : aides au logement après 3 mois de travail (non 30) ; résumé : 35 « articles ou parties d'articles » censurés sur 86."
     }
   },
   {
@@ -2129,11 +2183,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 13 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3206",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 18 décembre 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-106.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2167,10 +2219,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "e2688bfa",
-      "note": "2026-11-11 reformulée : Question réduite à une idée : « Pour lutter contre les déserts médicaux, faut-il limiter l'intérim des soignants en début de carrière ? » (le reste dans l'enjeu). // 2026-11-11 reformulée : Titre officiel ; intérim limité selon une durée minimale d'exercice, non « à la sortie d'école » ; qualificatif « strict » retiré."
+      "empreinte": "5f1ab177",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Question réduite à une idée : « Pour lutter contre les déserts médicaux, faut-il limiter l'intérim des soignants en début de carrière ? » (le reste dans l'enjeu). // 2026-11-11 reformulée : Titre officiel ; intérim limité selon une durée minimale d'exercice, non « à la sortie d'école » ; qualificatif « strict » retiré."
     }
   },
   {
@@ -2227,11 +2279,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 36 pour, 0 contre, 1 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2965",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 9 novembre 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-29.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2265,10 +2315,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "7e6f8f83",
-      "note": "2026-11-11 reformulée : Enjeu et résumé : inscription automatique des demandeurs du RSA et de leur conjoint ; 15 heures minimum, réductibles."
+      "empreinte": "1c23ff68",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Enjeu et résumé : inscription automatique des demandeurs du RSA et de leur conjoint ; 15 heures minimum, réductibles."
     }
   },
   {
@@ -2321,11 +2371,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 19 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2256",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 13 juillet 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2022/scr2022-331.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2350,13 +2398,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2256",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés (membre de l’intergroupe NUPES)"
+      },
+      "delphine-batho": {
+        "position": "abstention",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 0 contre, 4 abstentions.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/2256",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "e42ea9e0",
-      "note": "2026-11-11 reformulée : Résumé : qualificatif « historique » retiré."
+      "empreinte": "c549cede",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Résumé : qualificatif « historique » retiré."
     }
   },
   {
@@ -2415,11 +2471,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 59 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1533",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour le texte de la commission mixte paritaire au Sénat, le 9 mai 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2022/scr2022-281.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2453,10 +2507,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "fa4ef32e",
-      "note": "2026-11-11 reformulée : Titre, question, enjeu, résumé : « 6 EPR2 » absent de la loi ; elle vise les réacteurs près des sites existants et supprime l'objectif de 50 % et le plafond de 63,2 gigawatts."
+      "empreinte": "772c5b64",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Titre, question, enjeu, résumé : « 6 EPR2 » absent de la loi ; elle vise les réacteurs près des sites existants et supprime l'objectif de 50 % et le plafond de 63,2 gigawatts."
     }
   },
   {
@@ -2515,11 +2569,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 58 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1361",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour lors de l'adoption définitive au Sénat, le 14 juin 2023.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2022/scr2022-303.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -2553,10 +2605,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "9bbe177e",
-      "note": "2026-11-11 reformulée : Question réduite à une idée : « Faut-il tripler les peines encourues pour le squat d'un logement ? » (le reste dans l'enjeu). // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "a95bdbc7",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 reformulée : Question réduite à une idée : « Faut-il tripler les peines encourues pour le squat d'un logement ? » (le reste dans l'enjeu). // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -2636,13 +2688,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1274",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés (membre de l’intergroupe NUPES)"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 3 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/1274",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "00c2eb87",
-      "note": "2026-11-11 reformulée : Question, enjeu, résumé : article 7 seul, jusqu'au 31/12/2024, événements prédéterminés, sans reconnaissance faciale ; exemples non présents dans le texte retirés."
+      "empreinte": "24b81e3e",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Question, enjeu, résumé : article 7 seul, jusqu'au 31/12/2024, événements prédéterminés, sans reconnaissance faciale ; exemples non présents dans le texte retirés."
     }
   },
   {
@@ -2810,13 +2870,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/931",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés (membre de l’intergroupe NUPES)"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 10 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/16/scrutins/931",
+        "groupe": "ECOLO",
+        "groupeNom": "Écologiste - NUPES"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "c5d4c387",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "05caa710",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -3289,11 +3357,9 @@
       },
       "bruno-retailleau": {
         "position": "contre",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 1 pour, 96 contre, 5 abstentions.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/15/scrutins/2059",
-        "groupe": "LR",
-        "groupeNom": "Les Républicains"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté contre l'article autorisant la ratification au Sénat, le 21 mars 2024.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2023/scr2023-159.html"
       },
       "delphine-batho": {
         "position": "contre",
@@ -3309,10 +3375,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "e8aa1783",
-      "note": "2026-11-11 corrigée : Statut adoptee -> en_cours et résumé : le 21/03/2024 le Sénat a supprimé l'article 1er (ratification du CETA) et adopté l'article 2 (partenariat stratégique), T.A. n° 95 ; pas de suite à l'Assemblée. // 2026-11-11 reformulée : Titre officiel : inclut l'accord de partenariat stratégique (première lecture)."
+      "empreinte": "10bb34e5",
+      "note": "2026-12-30 corrigée : vote de Bruno Retailleau, position du groupe -> vote personnel, lu sur la page du scrutin du Sénat (senat.fr) // 2026-11-11 corrigée : Statut adoptee -> en_cours et résumé : le 21/03/2024 le Sénat a supprimé l'article 1er (ratification du CETA) et adopté l'article 2 (partenariat stratégique), T.A. n° 95 ; pas de suite à l'Assemblée. // 2026-11-11 reformulée : Titre officiel : inclut l'accord de partenariat stratégique (première lecture)."
     }
   },
   {
@@ -3614,13 +3680,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3264",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 20 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3264",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "9318a2e8",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "8fd055e4",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -3677,11 +3751,9 @@
       },
       "bruno-retailleau": {
         "position": "contre",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 0 pour, 2 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7380",
-        "groupe": "DR",
-        "groupeNom": "Droite Républicaine"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté contre au Sénat en deuxième lecture, le 10 décembre 2026.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2026/scr2026-254.html"
       },
       "edouard-philippe": {
         "position": "contre",
@@ -3706,13 +3778,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7380",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 20 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7380",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
       "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "ff541d16",
-      "note": "2026-12-30 corrigée : senat.fr (tas26-042), résumé complété : nouveau rejet du Sénat le 10/12/2026, troisième lecture à venir // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "bf76f1b2",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-12-30 corrigée : senat.fr (tas26-042), résumé complété : nouveau rejet du Sénat le 10/12/2026, troisième lecture à venir // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -3790,13 +3870,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2873",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe sur la motion de rejet : 22 pour, 0 contre, donc contre la réforme.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2873",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "af95e968",
-      "note": "2026-11-11 corrigée : Statut rejetee -> en_cours : le Sénat a réadopté le texte en 2e lecture le 11/07/2025 (T.A. n° 175), 2e lecture à l'Assemblée non tenue (dossier législatif) ; résumé complété. // 2026-11-11 reformulée : Titre : le scrutin porte sur la motion de rejet préalable."
+      "empreinte": "b7fc1c3c",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 corrigée : Statut rejetee -> en_cours : le Sénat a réadopté le texte en 2e lecture le 11/07/2025 (T.A. n° 175), 2e lecture à l'Assemblée non tenue (dossier législatif) ; résumé complété. // 2026-11-11 reformulée : Titre : le scrutin porte sur la motion de rejet préalable."
     }
   },
   {
@@ -3849,11 +3937,9 @@
       },
       "bruno-retailleau": {
         "position": "pour",
-        "typeVote": "groupe_parti",
-        "explication": "Position majoritaire du groupe : 48 pour, 0 contre, 0 abstention.",
-        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
-        "groupe": "DR",
-        "groupeNom": "Droite Républicaine"
+        "typeVote": "individuel",
+        "explication": "Sénateur, a voté pour lors de l'adoption définitive au Sénat, le 20 novembre 2026.",
+        "sourceUrl": "https://www.senat.fr/scrutin-public/2026/scr2026-145.html"
       },
       "edouard-philippe": {
         "position": "pour",
@@ -3878,13 +3964,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 29 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
       "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "8584c32b",
-      "note": "2026-12-30 corrigée : dossier de l'Assemblée, scrutin n° 145 du Sénat et décision n° 2026-916 DC, statut en_cours -> adoptee ; résumé complété (Sénat le 20/11/2026, promulgation le 23/12/2026) // 2026-11-11 reformulée : Enjeu : le tir contre un « périple meurtrier » existait déjà ; le texte retire l'exigence d'uniforme (amendement n° 39)."
+      "empreinte": "b15a6e5a",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-12-30 corrigée : dossier de l'Assemblée, scrutin n° 145 du Sénat et décision n° 2026-916 DC, statut en_cours -> adoptee ; résumé complété (Sénat le 20/11/2026, promulgation le 23/12/2026) // 2026-11-11 reformulée : Enjeu : le tir contre un « périple meurtrier » existait déjà ; le texte retire l'exigence d'uniforme (amendement n° 39)."
     }
   },
   {
@@ -3964,13 +4058,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9334",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 24 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9334",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "602266ce",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "a4236349",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -4050,13 +4152,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9123",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe sur l'amendement de suppression : 0 pour, 16 contre, 0 abstention, donc pour la surtaxe.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9123",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "d070aaf8",
-      "note": "2026-11-11 reformulée : Enjeu complété : rétablissement de la contribution des grandes entreprises de transport maritime (exposé de l'article 15)."
+      "empreinte": "075ae408",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 reformulée : Enjeu complété : rétablissement de la contribution des grandes entreprises de transport maritime (exposé de l'article 15)."
     }
   },
   {
@@ -4136,13 +4246,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8738",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe sur l'amendement de suppression : 6 pour, 0 contre, 0 abstention, donc contre la baisse du plafond.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8738",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "9f434ad7",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "0928a0af",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -4222,13 +4340,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8725",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 10 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8725",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
       "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "4863408f",
-      "note": "2026-12-30 corrigée : dossier du Sénat et texte adopté n° 413, statut en_cours -> adoptee ; résumé complété (adoption définitive le 18/12/2026 par l'article 49.3, 30,8 milliards d'euros, saisine du Conseil constitutionnel le 21/12/2026) // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "6d81cca0",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-12-30 corrigée : dossier du Sénat et texte adopté n° 413, statut en_cours -> adoptee ; résumé complété (adoption définitive le 18/12/2026 par l'article 49.3, 30,8 milliards d'euros, saisine du Conseil constitutionnel le 21/12/2026) // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -4410,13 +4536,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9203",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 34 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/9203",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "18f20dd4",
-      "note": "2026-11-11 ajoutée : texte adopté TA 360 (corps B, stagiaires au 1/9/2026, CDI sinon, temps de travail L. 611-1), exposé des motifs PPL 3171 (24 h payées comme un temps plein), Sénat ppl26-127 ; votes recoupés (check-votes)"
+      "empreinte": "a6aebd0b",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 ajoutée : texte adopté TA 360 (corps B, stagiaires au 1/9/2026, CDI sinon, temps de travail L. 611-1), exposé des motifs PPL 3171 (24 h payées comme un temps plein), Sénat ppl26-127 ; votes recoupés (check-votes)"
     }
   },
   {
@@ -4494,13 +4628,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4723",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 23 pour, 0 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/4723",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "59bf00b5",
-      "note": "2026-11-11 ajoutée : texte adopté TA 195 (recours suspensif, accueil maintenu, scolarisation, examens interdits, art. 2 supprimé), Sénat ppl25-216 sans examen ; votes recoupés (check-votes)"
+      "empreinte": "8d54b4e4",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 ajoutée : texte adopté TA 195 (recours suspensif, accueil maintenu, scolarisation, examens interdits, art. 2 supprimé), Sénat ppl25-216 sans examen ; votes recoupés (check-votes)"
     }
   },
   {
@@ -4584,13 +4726,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3260",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 32 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3260",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "737aed4d",
-      "note": "2026-11-11 ajoutée : résolution TA 177 (« Appelle les autorités en ayant la compétence à dénoncer »), rapport AN n° 1963 (10 ans après 1 an de mariage contre 3, regroupement 12 mois contre 18), réponse JO Sénat 03/09/2026 (révision engagée) ; votes recoupés (check-votes)"
+      "empreinte": "4bd2c3de",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 ajoutée : résolution TA 177 (« Appelle les autorités en ayant la compétence à dénoncer »), rapport AN n° 1963 (10 ans après 1 an de mariage contre 3, regroupement 12 mois contre 18), réponse JO Sénat 03/09/2026 (révision engagée) ; votes recoupés (check-votes)"
     }
   },
   {
@@ -4668,13 +4818,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8611",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 27 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8611",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "aee9a6ee",
-      "note": "2026-11-11 ajoutée : PPR 3119 (révision du code frontières, vérifications des seuls ressortissants de pays tiers, sans sortie de Schengen), liste Commission des notifications (France n° 50 en 2015, n° 510 jusqu'au 30/04/2027) ; votes recoupés (check-votes)"
+      "empreinte": "716601be",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 ajoutée : PPR 3119 (révision du code frontières, vérifications des seuls ressortissants de pays tiers, sans sortie de Schengen), liste Commission des notifications (France n° 50 en 2015, n° 510 jusqu'au 30/04/2027) ; votes recoupés (check-votes)"
     }
   },
   {
@@ -4752,13 +4910,21 @@
         "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8610",
         "groupe": "SOC",
         "groupeNom": "Socialistes et apparentés"
+      },
+      "delphine-batho": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Position majoritaire du groupe : 0 pour, 26 contre, 0 abstention.",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8610",
+        "groupe": "ECOS",
+        "groupeNom": "Écologiste et Social"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "2f2a7747",
-      "note": "2026-11-11 ajoutée : PPR 3115 (priorité facultative aux offres exécutées en France), note EPRS 796984 (proposition du 09/09/2026, préférence européenne) ; votes recoupés (check-votes)"
+      "empreinte": "13f469c5",
+      "note": "2026-12-30 vote de groupe de Delphine Batho ajouté (même groupe que Marine Tondelier, retirée ; règle 11), votes personnels de Bruno Retailleau au Sénat pour les textes sur la légitime défense et ArcelorMittal ; décomptes recoupés avec Datan et le Sénat, site de l'Assemblée indisponible ce jour // 2026-11-11 ajoutée : PPR 3115 (priorité facultative aux offres exécutées en France), note EPRS 796984 (proposition du 09/09/2026, préférence européenne) ; votes recoupés (check-votes)"
     }
   }
 ]

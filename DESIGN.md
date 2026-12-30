@@ -304,7 +304,7 @@ Rejets confirmés : l'air de site gouvernemental, l'appli gadget ou gamifiée, l
 - Papier blanc froid, jamais crème ; encre, graphite, filets.
 - Surligneur du lecteur (jaune, rose, vert ou bleu, à son choix) réservé à ses marques.
 - Valeur de vote écrite en toutes lettres, avec son signe, dans sa couleur d'échelle.
-- Numéros stables (P-531, L-28) en chiffres tabulaires partout.
+- Numéros stables (P-1531, L-28) en chiffres tabulaires partout.
 - Literata pour les titres, Atkinson Hyperlegible Next pour lire, Caveat pour l'écriture du lecteur ; deux tailles de lecture (17 et 13).
 - Classement en fiches identiques collées au ruban sur une page quadrillée Seyès ; seul l'anneau du portrait prend la couleur du parti, jamais le score.
 
@@ -381,7 +381,9 @@ Une colonne centrée de 720px max avec 16px de marge latérale, sur fond papier.
 
 L'en-tête d'écran aligne le grand titre à gauche et un accessoire à droite, suivi d'une piste de progression de 2px (filet, remplissage encre). Exception, Voter : pas de grand titre (l'onglet le dit), une barre compacte fixe en haut, le palier en 13 à gauche (« Classement dans 4 votes », puis « Bilan dans 7 votes »), les candidats classés à droite (« 9 / 25 classés », le nombre en semi-gras encre), la piste de 2px dessous ; plus de sélecteur de surligneur ici, il est dans les Réglages, puis « A voté ! » tant qu'on peut corriger ; les boutons de vote dans un bandeau fixe en bas ; entre les deux, la feuille centrée dans l'espace libre (une question longue défile).
 
-Seule la feuille de proposition de Voter porte une marge : une colonne de 48px séparée du corps par un filet graphite de 1px, avec le numéro (P-024), le pictogramme de thématique et le libellé vertical de la thématique. Toutes les autres cartes (Lois, Explorer, récapitulatif, fiche candidat) n'ont pas de colonne de marge : le numéro, le statut et la thématique tiennent sur une ligne meta graphite sous le titre, séparés par « · ».
+Seule la feuille de proposition de Voter porte une marge : une colonne de 48px séparée du corps par un filet graphite de 1px, avec le numéro (P-1024, toujours sur une ligne), le pictogramme de thématique et le libellé vertical de la thématique. Toutes les autres cartes (Lois, Explorer, récapitulatif, fiche candidat) n'ont pas de colonne de marge : le numéro, le statut et la thématique tiennent sur une ligne meta graphite sous le titre, séparés par « · ».
+
+Le Cahier s'ouvre sur la carte du décompte : carte blanche à filet, pictogramme calendrier, « Premier tour dans 102 jours » et la date en graphite dessous, chevron à droite. Ni rouge ni compte à rebours animé : c'est un repère, pas une urgence. Elle ouvre « Préparer mon vote », page de texte dont les liens officiels sont en groupes de lignes. Le décompte n'apparaît pas dans Voter.
 
 Les listes de propositions sont des groupes de lignes blanches à filets hairline, arrondis à 14px en haut et en bas du groupe. Le Classement range ses panneaux en 3 colonnes sous 560px de largeur utile, 4 au-delà, avec 8px d'écart.
 

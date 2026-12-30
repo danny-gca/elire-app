@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Colors, Radius, Spacing, Type } from '@/constants/theme';
 import { useVotesStore } from '@/store/votes-store';
 
-// Mis de côté, branché nulle part : à afficher dans Voter seulement si une migration efface des votes existants.
+// En tête de Voter, seulement si une migration a effacé des votes ; « Compris » ou le premier vote le ferme pour de bon.
 export function QuestionsChangedNote() {
   const questionsChanged = useVotesStore((s) => s.questionsChanged);
   const dismissQuestionsChanged = useVotesStore((s) => s.dismissQuestionsChanged);
@@ -13,7 +13,7 @@ export function QuestionsChangedNote() {
   }
   return (
     <View style={styles.notice} accessibilityLiveRegion="polite">
-      <Text style={[Type.body, styles.ink]}>Les questions ont changé : vos votes repartent de zéro.</Text>
+      <Text style={[Type.body, styles.ink]}>Les propositions ont changé, vos votes ont été réinitialisés.</Text>
       <Button label="Compris" onPress={dismissQuestionsChanged} />
     </View>
   );

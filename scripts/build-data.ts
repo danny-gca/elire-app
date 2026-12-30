@@ -163,13 +163,13 @@ function hash(text: string): number {
   return h >>> 0;
 }
 
-// Numéro de proposition stable et non séquentiel (100-999) : ne trahit pas l'auteur en vote à l'aveugle.
+// Numéro de proposition stable et non séquentiel, à 4 chiffres (3 chiffres : numéros d'avant le 2026-12-30) : ne trahit pas l'auteur en vote à l'aveugle.
 function propositionNumber(refs: Refs, id: string): number {
   if (refs.propositions[id] === undefined) {
     const used = new Set(Object.values(refs.propositions));
-    let n = (hash(id) % 900) + 100;
+    let n = (hash(id) % 9000) + 1000;
     while (used.has(n)) {
-      n = n === 999 ? 100 : n + 1;
+      n = n === 9999 ? 1000 : n + 1;
     }
     refs.propositions[id] = n;
   }

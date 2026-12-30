@@ -55,6 +55,7 @@ export default function RootLayout() {
         <Stack.Screen name="theme/[id]" />
         <Stack.Screen name="credits" />
         <Stack.Screen name="reglages" />
+        <Stack.Screen name="preparer-mon-vote" />
         <Stack.Screen name="mentions-legales" />
         <Stack.Screen name="corrections" />
         <Stack.Screen

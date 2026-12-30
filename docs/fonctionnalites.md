@@ -108,7 +108,7 @@ Lancer tout ce qui est automatique : `npm run check` (données, types, lint, tes
 | BIL-2 | Après « 10 questions de plus », le bilan ne revient qu'à la dizaine suivante | `M:bilan` (passé) ; `PA:votes` |
 | BIL-3 | Grande fête, son palier, vibration | Manuel |
 | FIN-1 | Tout voté : 3 grandes fêtes (une en mode réduit), texte, « Partager mon classement », récapitulatif touchable | `PW:fin` (226 votes préremplis, le dernier voté : texte, « Partager mon classement », « Voir le classement », 227 lignes) ; `U:votes-store`, `U:progress` ; fêtes : Manuel ; Android : Manuel |
-| FIN-2 | Message unique après la migration v4 | `U:votes-store` |
+| FIN-2 | Message « Les propositions ont changé, vos votes ont été réinitialisés. » : seulement si des votes ont été effacés ; disparaît au premier vote ou avec « Compris » | `U:votes-store` |
 
 ## Cahier et fiche candidat
 
@@ -123,6 +123,8 @@ Lancer tout ce qui est automatique : `npm run check` (données, types, lint, tes
 | CAH-7 | « Accord avec vos votes » et « Le calcul » posé comme une addition | `M:cahier` (accord) ; calcul : Manuel |
 | CAH-8 | Programme 2027 et votes au Parlement (« comme vous », « Vote personnel » ou « de son groupe ») | `M:cahier` (« Son programme ») ; `U:scoring` |
 | CAH-9 | `/cahier?partager=1` ouvre le partage une fois ; anciens liens `/results` valides | Manuel **(à faire)** |
+| CAH-10 | Décompte en tête du Cahier : « Premier tour dans N jours », puis second tour, puis plus rien ; ouvre « Préparer mon vote » | `U:scrutin` (dates et textes) ; carte : Manuel |
+| CAH-11 | « Préparer mon vote » : dates, inscription, procuration, jour du vote ; liens officiels de l'État seulement | Manuel **(à faire)** |
 
 ## Partage
 
@@ -159,7 +161,7 @@ Lancer tout ce qui est automatique : `npm run check` (données, types, lint, tes
 | REG-3 | « Sons et vibrations », activé par défaut, gardé après effacement | `M:reglages` (bascule) |
 | REG-4 | Effacer en deux appuis (« Réinitialiser mes votes », « Confirmer : effacer N votes ») ; astuces vues gardées | `M:reglages`, `PA` (chaque passage) |
 | REG-5 | « Revoir les astuces » | `M:reglages` |
-| REG-6 | Pied de page : Méthode et corrections, Mentions légales, Crédits, Revoir la présentation, Signaler une erreur | `M:reglages` (les trois pages) ; Signaler : Manuel |
+| REG-6 | Pied de page : Préparer mon vote, Méthode et corrections, Mentions légales, Crédits, Revoir la présentation, Signaler une erreur | `M:reglages` (les trois pages) ; Signaler : Manuel |
 | REG-7 | Crédits : portraits dans un ordre tiré à chaque ouverture (neutralité) | `U:shuffle` (`fisherYates`) ; ordre à l'écran : Manuel |
 
 ## Astuces, global, plateformes
