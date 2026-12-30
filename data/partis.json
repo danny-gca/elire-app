@@ -404,11 +404,12 @@
       "election": "européennes 2024",
       "sourceUrl": "https://www.val-de-marne.gouv.fr/contenu/telechargement/24497/189390/file/Europ%C3%A9ennes%202024%20-%20R%C3%A9sultats%20-%20Communes_2024-06-11_11h32.pdf"
     },
+    "siteWeb": "https://france-libre.fr",
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "b354804e",
-      "note": "2026-11-11 corrigée : Nuance LDIV, européennes 2024 (liste n° 30)."
+      "empreinte": "ac0d49f8",
+      "note": "2026-12-30 corrigée : france-libre.fr, site web du mouvement ajouté // 2026-11-11 corrigée : Nuance LDIV, européennes 2024 (liste n° 30)."
     }
   },
   {
@@ -431,14 +432,14 @@
       "code": "DIV",
       "libelle": "Divers",
       "election": "législative partielle 2026 (Haute-Savoie, 3e circonscription)",
-      "sourceUrl": "https://www.haute-savoie.gouv.fr/contenu/telechargement/50362/318806/file/20260126+%C3%A9lections+l%C3%A9gislatives+tour+1+d%C3%A9finitifs.pdf"
+      "sourceUrl": "https://larochesurforon.fr/wp-content/uploads/2026/01/26012026-elections-legislatives.pdf"
     },
     "siteWeb": "https://solutiondemocratique.fr",
     "validation": {
-      "le": "2026-12-03",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "6d3524fe",
-      "note": "2026-12-03 confirmée : parti au sens de la loi du 11/03/1988, association de financement agréée le 13/05/2024 (mentions légales), n° 1505 des comptes 2024 publiés par la CNCCFP ; couleur du logo #00E0E9 ; nuance DIV de son candidat à la législative partielle de Haute-Savoie du 25/01/2026 (proclamation de la préfecture)."
+      "empreinte": "c28d1854",
+      "note": "2026-12-30 corrigée : lien 404 de la nuance remplacé par le communiqué de la préfecture du 26/01/2026 (nuance DIV), hébergé par La Roche-sur-Foron // 2026-12-03 confirmée : parti au sens de la loi du 11/03/1988, association de financement agréée le 13/05/2024 (mentions légales), n° 1505 des comptes 2024 publiés par la CNCCFP ; couleur du logo #00E0E9 ; nuance DIV de son candidat à la législative partielle de Haute-Savoie du 25/01/2026 (proclamation de la préfecture)."
     }
   },
   {

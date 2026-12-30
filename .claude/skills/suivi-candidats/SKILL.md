@@ -73,6 +73,6 @@ Toujours dire de quel chiffre on parle :
 
 - Entrée ou retrait : proposer à Danny et attendre sa réponse, sauf s'il l'a déjà demandé pour ce candidat (message, ou ligne « si oui : `retrait` » du todo). Une question (« X est-il toujours candidat ? ») n'est pas un accord pour écrire.
 - Entrée : suivre `collecter-donnees`.
-- Retrait : ajouter `retrait` ; sortir ses propositions de `data/enjeux.json` (une question commune garde au moins 2 candidats en lice) ; relire les votes de groupe des candidats restants (CONTRIBUTING, règle 11).
+- Retrait : ajouter `retrait` ; sortir ses propositions de `data/enjeux.json` (une question commune garde au moins 2 candidats en lice) et ses paires de `data/questions-distinctes.json` ; relire les votes de groupe des candidats restants (CONTRIBUTING, règle 11).
 - Puis `npm run build:data:strict`, `npm run typecheck`, `npm run lint`, `npm test` (pas `npm run check` : il échoue tant que `src/data/dataset.json` n'est pas commité), `npm run valider -- <id> --par claude --note "..."`, et `node .claude/skills/verifier-donnees/scripts/sync-docs.mjs --fix`.
 - Mettre `todo.md` à jour (`veille-todo`, étape 5). Rien n'est stagé ni commité.

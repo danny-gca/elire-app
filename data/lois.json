@@ -1387,7 +1387,7 @@
         "position": "pour",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour les quatre textes principaux.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "RENEW",
         "groupeNom": "Renew Europe"
       },
@@ -1395,7 +1395,7 @@
         "position": "pour",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour les quatre textes principaux.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "RENEW",
         "groupeNom": "Renew Europe"
       },
@@ -1403,21 +1403,21 @@
         "position": "contre",
         "typeVote": "individuel",
         "explication": "Député européen, a voté contre les principaux textes du pacte.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
       },
       "marine-le-pen": {
         "position": "contre",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Identité et démocratie) ont voté contre les quatre textes principaux.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "ID",
         "groupeNom": "Identité et démocratie"
       },
       "jean-luc-melenchon": {
         "position": "contre",
         "typeVote": "groupe_parti",
-        "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre les quatre textes principaux, une abstention sur le retour à la frontière.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre les quatre textes principaux.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "GUE/NGL",
         "groupeNom": "La Gauche au Parlement européen - GUE/NGL"
       },
@@ -1425,7 +1425,7 @@
         "position": "contre",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté contre les quatre textes principaux.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "Verts/ALE",
         "groupeNom": "Les Verts/Alliance libre européenne"
       },
@@ -1433,16 +1433,16 @@
         "position": "contre",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe PPE) ont voté contre la gestion de l'asile et les situations de crise, se sont abstenus sur le retour à la frontière et ont voté pour le filtrage.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf",
         "groupe": "PPE",
         "groupeNom": "Parti populaire européen (Démocrates-Chrétiens)"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "1b8a1486",
-      "note": "2026-11-10 confirmée : Vote nominal du 10/04/2024 par délégation, 4 textes principaux : Renaissance et Horizons pour, RN, LFI et EELV contre. // 2026-11-10 corrigée : Pour -> contre (règle 11 : délégation du parti) : les 7 élus LR contre la gestion de l'asile et les crises, abstention sur le retour, pour le filtrage. // 2026-11-10 reformulée : Question, enjeu et résumé selon le communiqué : participation obligatoire mais au choix (relocalisation, contribution, soutien), dix textes, contrôles obligatoires."
+      "empreinte": "d137143e",
+      "note": "2026-12-30 corrigée : vote nominal du 10/04/2024 (PDF du Parlement européen), source des 7 votes .html -> .pdf ; vote LFI : abstention retirée (les abstentionnistes n'étaient pas LFI) // 2026-11-10 confirmée : Vote nominal du 10/04/2024 par délégation, 4 textes principaux : Renaissance et Horizons pour, RN, LFI et EELV contre. // 2026-11-10 corrigée : Pour -> contre (règle 11 : délégation du parti) : les 7 élus LR contre la gestion de l'asile et les crises, abstention sur le retour, pour le filtrage. // 2026-11-10 reformulée : Question, enjeu et résumé selon le communiqué : participation obligatoire mais au choix (relocalisation, contribution, soutien), dix textes, contrôles obligatoires."
     }
   },
   {
@@ -1727,21 +1727,21 @@
         "position": "pour",
         "typeVote": "individuel",
         "explication": "Député européen, a voté pour.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html"
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
       },
       "gabriel-attal": {
         "position": "pour",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
         "groupe": "RENEW",
         "groupeNom": "Renew Europe"
       },
       "marine-tondelier": {
         "position": "pour",
         "typeVote": "groupe_parti",
-        "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté pour, à 7 contre 2.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html",
+        "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté pour, à 8 contre 2.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
         "groupe": "Verts/ALE",
         "groupeNom": "Les Verts/Alliance libre européenne"
       },
@@ -1749,16 +1749,40 @@
         "position": "pour",
         "typeVote": "groupe_parti",
         "explication": "Les eurodéputés de son parti (groupe Identité et démocratie) ont voté pour.",
-        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
         "groupe": "ID",
         "groupeNom": "Identité et démocratie"
+      },
+      "jean-luc-melenchon": {
+        "position": "contre",
+        "typeVote": "groupe_parti",
+        "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
+        "groupe": "GUE/NGL",
+        "groupeNom": "La Gauche au Parlement européen - GUE/NGL"
+      },
+      "bruno-retailleau": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "Les eurodéputés de son parti (groupe PPE) ont voté pour.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
+        "groupe": "PPE",
+        "groupeNom": "Parti populaire européen (Démocrates-Chrétiens)"
+      },
+      "edouard-philippe": {
+        "position": "pour",
+        "typeVote": "groupe_parti",
+        "explication": "L'eurodéputé de son parti (groupe Renew Europe) a voté pour.",
+        "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf",
+        "groupe": "RENEW",
+        "groupeNom": "Renew Europe"
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "f8ac282c",
-      "note": "2026-11-10 confirmée : Vote nominal du 13/03/2024 par délégation : Renaissance 10-0, EELV 7-2, RN 17-0, pour. // 2026-11-10 reformulée : Votes sourcés par le communiqué (aucun vote par groupe) : source remplacée par le vote nominal. Enjeu et résumé : collecte non ciblée de visages interdite, identification biométrique par la police interdite sauf exceptions."
+      "empreinte": "91257746",
+      "note": "2026-12-30 corrigée : vote nominal du 13/03/2024 (PDF du Parlement européen), source des votes .html -> .pdf ; EELV 7-2 -> 8-2 ; votes LFI (contre), LR (pour) et Horizons (pour) ajoutés // 2026-11-10 confirmée : Vote nominal du 13/03/2024 par délégation : Renaissance 10-0, EELV 7-2, RN 17-0, pour. // 2026-11-10 reformulée : Votes sourcés par le communiqué (aucun vote par groupe) : source remplacée par le vote nominal. Enjeu et résumé : collecte non ciblée de visages interdite, identification biométrique par la police interdite sauf exceptions."
     }
   },
   {
@@ -3607,7 +3631,7 @@
     "titre": "Proposition de loi visant à la nationalisation d'ArcelorMittal France afin de préserver la souveraineté industrielle de la France (deuxième lecture)",
     "question": "Faut-il que l'État rachète toutes les actions d'ArcelorMittal France pour garder une production d'acier en France ?",
     "enjeu": "L'État deviendrait propriétaire d'ArcelorMittal France, environ 15 400 salariés sur une quarantaine de sites dont les hauts-fourneaux de Dunkerque et Fos-sur-Mer ; une commission fixerait le prix.",
-    "resume": "Adoptée par 106 voix contre 49, en deuxième lecture après un rejet au Sénat.",
+    "resume": "Adoptée par 106 voix contre 49, en deuxième lecture après un rejet au Sénat. Le Sénat l'a de nouveau rejetée le 10 décembre 2026 ; le texte est revenu à l'Assemblée pour une troisième lecture, pas encore tenue.",
     "chambre": "assemblee_nationale",
     "dateVote": "2026-06-11",
     "statut": "en_cours",
@@ -3685,10 +3709,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "359c5019",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "ff541d16",
+      "note": "2026-12-30 corrigée : senat.fr (tas26-042), résumé complété : nouveau rejet du Sénat le 10/12/2026, troisième lecture à venir // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {
@@ -3783,10 +3807,10 @@
     "titre": "Proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre, dans l'exercice de leurs fonctions (première lecture)",
     "question": "Faut-il présumer qu'un policier ou un gendarme qui fait usage de son arme a agi dans le cadre autorisé ?",
     "enjeu": "Tir présumé absolument nécessaire et proportionné, sauf preuve contraire ; le tir pour empêcher un nouveau meurtre qui vient d'être tenté ou commis, déjà autorisé, n'exigerait plus l'uniforme ni un insigne visible.",
-    "resume": "Adoptée par 313 voix contre 199.",
+    "resume": "Adoptée par 313 voix contre 199 en première lecture, puis définitivement par le Sénat le 20 novembre 2026 (205 voix contre 110). Loi promulguée le 23 décembre 2026, après une décision du Conseil constitutionnel qui la valide sous deux réserves d'interprétation.",
     "chambre": "assemblee_nationale",
     "dateVote": "2026-07-07",
-    "statut": "en_cours",
+    "statut": "adoptee",
     "sourceOfficielleUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
     "votes": {
       "jean-luc-melenchon": {
@@ -3857,10 +3881,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "3d563078",
-      "note": "2026-11-11 reformulée : Enjeu : le tir contre un « périple meurtrier » existait déjà ; le texte retire l'exigence d'uniforme (amendement n° 39)."
+      "empreinte": "8584c32b",
+      "note": "2026-12-30 corrigée : dossier de l'Assemblée, scrutin n° 145 du Sénat et décision n° 2026-916 DC, statut en_cours -> adoptee ; résumé complété (Sénat le 20/11/2026, promulgation le 23/12/2026) // 2026-11-11 reformulée : Enjeu : le tir contre un « périple meurtrier » existait déjà ; le texte retire l'exigence d'uniforme (amendement n° 39)."
     }
   },
   {
@@ -4129,10 +4153,10 @@
     "titre": "Article 55 (examen prioritaire) du projet de loi de finances pour 2027 : évaluation du prélèvement opéré sur les recettes de l'État au titre de la participation de la France au budget de l'Union européenne (première lecture)",
     "question": "Faut-il verser 30,9 milliards d'euros au budget de l'Union européenne en 2027, soit 2,5 milliards de plus qu'en 2026 ?",
     "enjeu": "Contribution de la France au budget européen fixée à 30,9 milliards d'euros pour 2027, hausse due selon le ministre aux paiements de fin de cycle budgétaire européen, au soutien à l'Ukraine et au plan de relance.",
-    "resume": "Article adopté par 111 voix contre 93 ; la première partie du budget a ensuite été rejetée le 4 novembre par 458 voix contre 0.",
+    "resume": "Article adopté par 111 voix contre 93 ; la première partie du budget a ensuite été rejetée le 4 novembre par 458 voix contre 0. Le budget a été définitivement adopté le 18 décembre 2026 sans vote sur le texte (article 49.3), avec une contribution évaluée à 30,8 milliards d'euros. Le Conseil constitutionnel a été saisi le 21 décembre.",
     "chambre": "assemblee_nationale",
     "dateVote": "2026-10-14",
-    "statut": "en_cours",
+    "statut": "adoptee",
     "sourceOfficielleUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8725",
     "votes": {
       "jean-luc-melenchon": {
@@ -4201,10 +4225,10 @@
       }
     },
     "validation": {
-      "le": "2026-11-11",
+      "le": "2026-12-30",
       "par": "claude",
-      "empreinte": "101ef4c2",
-      "note": "2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
+      "empreinte": "4863408f",
+      "note": "2026-12-30 corrigée : dossier du Sénat et texte adopté n° 413, statut en_cours -> adoptee ; résumé complété (adoption définitive le 18/12/2026 par l'article 49.3, 30,8 milliards d'euros, saisine du Conseil constitutionnel le 21/12/2026) // 2026-11-11 confirmée : Titre, question, enjeu et résumé conformes au texte voté et à la page du scrutin ; votes recalculés par check-votes."
     }
   },
   {

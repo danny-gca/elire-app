@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-03T21:20:32.586Z",
+    "generatedAt": "2026-12-30T00:11:03.441Z",
     "partisCount": 28,
-    "candidatsCount": 37,
+    "candidatsCount": 36,
     "thematiquesCount": 12,
     "propositionsCount": 269,
     "loisCount": 53,
@@ -275,7 +275,8 @@
         "libelle": "Liste Divers",
         "election": "européennes 2024",
         "sourceUrl": "https://www.val-de-marne.gouv.fr/contenu/telechargement/24497/189390/file/Europ%C3%A9ennes%202024%20-%20R%C3%A9sultats%20-%20Communes_2024-06-11_11h32.pdf"
-      }
+      },
+      "siteWeb": "https://france-libre.fr"
     },
     {
       "id": "la-france-humaniste",
@@ -291,7 +292,7 @@
         "code": "DIV",
         "libelle": "Divers",
         "election": "législative partielle 2026 (Haute-Savoie, 3e circonscription)",
-        "sourceUrl": "https://www.haute-savoie.gouv.fr/contenu/telechargement/50362/318806/file/20260126+%C3%A9lections+l%C3%A9gislatives+tour+1+d%C3%A9finitifs.pdf"
+        "sourceUrl": "https://larochesurforon.fr/wp-content/uploads/2026/01/26012026-elections-legislatives.pdf"
       },
       "siteWeb": "https://solutiondemocratique.fr"
     },
@@ -401,7 +402,7 @@
       "nom": "Antoine Mikolajczak",
       "partiId": "equinoxe",
       "avatar": "AM",
-      "biographie": "Ingénieur dans les énergies renouvelables, candidat officiel désigné par le parti Équinoxe.",
+      "biographie": "Ingénieur dans les énergies renouvelables, désigné candidat par les adhérents d'Équinoxe.",
       "candidature": {
         "statut": "investie",
         "date": "2026-06-27",
@@ -469,7 +470,8 @@
       },
       "programme": {
         "statut": "partiel",
-        "url": "https://attalpresident.fr/programme"
+        "url": "https://attalpresident.fr/programme",
+        "date": "2026-12-02"
       },
       "parti": "Renaissance",
       "couleurParti": "#7B1FA2",
@@ -532,6 +534,11 @@
         "url": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
         "date": "2026-07-13"
       },
+      "retrait": {
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.rts.ch/info/monde/2026/article/presidentielle-francaise-les-ecologistes-se-rallient-a-jean-luc-melenchon-29446576.html",
+        "soutienId": "jean-luc-melenchon"
+      },
       "parti": "Les Écologistes",
       "couleurParti": "#2E7D32",
       "sigleParti": "EELV"
@@ -550,8 +557,7 @@
       },
       "programme": {
         "statut": "partiel",
-        "url": "https://republicains.fr/wp-content/uploads/2026/09/LR_Ecole_vF.pdf",
-        "date": "2026-08-31"
+        "url": "https://www.avecretailleau.fr/projet"
       },
       "parti": "Les Républicains",
       "couleurParti": "#0055A5",
@@ -593,7 +599,8 @@
         "sourceUrl": "https://lcp.fr/actualites/fabien-roussel-officiellement-candidat-du-pcf-a-l-election-presidentielle-de-2027-441389"
       },
       "programme": {
-        "statut": "aucun"
+        "statut": "partiel",
+        "url": "https://www.fabienroussel2027.fr/pages/1rwsiNi7SAI0XvTGq0MO4N/nos-propositions"
       },
       "parti": "Parti Communiste Français",
       "couleurParti": "#DC2626",
@@ -702,7 +709,7 @@
       "nom": "Mira Markovic",
       "partiId": "parti-animaliste",
       "avatar": "MM",
-      "biographie": "Psychologue de formation, cofondatrice du Parti animaliste et ancienne conseillère de Paris (2014-2020).",
+      "biographie": "Psychologue de formation, cofondatrice du Parti animaliste et ancienne conseillère de Paris (élue en 2020).",
       "candidature": {
         "statut": "investie",
         "date": "2026-10-02",
@@ -799,7 +806,7 @@
       "nom": "Delphine Batho",
       "partiId": "generation-ecologie",
       "avatar": "DB",
-      "biographie": "Députée des Deux-Sèvres, ancienne ministre de l'Écologie (2012-2013) et présidente de Génération écologie.",
+      "biographie": "Députée des Deux-Sèvres, ancienne ministre de l'Écologie (2012-2013) et coordinatrice nationale de Génération écologie.",
       "candidature": {
         "statut": "investie",
         "date": "2026-06-06",
@@ -842,7 +849,7 @@
       },
       "programme": {
         "statut": "partiel",
-        "url": "https://natachapolony2027.fr/natacha-polony/ma-vision"
+        "url": "https://www.npolony.fr/projet/mesures"
       },
       "parti": "Indépendant",
       "couleurParti": "#6B7280"
@@ -893,7 +900,8 @@
         "sourceUrl": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-chanteur-francis-lalanne-officiellement-candidat-premier-meeting-vendredi-a-paris_8153588.html"
       },
       "programme": {
-        "statut": "aucun"
+        "statut": "partiel",
+        "url": "https://dieudolalanne2027.com/programme/"
       },
       "parti": "France Libre",
       "couleurParti": "#6B7280"
@@ -1072,7 +1080,7 @@
       "id": "manolo-mlekuz",
       "nom": "Manolo Mlekuz",
       "avatar": "ML",
-      "biographie": "Étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
+      "biographie": "Ancien étudiant en histoire à l'université Paris 8, ancien adhérent du Parti socialiste puis militant de La France insoumise, fondateur du collectif Trajectoire.",
       "candidature": {
         "statut": "annoncee",
         "date": "2026-01-25",
@@ -1098,7 +1106,7 @@
       },
       "programme": {
         "statut": "partiel",
-        "url": "https://les-ecologistes-mei.org/programme-du-mei/"
+        "url": "https://les-ecologistes-mei.org/projet-politique-du-mei-pour-2027/"
       },
       "parti": "Mouvement Ecologiste Indépendant",
       "couleurParti": "#002882",
@@ -1464,7 +1472,7 @@
       "description": "« Le seuil est fixé à 1 623 heures par an, au lieu de 1 607 heures aujourd'hui, soit deux jours de travail supplémentaires rémunérés » ; « La mesure s'accompagne d'une annualisation du temps de travail »",
       "sourceUrl": "https://republicains.fr/wp-content/uploads/2026/01/51705_LesRepublicains_Brochures_A5-40P_DEF.pdf",
       "typeSource": "programme_2027",
-      "contexte": "Livret thématique sur le travail (décembre 2025), p. 20-21. 1 607 heures par an correspondent aux 35 heures par semaine. Au-delà du seuil, plus aucune cotisation salariale ni patronale, seules la CSG et la CRDS restant dues ; majoration des heures selon l'accord d'entreprise.",
+      "contexte": "Livret thématique sur le travail (décembre 2025), p. 20-21. 1 607 heures par an sont la durée légale actuelle. Au-delà du seuil, plus aucune cotisation salariale ni patronale, seules la CSG et la CRDS restant dues ; majoration des heures selon l'accord d'entreprise.",
       "enjeuId": "temps-de-travail",
       "sens": "contre"
     },
@@ -1653,9 +1661,9 @@
       "thematiqueId": "economie",
       "sujetId": "depenses-dette",
       "titre": "Baisser les dépenses publiques de 80 milliards d'euros en un an, puis d'au moins 200 milliards",
-      "description": "« 80 milliards d'euros dès la première année, puis une trajectoire d'au moins 200 milliards. »",
+      "description": "« 80 milliards d'euros d'économies dès la première année, puis au moins 200 milliards par an à la fin du quinquennat. »",
       "sourceUrl": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/",
-      "dateDeclaration": "2025-11-29",
+      "dateDeclaration": "2026-07-03",
       "typeSource": "programme_2027",
       "contexte": "FAQ du site de campagne. Trois sources d'économies : environ 1 200 agences et opérateurs publics, la bureaucratie, et la dépense sociale (plafonnement de certains revenus, retraites au-dessus d'un seuil non revalorisées avec l'inflation)."
     },
@@ -2647,11 +2655,11 @@
       "thematiqueId": "environnement",
       "sujetId": "climat-emissions",
       "titre": "Ramener la part des énergies fossiles de près de 60 % à 30 % de la consommation d'ici 2035",
-      "description": "« [...] ramener la part des énergies fossiles de près de 60 % à 30 % en 2035, avec une électricité décarbonée, abondante et moins chère. »",
+      "description": "« ramener la part des énergies fossiles de près de 60 % à 30 % en 2035 et baisser la facture d'énergie. »",
       "sourceUrl": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
       "dateDeclaration": "2026-09-23",
       "typeSource": "programme_2027",
-      "contexte": "Site de campagne, mesure annoncée lors d'une conférence avec des économistes. Étapes : 40 % de fossiles en 2030, neutralité carbone en 2050 ; programme de 14 réacteurs EPR, un par an, et électricité du nouveau nucléaire autour de 75 euros le mégawattheure."
+      "contexte": "Site de campagne, mesure annoncée lors d'une conférence avec des économistes. Étapes : 40 % de fossiles en 2030, neutralité carbone en 2050 ; commande de 14 réacteurs EPR 2 confirmée, avec l'objectif d'un réacteur construit par an ; électricité visée à 75 euros le mégawattheure pour les ménages, moins de 50 euros pour les entreprises."
     },
     {
       "id": "prop-ga-10",
@@ -2685,8 +2693,8 @@
       "candidatId": "gabriel-attal",
       "thematiqueId": "numerique",
       "sujetId": "intelligence-artificielle",
-      "titre": "Former 20 millions de salariés à l'intelligence artificielle d'ici 2030",
-      "description": "« former 20 millions de salariés à l'IA d'ici 2030, à tous les niveaux de qualification »",
+      "titre": "Former 20 millions de salariés à l'intelligence artificielle, à tous les niveaux de qualification",
+      "description": "« former 20 millions de salariés à l'IA, à tous les niveaux de qualification »",
       "sourceUrl": "https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia",
       "dateDeclaration": "2026-06-18",
       "typeSource": "programme_2027",
@@ -2712,8 +2720,8 @@
       "candidatId": "gabriel-attal",
       "thematiqueId": "securite",
       "sujetId": "justice-des-mineurs",
-      "titre": "Juger les mineurs récidivistes en comparution immédiate, comme les adultes",
-      "description": "« instaurer la comparution immédiate pour les mineurs récidivistes, en menant à son terme la loi sur la justice des mineurs interrompue par la dissolution de 2024 »",
+      "titre": "Permettre de juger les mineurs en comparution immédiate, comme les adultes",
+      "description": "« que la comparution immédiate soit possible pour les mineurs, en menant à son terme la loi sur la justice des mineurs interrompue par la dissolution de 2024 »",
       "sourceUrl": "https://attalpresident.fr/programme/mesures/comparution-immediate-mineurs",
       "dateDeclaration": "2026-06-10",
       "typeSource": "programme_2027",
@@ -3062,7 +3070,7 @@
       "description": "« chaque personne peut formuler facilement une requête destinée à l’État. Ces requêtes, au nombre de sept, vont de la simple expression d’un avis à la proposition argumentée d’une réforme »",
       "sourceUrl": "https://joelcheve.fr/programme/",
       "typeSource": "programme_2027",
-      "contexte": "Programme 2027-2032 en ligne, partie « Mes engagements ». Une requête urgente serait traitée localement, les autres remontées chaque mois de la communauté de communes au département, à la région puis au Gouvernement ; expérimentation territoriale en 2028, révision de la Constitution en 2030."
+      "contexte": "Programme 2027-2032 en ligne, partie « Mes engagements ». Une requête urgente serait traitée localement, les autres remontées chaque mois de la communauté de communes au département, à la région puis au Gouvernement ; expérimentation en 2028, puis révision de la Constitution en 2030 si les résultats le justifient."
     },
     {
       "id": "prop-jc-2",
@@ -3074,7 +3082,7 @@
       "description": "« Scinder le pouvoir Exécutif en deux pouvoirs indépendants serait une condition nécessaire au bon fonctionnement de la [...] »",
       "sourceUrl": "https://joelcheve.fr/programme/",
       "typeSource": "programme_2027",
-      "contexte": "Programme 2027-2032 en ligne, partie « Pourquoi ce programme ? ». Le Gouvernement ne garderait que son pouvoir réglementaire, les collectivités achèveraient leur décentralisation pour gérer l'outil de requêtes et les services déconcentrés coordonneraient l'action."
+      "contexte": "Programme 2027-2032 en ligne, partie « Pourquoi ce programme ? ». Le Gouvernement garderait les missions régaliennes et le cadre réglementaire national, les collectivités fixeraient les priorités locales et les services déconcentrés assureraient la coordination et l'exécution."
     },
     {
       "id": "prop-jc-3",
@@ -3095,7 +3103,7 @@
       "thematiqueId": "institutions",
       "sujetId": "transparence-vie-publique",
       "titre": "Faire vérifier les déclarations d'intérêts des ministres par la Haute Autorité pour la transparence avant leur nomination",
-      "description": "« Pour les ministres, je veillerai au choix de personnes connaissant le terrain de leur secteur. Je ferai également vérifier leurs déclarations d’intérêts par la HATVP avant leur nomination. »",
+      "description": "« Pour les ministres, je veillerai au choix de personnes connaissant le terrain, sans pour autant qu’elles favorisent leur secteur d’origine. Je ferai également vérifier leurs déclarations d’intérêts par la HATVP avant leur nomination. »",
       "sourceUrl": "https://joelcheve.fr/programme/",
       "typeSource": "programme_2027",
       "contexte": "Programme 2027-2032 en ligne, partie « Mes obligations », nomination du Gouvernement. Le Premier ministre recherché réunirait des compétences en budget, gestion administrative et médiation, et s'engagerait publiquement sur la réforme devant l'Assemblée nationale."
@@ -3760,7 +3768,7 @@
       "sujetId": "transparence-vie-publique",
       "titre": "Protéger les lanceurs d'alerte et encadrer les allers-retours entre hauts postes publics et privé",
       "description": "« Nous lutterons contre les conflits d'intérêts. Nous protégerons les lanceurs d'alerte. Nous encadrerons strictement les passages entre fonctions publiques stratégiques et intérêts privés. »",
-      "sourceUrl": "https://natachapolony2027.fr/natacha-polony/ma-vision",
+      "sourceUrl": "https://www.npolony.fr/natacha-polony/ma-vision",
       "typeSource": "programme_2027",
       "contexte": "Texte de vision publié sur le site de campagne, page non datée. Chantier contre la corruption visant les portes tournantes entre cabinets ministériels, haute administration, banques et multinationales."
     },
@@ -3979,7 +3987,7 @@
       "description": "« Diviser par 2 le prix de l'électricité dès la première année »",
       "sourceUrl": "https://www.debout-la-france.fr/projet/economie-travail/",
       "typeSource": "programme_2027",
-      "contexte": "Programme, volet économie. En sortant du marché européen de fixation du prix de l'électricité, en rendant à EDF le monopole de la production et de la distribution, et avec un tarif national garanti de 10 centimes le kilowattheure."
+      "contexte": "Programme, volet économie. En sortant du marché européen de fixation du prix de l'électricité, en rendant à EDF le monopole de la production et de la distribution, et avec un tarif national garanti de 11 centimes le kilowattheure."
     },
     {
       "id": "prop-nda-10",
@@ -4114,7 +4122,7 @@
       "sujetId": "egalite-salariale",
       "titre": "Rendre publics les écarts de salaire entre femmes et hommes et sanctionner plus les employeurs",
       "description": "« Renforcer l'égalité salariale entre hommes et femmes en rendant les écarts de rémunération transparents et en renforçant les sanctions contre les employeurs discriminants et en revalorisant les métiers féminisés. »",
-      "sourceUrl": "https://drive.google.com/uc?export=download&id=1Ols_EJxRAxOJeR-fLEKp7IzEk8-TSI1Q",
+      "sourceUrl": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
       "typeSource": "prise_de_position",
       "contexte": "Document de vision de son parti (« Acte I », juin 2025), p. 78, chantier pour un pacte d'égalité des droits des femmes, faute de programme 2027 complet sur ce thème. Le même chantier prévoit un plan d'un milliard d'euros contre les violences sexistes et sexuelles et une réforme du congé parental."
     },
@@ -4191,7 +4199,7 @@
       "sujetId": "hopital-public",
       "titre": "Mettre fin à la tarification à l'acte à l'hôpital pour un financement global et pluriannuel",
       "description": "« Contrer la financiarisation du système de santé, en finir avec la tarification à l'acte à l'hôpital, proposer un financement global, territorial et pluri-annuel [...] »",
-      "sourceUrl": "https://drive.google.com/uc?export=download&id=1Ols_EJxRAxOJeR-fLEKp7IzEk8-TSI1Q",
+      "sourceUrl": "https://www.place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf",
       "typeSource": "prise_de_position",
       "contexte": "Document de vision de son parti (« Acte I », juin 2025), p. 50, chantier « Bien soigner, partout ! », faute de programme 2027 sur la santé. Prévoit aussi des centres de santé, des dispensaires et des permanences mobiles dans les zones rurales."
     },
@@ -4882,10 +4890,10 @@
       "titre": "Article 55 (examen prioritaire) du projet de loi de finances pour 2027 : évaluation du prélèvement opéré sur les recettes de l'État au titre de la participation de la France au budget de l'Union européenne (première lecture)",
       "question": "Faut-il verser 30,9 milliards d'euros au budget de l'Union européenne en 2027, soit 2,5 milliards de plus qu'en 2026 ?",
       "enjeu": "Contribution de la France au budget européen fixée à 30,9 milliards d'euros pour 2027, hausse due selon le ministre aux paiements de fin de cycle budgétaire européen, au soutien à l'Ukraine et au plan de relance.",
-      "resume": "Article adopté par 111 voix contre 93 ; la première partie du budget a ensuite été rejetée le 4 novembre par 458 voix contre 0.",
+      "resume": "Article adopté par 111 voix contre 93 ; la première partie du budget a ensuite été rejetée le 4 novembre par 458 voix contre 0. Le budget a été définitivement adopté le 18 décembre 2026 sans vote sur le texte (article 49.3), avec une contribution évaluée à 30,8 milliards d'euros. Le Conseil constitutionnel a été saisi le 21 décembre.",
       "chambre": "assemblee_nationale",
       "dateVote": "2026-10-14",
-      "statut": "en_cours",
+      "statut": "adoptee",
       "sourceOfficielleUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/8725",
       "votes": {
         "jean-luc-melenchon": {
@@ -5313,10 +5321,10 @@
       "titre": "Proposition de loi visant à reconnaître une présomption de légitime défense pour les forces de l'ordre, dans l'exercice de leurs fonctions (première lecture)",
       "question": "Faut-il présumer qu'un policier ou un gendarme qui fait usage de son arme a agi dans le cadre autorisé ?",
       "enjeu": "Tir présumé absolument nécessaire et proportionné, sauf preuve contraire ; le tir pour empêcher un nouveau meurtre qui vient d'être tenté ou commis, déjà autorisé, n'exigerait plus l'uniforme ni un insigne visible.",
-      "resume": "Adoptée par 313 voix contre 199.",
+      "resume": "Adoptée par 313 voix contre 199 en première lecture, puis définitivement par le Sénat le 20 novembre 2026 (205 voix contre 110). Loi promulguée le 23 décembre 2026, après une décision du Conseil constitutionnel qui la valide sous deux réserves d'interprétation.",
       "chambre": "assemblee_nationale",
       "dateVote": "2026-07-07",
-      "statut": "en_cours",
+      "statut": "adoptee",
       "sourceOfficielleUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987",
       "votes": {
         "jean-luc-melenchon": {
@@ -5396,7 +5404,7 @@
       "titre": "Proposition de loi visant à la nationalisation d'ArcelorMittal France afin de préserver la souveraineté industrielle de la France (deuxième lecture)",
       "question": "Faut-il que l'État rachète toutes les actions d'ArcelorMittal France pour garder une production d'acier en France ?",
       "enjeu": "L'État deviendrait propriétaire d'ArcelorMittal France, environ 15 400 salariés sur une quarantaine de sites dont les hauts-fourneaux de Dunkerque et Fos-sur-Mer ; une commission fixerait le prix.",
-      "resume": "Adoptée par 106 voix contre 49, en deuxième lecture après un rejet au Sénat.",
+      "resume": "Adoptée par 106 voix contre 49, en deuxième lecture après un rejet au Sénat. Le Sénat l'a de nouveau rejetée le 10 décembre 2026 ; le texte est revenu à l'Assemblée pour une troisième lecture, pas encore tenue.",
       "chambre": "assemblee_nationale",
       "dateVote": "2026-06-11",
       "statut": "en_cours",
@@ -7101,7 +7109,7 @@
           "groupe": "RENEW",
           "groupeNom": "Renew Europe",
           "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour les quatre textes principaux.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "edouard-philippe": {
           "position": "pour",
@@ -7109,13 +7117,13 @@
           "groupe": "RENEW",
           "groupeNom": "Renew Europe",
           "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour les quatre textes principaux.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "raphael-glucksmann": {
           "position": "contre",
           "typeVote": "individuel",
           "explication": "Député européen, a voté contre les principaux textes du pacte.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "marine-le-pen": {
           "position": "contre",
@@ -7123,15 +7131,15 @@
           "groupe": "ID",
           "groupeNom": "Identité et démocratie",
           "explication": "Les eurodéputés de son parti (groupe Identité et démocratie) ont voté contre les quatre textes principaux.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "jean-luc-melenchon": {
           "position": "contre",
           "typeVote": "groupe_parti",
           "groupe": "GUE/NGL",
           "groupeNom": "La Gauche au Parlement européen - GUE/NGL",
-          "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre les quatre textes principaux, une abstention sur le retour à la frontière.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre les quatre textes principaux.",
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "marine-tondelier": {
           "position": "contre",
@@ -7139,7 +7147,7 @@
           "groupe": "Verts/ALE",
           "groupeNom": "Les Verts/Alliance libre européenne",
           "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté contre les quatre textes principaux.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         },
         "bruno-retailleau": {
           "position": "contre",
@@ -7147,7 +7155,7 @@
           "groupe": "PPE",
           "groupeNom": "Parti populaire européen (Démocrates-Chrétiens)",
           "explication": "Les eurodéputés de son parti (groupe PPE) ont voté contre la gestion de l'asile et les situations de crise, se sont abstenus sur le retour à la frontière et ont voté pour le filtrage.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-04-10-RCV_FR.pdf"
         }
       },
       "ref": "L-21"
@@ -7332,7 +7340,7 @@
           "position": "pour",
           "typeVote": "individuel",
           "explication": "Député européen, a voté pour.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
         },
         "gabriel-attal": {
           "position": "pour",
@@ -7340,15 +7348,15 @@
           "groupe": "RENEW",
           "groupeNom": "Renew Europe",
           "explication": "Les eurodéputés de son parti (groupe Renew Europe) ont voté pour.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
         },
         "marine-tondelier": {
           "position": "pour",
           "typeVote": "groupe_parti",
           "groupe": "Verts/ALE",
           "groupeNom": "Les Verts/Alliance libre européenne",
-          "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté pour, à 7 contre 2.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html"
+          "explication": "Les eurodéputés de son parti (groupe Verts/ALE) ont voté pour, à 8 contre 2.",
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
         },
         "marine-le-pen": {
           "position": "pour",
@@ -7356,7 +7364,31 @@
           "groupe": "ID",
           "groupeNom": "Identité et démocratie",
           "explication": "Les eurodéputés de son parti (groupe Identité et démocratie) ont voté pour.",
-          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.html"
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
+        },
+        "jean-luc-melenchon": {
+          "position": "contre",
+          "typeVote": "groupe_parti",
+          "groupe": "GUE/NGL",
+          "groupeNom": "La Gauche au Parlement européen - GUE/NGL",
+          "explication": "Les eurodéputés de son parti (groupe de la Gauche) ont voté contre.",
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
+        },
+        "bruno-retailleau": {
+          "position": "pour",
+          "typeVote": "groupe_parti",
+          "groupe": "PPE",
+          "groupeNom": "Parti populaire européen (Démocrates-Chrétiens)",
+          "explication": "Les eurodéputés de son parti (groupe PPE) ont voté pour.",
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
+        },
+        "edouard-philippe": {
+          "position": "pour",
+          "typeVote": "groupe_parti",
+          "groupe": "RENEW",
+          "groupeNom": "Renew Europe",
+          "explication": "L'eurodéputé de son parti (groupe Renew Europe) a voté pour.",
+          "sourceUrl": "https://www.europarl.europa.eu/doceo/document/PV-9-2024-03-13-RCV_FR.pdf"
         }
       },
       "ref": "L-16"

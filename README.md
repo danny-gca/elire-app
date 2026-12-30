@@ -70,9 +70,9 @@ Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub
 | [Édouard Philippe](data/candidats/edouard-philippe.csv) | Horizons | 8 | Partiel |
 | [Éric Zemmour](data/candidats/eric-zemmour.csv) | Reconquête! | 8 | Partiel |
 | [Erwan Rohou](data/candidats/erwan-rohou.csv) | MEI | 8 | Partiel |
-| [Fabien Roussel](data/candidats/fabien-roussel.csv) | PCF | 8 | Aucun |
+| [Fabien Roussel](data/candidats/fabien-roussel.csv) | PCF | 8 | Partiel |
 | [Florian Philippot](data/candidats/florian-philippot.csv) | Les Patriotes | 8 | Partiel |
-| Francis Lalanne | France Libre | 0 | Aucun |
+| Francis Lalanne | France Libre | 0 | Partiel |
 | [François Asselineau](data/candidats/francois-asselineau.csv) | UPR | 8 | Aucun |
 | [François Ruffin](data/candidats/francois-ruffin.csv) | Debout ! | 8 | Candidature retirée le 21/11/2026 |
 | [Gabriel Attal](data/candidats/gabriel-attal.csv) | RE | 8 | Partiel |
@@ -84,7 +84,7 @@ Tout est dans [data/](data/), sous licence libre, lisible directement sur GitHub
 | [Karim Bouamrane](data/candidats/karim-bouamrane.csv) | La France Humaine et Forte | 8 | Candidature retirée le 03/12/2026 |
 | [Manolo Mlekuz](data/candidats/manolo-mlekuz.csv) | Indépendant | 3 | Complet |
 | [Marine Le Pen](data/candidats/marine-le-pen.csv) | RN | 8 | Aucun |
-| [Marine Tondelier](data/candidats/marine-tondelier.csv) | EELV | 8 | Complet |
+| [Marine Tondelier](data/candidats/marine-tondelier.csv) | EELV | 8 | Candidature retirée le 13/12/2026 |
 | [Mira Markovic](data/candidats/mira-markovic.csv) | Parti animaliste | 8 | Aucun |
 | [Natacha Polony](data/candidats/natacha-polony.csv) | Indépendant | 8 | Partiel |
 | [Nathalie Arthaud](data/candidats/nathalie-arthaud.csv) | LO | 8 | Partiel |
