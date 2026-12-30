@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.11.0](https://github.com/danny-gca/elire-app/compare/v1.10.0...v1.11.0) (2026-12-30)
+
+
+### Nouveautés
+
+* **donnees:** vérification complète des données, dépendances à jour et Prettier ([#73](https://github.com/danny-gca/elire-app/issues/73)) ([edb976c](https://github.com/danny-gca/elire-app/commit/edb976c8c25cd4fa68d54571346b6514d9bd49ff))
+
 ## [1.10.0](https://github.com/danny-gca/elire-app/compare/v1.9.2...v1.10.0) (2026-12-03)
 
 
